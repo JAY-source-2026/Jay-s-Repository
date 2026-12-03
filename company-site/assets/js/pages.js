@@ -201,6 +201,13 @@
     getJSON("assets/data/archive.json?v=20261120b1").then(function (data) {
       var previous = null;
       var pageSize = 10;
+      var categoryNav = document.getElementById("archiveCategoryNav");
+      if (categoryNav) data.categories.forEach(function (cat) {
+        var link = el("a", "", esc(cat.label));
+        link.href = "#" + cat.id + "/" + cat.boards[0];
+        link.dataset.category = cat.id;
+        categoryNav.appendChild(link);
+      });
       function boardName(cat, board) { return cat.label + " " + board.name; }
       function boardHash(cat, board) { return "#" + cat.id + "/" + board.id; }
       function boardGroups(cat, board) { return (cat.boardGroups && cat.boardGroups[board.id]) || []; }
@@ -233,7 +240,7 @@
           tabs.innerHTML = "";
           cat.boards.forEach(function (id) {
             var type = data.boards.find(function (b) { return b.id === id; });
-            var button = el("button", "tab", esc(boardName(cat, type)) +
+            var button = el("button", "tab", esc(type.name) +
               ' <span class="tab-count">' + getItems(cat, type).length + "</span>");
             button.type = "button";
             button.id = "archive-tab-" + id;
@@ -276,22 +283,29 @@
       }
 
       function renderList(cat, board, group, items, query, page, totalPages) {
-        var name = boardName(cat, board) + (group ? " · " + group.name : "");
+        var name = board.name + (group ? " · " + group.name : "");
         panel.appendChild(el("div", "archive-board-head", '<h2 id="archiveListTitle" tabindex="-1">' + esc(name) + '</h2>' +
           '<p class="archive-total">' + (query ? '검색 결과 ' : '총 ') + '<strong>' + items.length + '</strong>건</p>'));
         if (query) panel.appendChild(el("p", "archive-query-summary", '“' + esc(query) + '” 검색 결과입니다.'));
         var table = el("table", "archive-table", '<caption class="sr-only">' + esc(name) + ' 게시글 목록</caption>' +
-          '<thead><tr><th scope="col" class="archive-number">번호</th><th scope="col">제목</th>' +
-          '<th scope="col" class="archive-attachment">첨부</th><th scope="col" class="archive-date">등록일</th></tr></thead>');
+          '<thead><tr><th scope="col" class="archive-number">번호</th><th scope="col">자료명 / 인정번호</th>' +
+          '<th scope="col" class="archive-date">등록일</th><th scope="col" class="archive-attachment">원문</th></tr></thead>');
         var body = el("tbody");
         var offset = (page - 1) * pageSize;
         items.slice(offset, offset + pageSize).forEach(function (it, i) {
-          var attachment = it.file ? "파일" : (it.video ? "영상" : (it.images || []).length ? "사진" : "—");
+          var attachment = it.video ? "영상" : (it.images || []).length ? "사진" : "—";
+          if (it.file) {
+            if (it.file.href) {
+              var pdf = it.file.type === "application/pdf" || /\.pdf$/i.test(it.file.name || "");
+              attachment = '<a class="archive-row-file" href="' + esc(it.file.href) + '" target="_blank" rel="noopener" aria-label="' + esc(it.title) + ' 원문 열기 (새 창)">' + (pdf ? 'PDF 열기' : '파일 열기') + '</a>';
+            } else attachment = '<span class="archive-pending">준비 중</span>';
+          }
+          var displayTitle = it.certificate && it.title.indexOf(it.certificate) === 0 ? it.title.slice(it.certificate.length).trim() : it.title;
           var row = el("tr", null,
             '<td class="archive-number">' + (it.sourceNumber || items.length - offset - i) + '</td>' +
             '<td><a class="archive-subject" href="' + esc(routeHash(cat, board, group, it, query, page)) + '">' +
-            (it.tag ? '<span class="archive-tag">' + esc(it.tag) + '</span>' : '') + esc(it.title) + '</a></td>' +
-            '<td class="archive-attachment">' + attachment + '</td><td class="archive-date">' + esc(it.date || "—") + '</td>');
+            '<span class="archive-document-title">' + esc(displayTitle) + '</span>' + (it.certificate ? '<span class="archive-document-code">' + esc(it.certificate) + '</span>' : '') + '</a></td>' +
+            '<td class="archive-date">' + esc(it.date || "—") + '</td><td class="archive-attachment">' + attachment + '</td>');
           body.appendChild(row);
         });
         table.appendChild(body);
@@ -316,6 +330,7 @@
 
       function renderPost(cat, board, group, it, query, page) {
         var post = el("article", "post");
+        post.appendChild(el("a", "post-back post-back-top", "목록으로"));
         var itemGroup = boardGroups(cat, board).find(function (g) { return g.id === it.group; });
         post.appendChild(el("div", "post-head", '<h2 id="archivePostTitle" tabindex="-1">' + esc(it.title) + '</h2>' +
           '<p class="post-meta"><span>' + esc(boardName(cat, board)) + '</span>' +
@@ -376,8 +391,8 @@
               '<span class="pending">파일 준비중</span>')));
         }
         post.appendChild(body);
-        post.appendChild(el("a", "post-back", "← 목록으로"));
-        post.querySelector(".post-back").href = routeHash(cat, board, group, null, query, page);
+        post.appendChild(el("a", "post-back", "목록으로"));
+        post.querySelectorAll(".post-back").forEach(function (link) { link.href = routeHash(cat, board, group, null, query, page); });
         panel.appendChild(post);
       }
 
@@ -407,7 +422,11 @@
         var restorePageFocus = document.activeElement && document.activeElement.closest(".archive-pagination");
         panel.innerHTML = "";
         document.getElementById("archiveCategory").textContent = cat.label;
-        document.getElementById("archiveTitle").textContent = cat.name;
+        document.getElementById("archiveTitle").textContent = cat.label;
+        if (categoryNav) categoryNav.querySelectorAll("a").forEach(function (link) {
+          if (link.dataset.category === cat.id) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
         document.getElementById("archiveLead").textContent = cat.lead;
         document.title = (post ? post.title : boardName(cat, board) + (group ? " · " + group.name : "")) + " | 디오이엔씨 자료실";
         document.querySelectorAll(".nav-sub a, .mnav-sub a").forEach(function (a) {

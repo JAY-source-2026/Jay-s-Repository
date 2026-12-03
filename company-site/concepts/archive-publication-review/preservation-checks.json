@@ -1,0 +1,12 @@
+{
+  "base_source": "51454bb5bf46dda2cfbbb3ff826f81d53ef51016",
+  "base_deployment": "cf20ec67cc24f679357dfe96260d9fe3386410bf",
+  "tracked_files_compared": 1185,
+  "changed_tracked_files": [
+    "company-site/archive.html",
+    "company-site/assets/js/pages.js"
+  ],
+  "new_runtime_file": "company-site/assets/css/archive-layout.css",
+  "all_other_tracked_files_preserved": true,
+  "approved_sample_css_and_js_identical": true
+}
