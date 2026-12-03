@@ -1,0 +1,122 @@
+/* Document index. Category navigation, document types and source files have distinct roles. */
+.archive-page { --archive-ink: #17324b; --archive-blue: #315d88; --archive-line: #d4dde5; color: #20364b; background: #fff; }
+.archive-page .hd.solid { background: #fff; backdrop-filter: none; }
+.archive-page .archive-workspace { max-width: 1320px; padding: calc(var(--hd-h) + 32px) 32px 80px; display: grid; grid-template-columns: 196px minmax(0,1fr); gap: 48px; align-items: start; min-height: 80vh; }
+.archive-side { position: sticky; top: calc(var(--hd-h) + 32px); }
+.archive-side h2 { font-size: 1.375rem; color: var(--archive-ink); margin: 0 0 28px; font-weight: 650; letter-spacing: -.02em; }
+#archiveCategoryNav { display: grid; gap: 4px; }
+#archiveCategoryNav a { display: flex; align-items: center; min-height: 50px; padding: 12px 16px; color: #3d556c; font-size: 1rem; font-weight: 500; }
+#archiveCategoryNav a:hover { background: #edf2f6; color: var(--archive-ink); }
+#archiveCategoryNav a[aria-current="page"] { color: #fff; background: var(--archive-ink); font-weight: 650; }
+.archive-regulation { display: block; margin-top: 22px; padding: 20px 16px; border-top: 1px solid var(--archive-line); font-size: 1rem; font-weight: 700; color: var(--archive-ink); }
+.archive-regulation:hover { text-decoration: underline; text-underline-offset: 4px; }
+.archive-content { min-width: 0; }
+.archive-heading { margin-bottom: 18px; }
+.archive-heading .crumb { display: none; }
+.archive-heading h1 { margin: 0; color: var(--archive-ink); font-size: 2rem; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
+.archive-heading > p:last-child { margin-top: 8px; font-size: .9375rem; line-height: 1.7; color: #53687c; }
+.archive-tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--archive-line); margin: 0 0 20px; }
+.archive-tabs .tab { flex: none; padding: 14px 2px; margin: 0 0 -1px; min-height: 50px; border: 0; border-bottom: 2px solid transparent; font-size: 1rem; font-weight: 500; color: #596c80; background: none; }
+.archive-tabs .tab.on { color: var(--archive-ink); border-bottom-color: var(--archive-ink); background: none; font-weight: 700; }
+.archive-tabs .tab:hover { color: var(--archive-ink); }
+.archive-tabs .tab-count { margin-left: 6px; font-size: .8125rem; color: #62768a; font-weight: 400; float: none; font-variant-numeric: tabular-nums; }
+.archive-search { justify-content: flex-start; gap: 18px; margin-bottom: 16px; }
+.archive-search label { flex: none; font-size: .875rem; font-weight: 600; color: #3d556c; }
+.archive-search-fields { width: min(100%,520px); gap: 0; }
+.archive-search input { border-color: #b8c5d1; border-right: 0; border-radius: 2px 0 0 2px; font-size: 1rem; height: 46px; padding-inline: 14px; color: var(--archive-ink); caret-color: var(--archive-blue); }
+.archive-search input::placeholder { color: #62768a; }
+.archive-search button { min-height: 46px; padding-inline: 20px; background: var(--archive-ink); border-color: var(--archive-ink); border-radius: 0 2px 2px 0; font-size: .875rem; }
+.archive-search button:hover { background: #315d88; border-color: #315d88; }
+.archive-search .archive-search-clear { margin-left: 8px; background: #fff; color: var(--archive-ink); border-color: #b8c5d1; border-radius: 2px; }
+.archive-search .archive-search-clear:hover { background: #edf2f6; }
+.archive-groups { display: flex; gap: 4px; margin: 0 0 20px; padding: 0 0 16px; border-top: 0; border-bottom: 1px solid #e2e8ee; }
+.archive-group { min-height: 40px; padding: 8px 12px; gap: 6px; border: 0; border-radius: 0; color: #53687c; font-size: .875rem; }
+.archive-group span { color: inherit; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.archive-group.on { background: #e8eff5; color: var(--archive-ink); font-weight: 650; }
+.archive-group:hover { background: #f0f4f7; color: var(--archive-ink); }
+.archive-board-head { align-items: baseline; margin-bottom: 12px; }
+.archive-board-head h2 { font-size: 1rem; font-weight: 650; color: #304a63; }
+.archive-total { font-size: .8125rem; color: #62768a; }
+.archive-total strong { color: var(--archive-ink); }
+.archive-table { border-top: 2px solid var(--archive-ink); font-size: .875rem; }
+.archive-table th { background: #fff; color: #53687c; font-size: .8125rem; font-weight: 500; padding: 12px 12px; border-bottom: 1px solid var(--archive-line); }
+.archive-table td { padding: 15px 12px; border-bottom-color: #e1e7ec; }
+.archive-table tbody tr:hover, .archive-table tbody tr:focus-within { background: #f6f9fb; }
+.archive-table .archive-number { width: 44px; color: #62768a; font-size: .8125rem; }
+.archive-table .archive-attachment { width: 104px; }
+.archive-table .archive-date { width: 102px; color: #62768a; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.archive-subject { font-size: 1rem; font-weight: 550; line-height: 1.5; padding: 0; color: #203c55; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -.01em; }
+.archive-subject:hover { color: #315d88; text-decoration: none; }
+.archive-subject:hover .archive-document-title, .archive-subject:focus-visible .archive-document-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.archive-document-code { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: #607183; letter-spacing: .015em; font-variant-numeric: tabular-nums; }
+.archive-row-file { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; min-height: 44px; padding: 7px 8px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: #315d88; font-size: .8125rem; font-weight: 650; white-space: nowrap; }
+.archive-row-file:hover { background: #e8eff5; color: #17324b; border-color: #cdd9e3; }
+.archive-pending { display: inline-block; color: #62768a; line-height: 1.5; font-size: .75rem; }
+.archive-page .archive-empty { padding: 44px 12px; line-height: 1.7; font-size: .9375rem; }
+.archive-pagination { margin-top: 26px; }
+.archive-pagination a { min-width: 44px; height: 44px; }
+.archive-pagination [aria-current="page"] { background: var(--archive-ink); }
+.archive-page .post { border: 0; }
+.archive-content:has(.post) .archive-heading, #archivePanel:has(.post) > .archive-groups { display: none; }
+.archive-page .post-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--archive-ink); background: #fff; border: 1px solid #a8b9c9; border-radius: 0; font-size: .875rem; }
+.archive-page .post-back:hover { background: #edf2f6; }
+.archive-page .post-back-top { margin: 0 0 8px; }
+.archive-page .post-head { padding: 20px 0 24px; border-bottom: 1px solid var(--archive-line); }
+.archive-page .post-head h2 { font-size: 1.5rem; line-height: 1.5; color: var(--archive-ink); font-weight: 650; letter-spacing: -.02em; }
+.archive-page .post-file { padding: 20px 0; margin: 0; background: #fff; border: 0; border-bottom: 1px solid var(--archive-line); border-radius: 0; }
+.archive-page .archive-file-button { min-height: 44px; font-size: .875rem; border-color: var(--archive-ink); color: var(--archive-ink); }
+.archive-page .archive-download { background: var(--archive-ink); color: #fff; }
+.archive-page .archive-file-button:hover { color: #fff; background: #315d88; }
+.archive-page .post-body { font-size: 1rem; padding-top: 24px; }
+.archive-page .post-body > p { max-width: 75ch; }
+.certificate-previews h3 { font-size: 1.125rem; }
+.certificate-previews > p { font-size: .875rem; }
+.archive-page :focus-visible { outline: 2px solid #315d88; outline-offset: 4px; }
+.archive-page ::selection { background: #d5e5f2; color: #17324b; }
+@media(min-width:1200px) {
+  .archive-content { display: grid; grid-template-columns: minmax(0,1fr) 340px; column-gap: 32px; grid-template-areas: "heading search" "tabs tabs" "panel panel"; }
+  .archive-heading { grid-area: heading; margin-bottom: 24px; }
+  .archive-search { grid-area: search; display: flex; flex-direction: column; align-items: stretch; align-self: start; gap: 8px; margin: 4px 0 24px; }
+  .archive-search-fields { width: 100%; }
+  .archive-tabs { grid-area: tabs; }
+  #archivePanel { grid-area: panel; min-width: 0; }
+  .archive-content:has(.post) { display: block; }
+}
+@media(max-width:1100px) {
+  .archive-page .archive-workspace { grid-template-columns: 170px minmax(0,1fr); gap: 30px; padding-inline: 24px; }
+  #archiveCategoryNav a { padding-inline: 12px; font-size: .9375rem; }
+}
+@media(max-width:760px) {
+  .archive-page .archive-workspace { display: block; padding: calc(var(--hd-h) + 24px) 20px 48px; }
+  .archive-side { position: static; margin-bottom: 26px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .archive-side h2 { font-size: 1.25rem; margin: 0; grid-row: 1; grid-column: 1; }
+  #archiveCategoryNav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; grid-row: 2; grid-column: 1 / -1; }
+  #archiveCategoryNav a { padding: 10px 12px; min-height: 44px; font-size: .875rem; background: #f0f4f7; }
+  #archiveCategoryNav a[aria-current="page"] { background: var(--archive-ink); }
+  .archive-regulation { border: 0; margin: 0; padding: 12px 0; min-height: 44px; font-size: .875rem; grid-column: 2; grid-row: 1; }
+  .archive-heading { margin-bottom: 12px; }
+  .archive-heading .crumb { display: none; }
+  .archive-heading h1 { font-size: 1.5rem; }
+  .archive-heading > p:last-child { display: none; }
+  .archive-tabs { gap: 20px; margin-bottom: 20px; border-top: 0; }
+  .archive-tabs .tab { font-size: .875rem; padding: 12px 0; text-align: center; border-left: 0; }
+  .archive-tabs .tab-count { margin-left: 3px; font-size: .75rem; }
+  .archive-search { display: block; }
+  .archive-search label { display: block; margin-bottom: 8px; }
+  .archive-search-fields { width: 100%; gap: 0; row-gap: 8px; flex-wrap: wrap; }
+  .archive-search input { min-width: 140px; }
+  .archive-search button { padding-inline: 14px; }
+  .archive-groups { gap: 3px; padding: 0 0 14px; margin-bottom: 20px; }
+  .archive-group { min-height: 44px; padding: 8px 9px; font-size: .8125rem; }
+  .archive-board-head h2 { font-size: .9375rem; }
+  .archive-table .archive-number, .archive-table .archive-date { display: none; }
+  .archive-table .archive-attachment { display: table-cell; width: 86px; padding-left: 8px; padding-right: 0; }
+  .archive-table th, .archive-table td { padding: 16px 0; }
+  .archive-table th { padding-block: 12px; }
+  .archive-subject { font-size: .9375rem; line-height: 1.6; }
+  .archive-document-code { font-size: .75rem; margin-top: 4px; letter-spacing: .01em; }
+  .archive-row-file { min-height: 44px; min-width: 76px; padding-inline: 6px; }
+  .archive-page .post-head h2 { font-size: 1.25rem; }
+  .archive-page .post-file { padding: 18px 0; }
+  .archive-page .post-meta { flex-wrap: wrap; }
+}

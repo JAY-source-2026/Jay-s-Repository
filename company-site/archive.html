@@ -39,6 +39,7 @@
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
     <link rel="stylesheet" href="assets/css/style.css?v=20261116g2">
     <link rel="stylesheet" href="assets/css/archive.css?v=20261104r5">
+    <link rel="stylesheet" href="assets/css/archive-layout.css?v=20261203e1">
     <noscript><style>.reveal{opacity:1!important;transform:none!important}#archivePanel{display:none}</style></noscript>
 </head>
 <body id="top" class="archive-page">
@@ -136,31 +137,33 @@
     </header>
 
     <main id="main">
-        <div class="page-head">
-            <div class="wrap">
-                <p class="crumb"><a href="index.html#home">HOME</a><span>/</span>자료실<span>/</span><strong id="archiveCategory">분야별 자료</strong></p>
-                <h1 class="page-title" id="archiveTitle">자료실</h1>
-                <p class="page-lead" id="archiveLead">선택한 분야의 자료를 게시판에서 확인하세요.</p>
-            </div>
+  <div class="wrap archive-workspace">
+    <aside class="archive-side" aria-label="자료실 분야">
+      <h2>자료실</h2>
+      <nav id="archiveCategoryNav" aria-label="자료 분야"></nav>
+      <a class="archive-regulation" href="regulation.html">품질인정제도란?</a>
+    </aside>
+    <div class="archive-content">
+      <header class="archive-heading">
+        <p class="crumb"><a href="index.html?intro=off">홈</a><span>/</span>자료실<span id="archiveCategory" class="sr-only"></span></p>
+        <h1 id="archiveTitle">자료실</h1>
+        <p id="archiveLead">분야별 인정서와 제품 자료를 확인하세요.</p>
+      </header>
+      <form class="archive-search" id="archiveSearch" role="search" aria-label="자료실 검색" hidden>
+        <label for="archiveQuery">자료 검색</label>
+        <div class="archive-search-fields">
+          <input type="search" id="archiveQuery" name="q" maxlength="120" placeholder="제목, 인정번호 또는 규격" autocomplete="off">
+          <button type="submit">검색</button>
+          <button type="button" id="archiveClear" class="archive-search-clear" hidden>초기화</button>
         </div>
-
-        <section class="sec archive-section" aria-label="자료 게시판">
-            <div class="wrap">
-                <div class="tabs archive-tabs" id="archiveTabs" role="tablist" aria-label="자료 유형"></div>
-                <form class="archive-search" id="archiveSearch" role="search" aria-label="자료실 검색" hidden>
-                    <label for="archiveQuery">자료 검색</label>
-                    <div class="archive-search-fields">
-                        <input type="search" id="archiveQuery" name="q" maxlength="120" placeholder="제목 · 인정번호 · 규격 검색" autocomplete="off">
-                        <button type="submit">검색</button>
-                        <button type="button" id="archiveClear" class="archive-search-clear" hidden>초기화</button>
-                    </div>
-                </form>
-                <p class="sr-only" id="archiveStatus" role="status"></p>
-                <div id="archivePanel" aria-busy="true"><p class="empty">자료를 불러오는 중입니다…</p></div>
-                <noscript><p class="empty">자료 목록을 보려면 JavaScript를 켜 주세요. 자료 요청은 <a href="index.html#contact">문의하기</a>를 이용해 주세요.</p></noscript>
-            </div>
-        </section>
-    </main>
+      </form>
+      <div class="tabs archive-tabs" id="archiveTabs" role="tablist" aria-label="자료 유형"></div>
+      <p class="sr-only" id="archiveStatus" role="status"></p>
+      <div id="archivePanel" aria-busy="true"><p class="empty">자료를 불러오는 중입니다…</p></div>
+      <noscript><p class="empty">자료 목록을 보려면 JavaScript를 켜 주세요. 자료 요청은 <a href="index.html#contact">문의하기</a>를 이용해 주세요.</p></noscript>
+    </div>
+  </div>
+</main>
 
     <!-- ===== Footer (공유) ===== -->
     <footer class="ft">
@@ -210,7 +213,7 @@
     </div>
 
     <script src="assets/js/main.js?v=20261023d"></script>
-    <script src="assets/js/pages.js?v=20261120b1"></script>
+    <script src="assets/js/pages.js?v=20261203e1"></script>
     <script>
       DOENC.initArchive();
     </script>
