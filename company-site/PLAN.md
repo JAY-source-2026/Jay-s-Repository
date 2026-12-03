@@ -1,3 +1,104 @@
+# 2026-12-03 — 승인한 자료실 개선안 커밋·공개 배포 완료
+
+**다음 재개는 이 기록부터 읽는다.** 사용자가 “좋아 지금 작업한 자료실 커밋하고 배포해줘”라고 명시적으로 승인했다. 아래 마지막 자료실 샘플을 실제 홈페이지에 적용하고 `main`과 `gh-pages`에 커밋·push, 공개 주소까지 검수했다. 아래 기록의 ‘샘플 단계·공개 미반영’은 당시 상태다. **기존 첫 화면은 그대로 유지한다.**
+
+- **공개 링크**: [홈페이지](https://jay-source-2026.github.io/Jay-s-Repository/company-site/), [개선 자료실](https://jay-source-2026.github.io/Jay-s-Repository/company-site/archive.html?v=20261203e1#firestop/recognition).
+- **커밋·배포**: 소스 `2ed0251a33ba36267ee52318502b5dc4e905cb0e`, 배포 `6fbbd2c902b61bab51c5fdb42811f87ae5c2c318`. [GitHub Actions 47034359954](https://github.com/JAY-source-2026/Jay-s-Repository/actions/runs/47034359954)의 build·deploy·report-build-status 모두 성공. 후속 기록 커밋은 실행 파일을 바꾸지 않는다.
+- **반영 내용**: 분야 4개 메뉴, 굵은 남색 ‘품질인정제도란?’, PC 제목·검색창 같은 줄 배치, 자료 유형·분류 정돈, 자료명과 인정번호 두 줄 표시, 목록 오른쪽 ‘PDF 열기’/‘파일 열기’, 상세 상하단 목록 복귀. 자료 내용·인정번호·PDF는 그대로다.
+- **실행 파일**: `archive.html`, 새 `assets/css/archive-layout.css`, `assets/js/pages.js`의 자료실 부분만 변경. CSS·자료실 JS 캐시 `20261203e1`. 샘플의 별도 CSS 경로·noindex 설정 없이 실제 배포 경로로 반영했다. 회사소개·고객지원의 스크립트 기능은 변경하지 않았다.
+- **보존 확인**: 최신 원격 소스 `51454bb5bf46dda2cfbbb3ff826f81d53ef51016`에서 작업했다. 승인 샘플 CSS·JS와 동일. 배포 변경은 위 3개 실행 파일과 `release.json`뿐이고 기존 공개 파일 366개는 동일하다. 첫 화면·제품 메뉴·사진·셔터 영상·3D 코드와 자료 JSON·PDF 보존. 공개 첫 화면 SHA-256 `1f8dbf392201ea2e1862fcc1f25ba68c89f086efc1725b0904f67efd74053382` 유지.
+- **검수**: 로컬 및 실제 공개 주소에서 1366·1440·1024·390·320폭 가로 넘침 없음. PC·모바일 각각 검색·빈 결과·초기화·분류·페이지 이동·상세·확대/Escape·동일 목록 및 포커스 복귀·PDF 응답·자료 유형 키보드 이동 통과. JS·내부 HTTP 오류 없음. 변경 파일 및 첫 화면·자료 JSON·signature JS/CSS 등 공개 파일 8개는 HTTP 200·패키지 바이트 동일. 실제 기기와 기존 3D 렌더링은 이번에 재검증하지 않았다.
+- **검수 기록**: `concepts/archive-publication-review/`의 `local/checks.json`, `live/checks.json`, `preservation-checks.json`, `package-checks.json`, `live-files.json`, `browser-review.mjs`, `package-review.py`. 공개 PC·모바일 캡처는 `live/archive-polished-1366.jpg`, `live/archive-polished-390.jpg`.
+- **작업공간·미리보기**: 기존 작업 폴더의 `main`도 최신 원격 이력으로 fast-forward하여 공개 기준과 맞췄다. 기존 첫 화면을 포함한 이전 공개 변경을 되돌리지 않았다. 기존 8000 서버는 계속 `company-site`를 서비스한다. 자료실 편집 미리보기는 https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/archive.html?v=20261203e1#firestop/recognition (private, 소유자 GitHub 로그인 필요). 기존 `concepts/navigation-archive-sample/` 비교 시안은 이력으로 보존한다.
+- **백업·다음 작업**: 기존 미커밋 `AGENTS.md`·`PLAN.md`와 갱신 대상 파일은 `.local-backups/doenc-archive-20261203-before/`에 보존하고, 로컬 최신 기록과 원격의 11월 20일 기록을 함께 합쳤다. 기존 원본 자료·미추적 샘플은 보존한다. 별도 작업본 `/tmp/doenc-archive-release-20261203`, 배포 작업본 `/tmp/doenc-archive-pages-20261203`, 패키지 `/tmp/doenc-archive-package-20261203`는 보조 검수 위치이며 최신 근거는 Git 원격과 이 기록이다. 첫 화면 변경 금지, 본사·공장 주소와 최신 ISO 인증서 미확인 사항 유지.
+
+---
+
+# 2026-12-03 — 경쟁업체 자료실 비교 후 마지막 정돈 샘플
+
+**다음 재개는 이 기록부터 읽는다.** 사용자가 https://www.eyecapkorea.com/ko/support/resources 와 마지막으로 비교해 더 세련되게 바꿀 부분을 바꾸자고 요청했다. 실제 공개 자료실의 PC·모바일 화면을 열어 비교한 뒤 **현재 자료실 샘플만** 다듬었다. 기존 첫 화면은 유지한다. 원본 반영·커밋·공개 배포는 하지 않았다.
+
+- **공개 홈페이지**: https://jay-source-2026.github.io/Jay-s-Repository/company-site/ . 공개 기준 소스 `51cb2b5758d744b7077c87e7010f158fa2dbd06f` / 배포 `cf20ec67cc24f679357dfe96260d9fe3386410bf`. 이번 작업은 이 고정 기준의 샘플에만 적용했다. 원래 로컬 홈페이지는 공개본보다 이전이므로 그대로 배포하지 않는다.
+- **최신 샘플**: https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/concepts/navigation-archive-sample/?page=archive&version=sample&v=20261203d1 . 상단 ‘이전 샘플 / 다듬은 샘플’로 이번 수정 직전 상태와 비교한다. 기존 첫 화면 링크는 공개 기준 원본 그대로다. private 포트이며 작업공간 소유자 GitHub 로그인 필요. 마지막 인증 외부 응답 HTTP 200.
+- **비교 판단**: 참고 사이트는 큰 안내 제목·검색창·문서 유형 필터·간결한 행 목록과 명확한 다운로드 동작을 사용한다. 우리 자료실에서는 간결한 목록과 명확한 원문 동작을 참고했다. 기존 분야 4개, 자료 유형·세부 분류, 문서 상세·확대·검색·페이지 기능 및 진한 남색 계열을 유지했다. 참고 사이트의 문서·로고·카피·코드를 가져오지 않았다. 참고 캡처와 URL/시각은 `review/eyecap-*`에 저장했다.
+- **변경**: 넓은 PC에서 분야 제목과 검색창을 같은 줄에 놓아 목록을 약 46px 위로 올렸다(1366폭 첫 행 y=462). 좁은 화면은 제목→검색→자료 유형→세부 분류 순서다. 목록 제목 PC 16px·모바일 15px, 인정번호는 아래 보조 줄 유지. 표 머리글의 회색 바탕을 흰색과 가는 선으로 정리했다. 등록일 다음 맨 오른쪽에 **‘PDF 열기’/‘파일 열기’**를 배치하고 반복된 작은 테두리 버튼을 간결한 링크로 바꿨다(누름 영역 최소 44px). 파일은 실제 원문 새 창 열기이며 내려받기라고 오표기하지 않는다. 호버 밑줄이 인정번호까지 번지던 CSS도 정리했다. **‘품질인정제도란?’의 큰 글자·굵기 700·진한 남색은 유지**했다.
+- **변경 파일·비교 기준**: `concepts/navigation-archive-sample/archive-main.html`, `archive-sample.css`, `prepare.py`, `review-shell.js`, `index.html`. 스타일·자료실 JS 캐시 `20261203d1`. 수정 직전 HTML/CSS/JS 등은 `review/before-final/`에 저장했다. `prepare.py`가 `snapshot/archive-before-final.html`을 별도 CSS/JS 기준으로 만들어 현재 샘플과 독립적으로 비교한다. 과거 `archive-before-polish.html`도 보존한다. 자산 심볼릭 링크 의존성은 아래 기록과 같다.
+- **최신 대화용 비교**: `/workspaces/Jay-s-Repository/company-site/concepts/navigation-archive-sample/review/archive-final-comparison.html` (약 316KB). 실제 PC 1366×768·모바일 390×1100의 직전/수정 후 화면이며 요청한 품질인정제도 메뉴도 포함한다. `archive-final.template.html`과 `python3 company-site/concepts/navigation-archive-sample/build-polish-comparison.py archive-final`로 생성한다. 아래의 `archive-polish-comparison.html`, `comparison.html`은 과거 이력이다.
+- **검수**: `review/final-checks.json`, `final-preservation-checks.json`, `final-comparison-checks.json`. 1366·1440·1024·390·320폭 가로 넘침 없음, PC/모바일 자료실 검색·빈 결과·초기화·분류·페이지 이동·상세·확대/Escape·목록/포커스 복귀·PDF 응답·자료 유형 키보드 이동 통과. 내부 HTTP·JS 오류 없음. 실제 렌더를 확인했고 기계 디자인 검사 탐지 없음. 비교 화면 전후·PC/모바일 전환 및 1100·390·320폭 확인. 원본 홈페이지 주요 6개 파일, 샘플 첫 화면·signature.js, 자료 JSON 해시 보존 확인. 첫 화면 3D와 실제 기기는 이번에 재검증하지 않았다.
+- **미리보기·다음 단계**: 기존 8000 서버를 계속 사용. 재개 시 포트 확인 후 비어 있을 때만 `python3 -m http.server 8000 --bind 0.0.0.0 --directory company-site`. 사용자의 후속 피드백에서 이어가며 샘플 제작 지시를 공개 반영 승인으로 해석하지 않는다. 첫 화면 변경 금지, 기존 원본·미커밋 작업 보존. 본사·공장 주소와 최신 ISO 인증서는 기존 미확인 사항으로 남는다.
+
+---
+
+# 2026-12-03 — 기존 첫 화면 유지 확정, 자료실 샘플만 소폭 다듬기
+
+**추가 반영 — 자료실 메뉴 문구·강조:** 사용자 요청으로 최신 자료실 샘플의 ‘품질인정제도’를 **‘품질인정제도란?’**으로 변경했다. 다른 메뉴와 같은 크기(PC 16px / 모바일 14px), 굵기 700, 진한 남색 `#17324b`로 조정했다. 링크는 기존 `regulation.html` 그대로. `archive-main.html`, `archive-sample.css`, `prepare.py`와 파생 샘플에 적용했으며 CSS 캐시는 `20261203c2`. PC 1366·모바일 390/320에서 문구·가로 넘침·렌더 오류 확인 완료(`review/regulation-label-render.json`, `regulation-label-*.png`). 이 변경은 현재 동작 샘플에서 확인한다. 아래 `archive-polish-comparison.html` 캡처는 이 메뉴 문구 변경 전 이력이다. 첫 화면·작업 원본·공개 홈페이지는 계속 미변경이다.
+
+**다음 재개는 이 기록부터 읽는다.** 최신 사용자 지시: “첫 화면 샘플은 새로만든게 너무 안좋다 그냥 내가 만들어놓은거 그대로 가자 변경하지마. 그리고 자료실은 방향성 괜찮으니 조금만 더 세련되게 다듬어줘”. **첫 화면 변경은 진행하지 않는다.** 아래의 두 첫 화면 시안은 승인된 디자인이 아니다. 자료실의 기존 샘플 구조를 유지한 작은 수정만 했으며, 원본 반영·커밋·공개 배포는 하지 않았다.
+
+- **공개 홈페이지**: https://jay-source-2026.github.io/Jay-s-Repository/company-site/ . 공개 기준 소스 `51cb2b5758d744b7077c87e7010f158fa2dbd06f` / 배포 `cf20ec67cc24f679357dfe96260d9fe3386410bf`를 유지한다. 오래된 원래 로컬 홈페이지를 그대로 배포하지 않는다.
+- **최신 자료실 샘플**: https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/concepts/navigation-archive-sample/?page=archive&version=sample . 이제 기본 진입도 자료실이다. 상단 **이전 샘플 / 다듬은 샘플**로 이번 수정 전후를 비교하고, ‘기존 첫 화면’ 링크는 수정 없는 공개 기준 첫 화면으로 연결한다. 포트는 private, 작업공간 소유자의 GitHub 로그인 필요. 인증 외부 요청 HTTP 200 확인.
+- **첫 화면 보존**: 실제 작업 원본은 계속 미변경. 샘플 안에만 적용했던 `home-sample.css` 참조와 `signature.js` 키보드 변경도 제거했다. 샘플 `snapshot/index.html` 및 `assets/js/signature.js`는 공개 기준 파일과 바이트 해시가 같다. 거절된 CSS·이전 비교 이미지는 이력으로만 남아 있고 활성 미리보기에서 사용하지 않는다.
+- **자료실 수정**: 왼쪽 분야 메뉴·자료 유형 탭·검색·분류·문서 목록 구조는 유지했다. 제목/목록 글자 굵기와 인정번호 자간, 분류 여백을 조정하고 중복 구분선을 줄였다. 검색창과 검색 버튼을 연결하고, PDF 버튼을 옅은 배경과 가는 테두리로 정리했다. 행 호버·키보드 포커스 시 해당 행이 보이며 자료명만 밑줄을 표시한다. 상세 제목의 굵기·자간과 모바일 간격도 소폭 조정했다. 문서 내용·인정번호·자료 건수·PDF는 그대로다.
+- **파일 및 수정 전 기록**: `concepts/navigation-archive-sample/archive-sample.css`, `prepare.py`, `review-shell.js/css`, `index.html`. 수정 전 CSS·prepare·미리보기 파일은 `review/before-polish/`. `prepare.py`는 공개 원본 첫 화면과 개선 자료실·이전 자료실 샘플을 재생성한다. 변경 없는 자산은 이전 `menu-quiet-sample/snapshot/assets/`를 상대 심볼릭 링크로 참조하므로 함께 보존한다.
+- **대화용 비교**: `/workspaces/Jay-s-Repository/company-site/concepts/navigation-archive-sample/review/archive-polish-comparison.html` (약 310KB). 실제 브라우저 PC 1366×768·모바일 390×1100 캡처로 이번 자료실 수정 전후만 표시한다. 템플릿 `archive-polish.template.html`, 생성 `build-polish-comparison.py`. 이전 `comparison.html`은 거절된 첫 화면도 들어 있는 과거 이력이므로 최신 결과로 보여 주지 않는다.
+- **검수**: `review/polish-checks.json`, `preservation-checks.json`, `polish-comparison-checks.json`. 자료실 1366·1440·1024·390·320폭 가로 넘침 없음. PC/모바일 검색·빈 결과·초기화·분류·페이지 이동·문서 상세·확대/Escape·목록 및 포커스 복귀·PDF 응답·자료 유형 키보드 이동 통과. JS/내부 HTTP 오류 없음. 비교 화면 1100·390·320폭 및 PC/모바일·수정 전후 전환 통과. 기계 디자인 검사 탐지 없음. 작업 원본 주요 6개 파일과 자료 데이터 해시 동일. 첫 화면 기능·3D는 변경하지 않았으며 이번에 다시 검수하지 않았다.
+- **미리보기 서버**: 기존 포트 8000 서버를 사용했다. 재개 시 확인 후 비어 있을 때만 저장소 루트에서 `python3 -m http.server 8000 --bind 0.0.0.0 --directory company-site` 실행. 다른 서비스 종료·중복 실행 금지.
+- **다음 작업**: 이 자료실 샘플의 피드백에 따라 이어간다. 사용자가 만든 첫 화면은 그대로 유지한다. 현재는 로컬 저장만 완료했으며 실제 자료실 반영·공개 배포 승인으로 해석하지 않는다. 본사·공장 주소 확인과 최신 ISO 인증서 수령은 기존 미확인 사항이다.
+
+---
+
+# 2026-12-03 — 첫 화면 메뉴 재구성·자료실 인터페이스 새 샘플, 원본 미반영
+
+**다음 재개는 이 기록부터 읽는다.** 사용자가 이전 메뉴 정돈안은 “메뉴 구성과 버튼들이 너무 밋밋”하다고 했고, 다른 방향의 첫 화면과 “AI티” 나는 자료실 메뉴·인터페이스를 점검해 샘플을 요청했다. 아래 이전 정돈안을 확정안으로 취급하지 않는다. **이번에도 샘플 제작만 진행했고 실제 반영·커밋·배포 승인은 받지 않았다.**
+
+- **공개 홈페이지**: https://jay-source-2026.github.io/Jay-s-Repository/company-site/ . 기준 소스는 아래와 같은 공개 `51cb2b5758d744b7077c87e7010f158fa2dbd06f` / 배포 `cf20ec67cc24f679357dfe96260d9fe3386410bf`. 이번에 공개 `archive.html`이 기준 사본과 일치함을 확인했다. 오래된 원래 로컬 홈페이지 파일을 그대로 배포하지 않는다.
+- **새 샘플**: https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/concepts/navigation-archive-sample/ . 자료실 바로 보기: 같은 주소에 `?page=archive`. 상단의 **첫 화면 / 자료실**, **기존 공개본 / 새 샘플**로 전환한다. 이전 `menu-quiet-sample/`과 공개 홈페이지를 보존했다. 포트는 private이므로 작업공간 소유자의 GitHub 로그인 필요. 마지막 인증 외부 확인 HTTP 200.
+- **첫 화면**: 기존 좌우 배치·슬로건·제품 사진을 유지하고 ‘내화채움구조 / 셔터’를 전환하는 큰 버튼으로 재구성. 선택한 분야의 제품만 아래에 표시하며 제품명/모델명은 두 줄, 눌림·호버·선택 상태를 배경과 테두리로 구분한다. 시뮬레이션 버튼은 파랑, 회사소개는 테두리가 있는 보조 버튼. 반복 발광 없음. 셔터 3분류·9개 사진은 유지. 기존 키보드 ArrowDown 동작이 새 탭 구성에서도 보이도록 해당 분야를 먼저 활성화한 뒤 제품으로 포커스를 옮긴다.
+- **자료실 점검·개선**: 분야명 반복, 숨은 분야 이동, 길게 붙은 자료명·인정번호, 클릭할 수 없는 ‘파일’ 표시를 개선. PC는 왼쪽에 분야 4개와 품질인정제도 링크, 모바일은 상단 분야 메뉴. 자료 유형은 ‘인정서 / 홍보자료 / 기타자료’로 짧게 표시. 제목과 인정번호를 두 줄로 나누고 목록에서 PDF를 직접 연다. 파일이 없는 항목은 ‘준비 중’. 문서 상세에서는 상단·하단 모두 목록으로 돌아갈 수 있다. 등록일은 PC 목록과 상세에서 유지하며 모바일 목록은 제목·번호·PDF를 우선 표시한다.
+- **자료 보존**: `archive.json` 및 문서 원본·미리보기는 변경하지 않았다. 인정서 60/1/6건 등 기존 목록·분류·정렬·검색·원문 확대·목록 복귀 상태는 유지한다. 기술 조건·제품명·인정번호를 새로 작성하지 않았다. 제목에서 앞의 인정번호를 떼어 아래에 별도 표시하는 UI 변경이다.
+- **파일**: `concepts/navigation-archive-sample/`의 `home-sample.css`, `archive-main.html`, `archive-sample.css`, `review-shell.css/js`, `prepare.py`. `snapshot/`은 파생 사본으로 Git 제외. 용량 때문에 변경 없는 사진·PDF·CSS·폰트·데이터 디렉터리는 이전 `menu-quiet-sample/snapshot/assets/`를 상대 심볼릭 링크로 참조하고 HTML·JS는 독립 사본이다. 기존 샘플 폴더를 지우면 자산 링크가 끊기므로 함께 보존한다. `prepare.py`로 재생성 가능. 용량 부족 때 삭제한 것은 이번 작업의 미완성 `navigation-archive-sample/snapshot/` 복사본뿐이다.
+- **대화용 비교 화면**: `/workspaces/Jay-s-Repository/company-site/concepts/navigation-archive-sample/review/comparison.html`. 실제 새 샘플과 공개 기준 사본을 같은 PC 1366×768·모바일 390×1100에서 촬영했다. 자료실이 먼저 보이며 첫 화면·자료실 / PC·모바일 / 새 샘플·기존 공개본 전환 가능. 약 682KB. Visualize 스킬로 표시한다.
+- **검수**: `review/checks.json`. PC 1366·1440·1024, 모바일 390·320에서 가로 넘침 없음. 첫 화면 제품 5개·셔터 9개 선택, 키보드 분야 전환 확인. PC/모바일 자료실 분류·페이지 2·문서 열기·확대/Escape·동일 목록 및 포커스 복귀·인정번호 검색·검색 결과 없음·초기화·PDF 응답과 헤더·셔터 6/4/2건·매뉴얼 2건·파일 미등록 상태·자료 유형 키보드 이동 통과. 샘플 내부 HTTP 오류·JS 오류 없음. WebGL을 끈 브라우저로 UI를 확인했으므로 기존 3D 렌더링과 실제 기기는 재검증하지 않았다. 변경 파일의 Impeccable 기계 검사에서 탐지 항목 없음(디자인 판정과 별개).
+- **저장·다음 작업**: 로컬 저장만 했으며 원본 메인 주요 파일 해시와 자료실 데이터 해시는 기존과 같다. 사용자에게 새 두 샘플을 보여 주고 피드백에 따라 조정한다. 공개 적용 요청이 오면 최신 공개 소스와 로컬 기록의 차이를 먼저 정리한다. 본사·공장 주소와 최신 ISO 인증서는 기존 미확인 사항으로 남는다.
+
+---
+
+# 2026-12-03 — 메뉴 정돈안 동작 샘플 제작, 원본·공개 홈페이지 미반영
+
+**다음 재개는 이 기록부터 읽는다.** 사용자가 “메뉴정돈 진행해서 샘플로 먼저 보여줘”라고 요청했다. 메뉴 정돈안의 **샘플 제작**을 선택했으며 실제 홈페이지 반영·커밋·배포는 승인하지 않았다. 아래 12월 2일의 ‘아직 선택하지 않았다’는 당시 기록이다.
+
+- **공개 홈페이지**: https://jay-source-2026.github.io/Jay-s-Repository/company-site/ . 실제 공개본은 이전 로컬 기록보다 최신이었다. `release.json`의 소스는 `51cb2b5758d744b7077c87e7010f158fa2dbd06f`, 공개 브랜치 기준 `cf20ec67cc24f679357dfe96260d9fe3386410bf`. 공개 메인의 셔터 3개 분류·제품 표기(단열밴드 SFBI-120)·시뮬레이션 버튼을 샘플 기준으로 유지했다. 공개 index의 SHA-256과 샘플 기준 index가 일치함을 확인했다. **기존 작업공간 index는 이 공개본보다 이전이므로 그대로 배포하면 안 된다.**
+- **새 샘플 주소**: https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/concepts/menu-quiet-sample/ . 상단 ‘기존 화면 / 메뉴 정돈안’으로 같은 페이지의 스타일을 전환한다. 제품·셔터 메뉴를 실제로 눌러볼 수 있다. 기존 `/` 미리보기 주소는 바뀌지 않은 옛 편집본이므로 수정 샘플로 안내하지 않는다.
+- **샘플 변경 범위**: 첫 화면의 기존 좌우 배치·슬로건·제품 사진을 유지. 영어 장식 문구와 제품 뒤 장식 빛을 숨기고, 반복 메뉴 상자를 구분선으로 정리. 제품명/모델명을 두 줄로 구분하고 글자·행간 조정. 셔터 3개 분류와 하위 메뉴는 그대로 접고 펼침. 시뮬레이션 버튼의 반복 발광을 없애고 차분한 색으로 정리. 다른 섹션과 제품·영상·3D 코드는 공개본 그대로다.
+- **작업 파일**: `concepts/menu-quiet-sample/`의 `index.html`, `review-shell.css/js`, `menu-quiet.css`. `snapshot/`은 공개 브랜치의 HTML·배포 자산 361개를 추출한 독립 사본이며 이 샘플 폴더의 `.gitignore`로 제외한다. `prepare.py`로 재생성할 수 있고 `source.json`에 고정 커밋과 원본 파일 해시를 저장했다. 재생성은 `python3 company-site/concepts/menu-quiet-sample/prepare.py`.
+- **대화에서 바로 보여 줄 화면**: `/workspaces/Jay-s-Repository/company-site/concepts/menu-quiet-sample/review/comparison.html`. 메뉴 정돈 샘플이 먼저 보이고 ‘기존 공개본’과 PC/모바일로 전환한다. 새 샘플의 실제 브라우저 캡처이며 12월 2일의 이전 시안을 재사용한 이미지가 아니다. Visualize 스킬에 따라 대화에 표시한다.
+- **검수**: `review/checks.json`, `quiet-1366/1440/1024/390/320.png`와 비교 캡처. 5개 폭에서 가로 넘침·누락 이미지·JS 오류·샘플 내부 HTTP 오류 없음. PC/모바일 각각 제품 5개와 셔터 사진 9개 선택, 셔터 분류 Enter 조작, 기존/정돈 스타일 전환, 시뮬레이션 링크 확인. 메뉴 검수용 브라우저에서는 WebGL을 껐으므로 3D 렌더링·실제 기기는 재검증하지 않았다. 샘플의 3D 기능 코드를 끈 것은 아니다. Impeccable 변경 파일 검사 결과 없음.
+- **접속 상태**: 포트 8000 서버는 `python3 -m http.server 8000 --bind 0.0.0.0 --directory company-site`. 해당 포트는 **private**이므로 작업공간 소유 GitHub 계정으로 로그인한 브라우저에서 열어야 한다. 마지막 검수에서 인증한 외부 샘플 요청 HTTP 200 확인. 서버 재시작 직후 일시적으로 외부 404가 발생했다가 정상화되었으므로 내부 응답만으로 외부 접속을 단정하지 않는다. 포트를 공개로 바꾸지 않았다.
+- **보존·저장 상태**: 원래 `company-site/index.html`·`signature.css`·`home.css`·`signature.js`는 12월 2일 저장 해시와 일치. 새 샘플과 재개 기록은 로컬 저장 상태이며 커밋·push·공개 배포하지 않았다. 다른 기존 미커밋 파일과 원본 자료를 보존했다.
+- **다음 순서**: 샘플에 대한 사용자 의견을 받아 그 부분만 조정. 실제 반영 요청이 오면 최신 공개 소스와 로컬 변경을 먼저 대조한 뒤 적용한다. 본사·공장 주소 표기 확인과 최신 ISO 인증서 수령은 기존 미확인 사항이다.
+
+---
+
+# 2026-12-02 — 기존 홈페이지 디자인 개선 비교 시안 저장, 원본 미반영·작업 중단
+
+**다음 재개는 이 기록부터 읽는다.** 사용자는 오늘 작업을 여기서 마치고, 내일 또는 이후 “홈페이지 작업 시작하자”라고 하면 오늘 진행한 내용과 비교 시안을 먼저 보여 달라고 요청했다. 아직 수정안을 선택하거나 실제 홈페이지 반영을 승인하지 않았다.
+
+- **공개 홈페이지**: https://jay-source-2026.github.io/Jay-s-Repository/company-site/ — 마지막 공개 배포 기록은 아래 2026-11-19 d1·e1·e2다. 오늘 홈페이지 실행 파일 변경·커밋·push·공개 배포는 하지 않았다. 아래의 기존 제품 메뉴·사진·방화셔터 영상/인정서·3D 시공 소개를 유지한다. 오늘 공개 서버의 배포 상태를 새로 검증한 것은 아니다.
+- **확정된 작업 방향**: 사용자는 “내가 만들어놓은 홈페이지 기반에서 디자인을 조금씩 수정”하고, “디자인들을 AI티가 안나게” 바꾸고 싶다고 했다. 전체 초기화·재제작은 금지다. 또한 **“바로 수정하지말고 수정 예시를 보여줘”**라고 명시했다. 재개 시에도 먼저 시안을 보여 주고 의견을 받은 뒤 정해진 부분만 반영한다.
+- **오늘 한 일**: 공식 Impeccable 스킬을 `/home/codespace/.codex/skills/impeccable/`에 설치했고, 기존 사이트 보존 원칙을 `company-site/PRODUCT.md`에 기록했다. Impeccable의 init은 제품/작업 기준을 등록하는 설정이며 사이트를 초기화하는 작업이 아니다. 별도 디자인 시스템 문서나 새 사이트를 만들지 않았다.
+- **비교 시안**: 저장소 루트 `design-previews/doenc-20261202/`에 현재 메인 첫 화면과 두 가지 수정 예시를 저장했다. 브라우저 메모리에만 스타일·배치를 적용해 촬영했으며 홈페이지 HTML·CSS·JS에는 반영하지 않았다. 실제 기존 제품 이미지, 슬로건, 메뉴 항목을 사용했다.
+  - **현재 화면**: `current-desktop.jpg`, `current-mobile.jpg`.
+  - **메뉴 정돈**: `quiet-desktop.jpg`, `quiet-mobile.jpg`. 기존 좌우 배치를 유지하고 작은 영어 장식 문구·반복되는 제품 메뉴 상자를 줄이며, 구분선·글자 크기·버튼 강조를 정리한 안.
+  - **제품 중심**: `product-desktop.jpg`, `product-mobile.jpg`. 제품 메뉴를 왼쪽 설명 아래로 모으고 오른쪽 제품 이미지에 공간을 더 준 안. 모바일은 설명→제품 이미지→메뉴 순서.
+  - 에이전트는 작은 변화로 시작하기에 **메뉴 정돈안**을 추천했다. **사용자는 아직 어느 안도 선택하지 않았다. 추천을 승인으로 취급하지 않는다.**
+- **다음 대화에서 보여 줄 비교 화면**: `/workspaces/Jay-s-Repository/design-previews/doenc-20261202/doenc-design-comparison.html`. 이미지가 포함된 약 443KB의 대화용 HTML 조각으로, 현재/메뉴 정돈/제품 중심과 PC/모바일을 전환할 수 있다. 공개 홈페이지의 새 페이지가 아니다. Visualize 스킬을 읽고 이 파일을 대화에 표시한다. 표시가 불가능하면 같은 폴더의 비교 JPG를 사용한다. 시안을 다시 만들거나 원본 홈페이지를 바꿀 필요는 없다.
+- **재현 자료·검수**: `proposal-styles.json`에 두 안의 CSS, 제품 중심안의 브라우저 DOM 이동 설명, 원본 주요 파일 SHA-256을 저장했다. `checks.json`은 PC 1366×768·모바일 390×1100 촬영에서 제품 이미지 로드, 메뉴 버튼 11개 표시, 가로 넘침·JS 오류 없음. `comparison-checks.json`은 비교 화면의 시안 전환·PC/모바일 전환과 1100/390폭 검수다. 실제 기기나 홈페이지 전체 기능 검수가 아니다. 원본 `index.html`·`signature.css`·`home.css`·`signature.js`는 저장한 해시와 일치한다.
+- **저장 상태**: 시안 폴더와 `PRODUCT.md`는 작업공간에 저장된 미커밋 파일이다. 이 재개 기록과 루트 `AGENTS.md` 안내만 추가로 수정했다. Git 커밋·공개 배포 완료 또는 별도 전체 백업으로 표현하지 않는다. 기존 원본 자료와 다른 미커밋 파일은 보존한다.
+- **미리보기**: 이번 시안 촬영용 서버는 종료했다. 대화용 비교 화면은 서버 없이 볼 수 있다. 다음 재개 때 기존 홈페이지 미리보기가 필요하면 포트 8000을 먼저 확인하고, 비어 있을 때만 저장소 루트에서 `python3 -m http.server 8000 --bind 0.0.0.0 --directory company-site`를 실행한다. 기존 편집용 주소: https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/?intro=off . 다른 서비스를 종료하거나 중복 서버를 띄우지 않는다.
+- **다음 순서**: 공개 링크 안내 → 기존 기능·자료 보존 상태와 오늘의 디자인 개선 방향 설명 → 저장된 비교 화면 표시 → 사용자 의견에 따라 수정 대상 결정. 단순 재개만으로 편집·배포를 시작하지 않는다. 기존 미확인 사항인 본사·공장 주소 표기와 최신 ISO 인증서 수령은 그대로 남아 있다.
+
+---
+
 # 2026-11-20 — c1 커밋·공개 배포 완료 (메인 ‘셔터’ 메뉴 3묶음)
 
 **현재 공개 홈페이지는 이 상태다.** 아래 c1을 사용자 지시로 `main`에 합쳐(작업 브랜치 `claude/shutter-menu-c1` fast-forward) push, 기존 `gh-pages`로 공개 배포했다. 아래 c1 기록의 ‘main 미반영·공개 배포 전’은 당시의 과거 상태다. 클라우드 세션에서 배포했다.

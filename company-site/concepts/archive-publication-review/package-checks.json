@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "source_commit": "2ed0251a33ba36267ee52318502b5dc4e905cb0e",
+  "base_deployment": "cf20ec67cc24f679357dfe96260d9fe3386410bf",
+  "package_files": 363,
+  "checked_references": 558,
+  "changed_files": [
+    "company-site/archive.html",
+    "company-site/assets/css/archive-layout.css",
+    "company-site/assets/js/pages.js",
+    "company-site/release.json"
+  ],
+  "other_deployed_files_preserved": 366,
+  "preserved_homepage_sha256": "1f8dbf392201ea2e1862fcc1f25ba68c89f086efc1725b0904f67efd74053382",
+  "sha256": {
+    "company-site/archive.html": "6f6e209743f066be0a2580771e391973fe98d8bd59451f92cec0804dcaf2e8bb",
+    "company-site/assets/css/archive-layout.css": "6782fc3886e984e1916e9be6b36b75c025a5d9ec70c73971c167cd63a8fd9504",
+    "company-site/assets/js/pages.js": "2ab8c9350b6b04c929ae39eff338dbeeb39d8789fe57fbef08e4ebbf577a143b",
+    "company-site/release.json": "ca91fda29254365dc53b9e58ca59043de1b1b9c4f149847fe88963f861f482f8"
+  }
+}

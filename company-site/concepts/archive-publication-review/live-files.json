@@ -1,0 +1,65 @@
+{
+  "verified_at": "2026-12-03T04:20:53.819536+00:00",
+  "source_commit": "2ed0251a33ba36267ee52318502b5dc4e905cb0e",
+  "deployment_commit": "6fbbd2c902b61bab51c5fdb42811f87ae5c2c318",
+  "workflow_run": 47034359954,
+  "workflow_jobs": "build, deploy and report-build-status all success",
+  "files": [
+    {
+      "path": "archive.html",
+      "status": 200,
+      "bytes": 12490,
+      "sha256": "6f6e209743f066be0a2580771e391973fe98d8bd59451f92cec0804dcaf2e8bb",
+      "matches_package": true
+    },
+    {
+      "path": "assets/css/archive-layout.css",
+      "status": 200,
+      "bytes": 10825,
+      "sha256": "6782fc3886e984e1916e9be6b36b75c025a5d9ec70c73971c167cd63a8fd9504",
+      "matches_package": true
+    },
+    {
+      "path": "assets/js/pages.js",
+      "status": 200,
+      "bytes": 32259,
+      "sha256": "2ab8c9350b6b04c929ae39eff338dbeeb39d8789fe57fbef08e4ebbf577a143b",
+      "matches_package": true
+    },
+    {
+      "path": "release.json",
+      "status": 200,
+      "bytes": 410,
+      "sha256": "ca91fda29254365dc53b9e58ca59043de1b1b9c4f149847fe88963f861f482f8",
+      "matches_package": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 59537,
+      "sha256": "1f8dbf392201ea2e1862fcc1f25ba68c89f086efc1725b0904f67efd74053382",
+      "matches_package": true
+    },
+    {
+      "path": "assets/data/archive.json",
+      "status": 200,
+      "bytes": 80834,
+      "sha256": "92bb3cdf57a64708b063fe5e6f775103159f2d752e9030b12722db7d6806853b",
+      "matches_package": true
+    },
+    {
+      "path": "assets/js/signature.js",
+      "status": 200,
+      "bytes": 11686,
+      "sha256": "6409c674c63c50209b84b3d65430296937d613b22dbe6f0f851411e326fff5d8",
+      "matches_package": true
+    },
+    {
+      "path": "assets/css/signature.css",
+      "status": 200,
+      "bytes": 17106,
+      "sha256": "5c3118c12cb45c566dc050a64003249b6f578547ea966f8737e1e9f97ed05fe3",
+      "matches_package": true
+    }
+  ]
+}

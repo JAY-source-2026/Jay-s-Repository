@@ -1,0 +1,72 @@
+{
+  "layouts": [
+    {
+      "home": null,
+      "archive": {
+        "width": 1366,
+        "scrollWidth": 1366,
+        "firstRowTop": 461.96875
+      }
+    },
+    {
+      "home": null,
+      "archive": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "firstRowTop": 461.96875
+      }
+    },
+    {
+      "home": null,
+      "archive": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "firstRowTop": 497.96875
+      }
+    },
+    {
+      "home": null,
+      "archive": {
+        "width": 390,
+        "scrollWidth": 390,
+        "firstRowTop": 691.25
+      }
+    },
+    {
+      "home": null,
+      "archive": {
+        "width": 320,
+        "scrollWidth": 320,
+        "firstRowTop": 691.25
+      }
+    }
+  ],
+  "checks": [
+    {
+      "width": 1366,
+      "pagination": true,
+      "returnFocus": true,
+      "preview": true,
+      "search": true,
+      "pdf": true,
+      "empty": true,
+      "categories": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "pagination": true,
+      "returnFocus": true,
+      "preview": true,
+      "search": true,
+      "pdf": true,
+      "empty": true,
+      "categories": true,
+      "keyboard": true
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "externalStatus": null,
+  "scope": "Archive navigation, document controls and responsive UI. Homepage unchanged."
+}
