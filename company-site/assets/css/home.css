@@ -415,3 +415,11 @@
 .search-results { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .explorer-toolbar .explorer-overview { width: auto; margin: 0; min-height: 42px; padding: 9px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; gap: 8px; }
 .explorer-toolbar { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.search-results .certificate-choice { font-weight: 700; font-size: 12px; color: #ffffff; border: 2px solid #8fb4d4; border-radius: 6px; background: #1d3a55; padding: 12px; margin-bottom: 8px; }
+.search-results .certificate-choice:hover { background: #294762; border-color: #9dbbd6; }
+
+.search-close { display: block; width: 100%; margin-top: 12px; padding: 10px; border: 1px solid #58718a; border-radius: 6px; background: transparent; color: #c9d6e2; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.search-close:hover { background: #294762; color: #fff; }
+
+.system-options { margin-top: 44px; }
+.search-title { margin: 0 0 14px; color: #eaf3fb; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }

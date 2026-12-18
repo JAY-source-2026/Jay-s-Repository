@@ -51,7 +51,7 @@ document.addEventListener('keydown',event=>{
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
 });
-const overviewHint=()=> '메뉴나 오른쪽 화살표를 눌러 인정서를 선택하면 시공 순서를 보여드립니다.';
+const overviewHint=()=> '왼쪽 검색에서 인정서를 선택하면 시공 순서를 보여드립니다.';
 function explainStep(data,index){
  const step=data.record?.steps[index];
  if(!step)return data.instructions[index]||'선택한 인정서의 시공 순서와 마감 상태를 확인합니다.';
@@ -220,6 +220,7 @@ replay.addEventListener('click',()=>api?.replay());
 const SEARCH_STEPS=[
  {key:'group',question:'어느 분야 인정서를 찾으십니까?',order:['내화채움구조','내화구조']},
  {key:'kind',question:'종류를 선택하세요.',order:['금속배관','비금속배관','금속덕트','다발배관','내화벽체']},
+ {key:'bundleKind',question:'다발배관 종류를 선택하세요.',order:['금속 다발배관','비금속 다발배관','S-gas','냉매배관','해당 없음']},
  {key:'place',question:'벽체입니까, 바닥입니까?',order:['벽체','바닥']},
  {key:'insulation',question:'보온 조건을 선택하세요.',order:['보온','비보온','중공부보온','해당 없음']},
  {key:'size',question:'사이즈를 선택하세요.',order:[]},
@@ -227,11 +228,13 @@ const SEARCH_STEPS=[
 function searchFacets(record){
  const title=record.title;
  const insulation=title.includes('중공부보온')?'중공부보온':title.includes('비보온')?'비보온':title.includes('보온')?'보온':'해당 없음';
- const drop=new Set([record.id,'벽체','바닥','보온','비보온','중공부보온','중공부관통','금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','다발배관','내화벽체','인정서']);
+ const drop=new Set([record.id,'벽체','바닥','보온','비보온','중공부보온','중공부관통','금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','다발배관','S-gas','냉매배관','내화벽체','인정서']);
  const size=title.split(/\s+/).filter(token=>token&&!drop.has(token)).join(' ')||'해당 없음';
  return {
   group:record.category==='firewall'?'내화구조':'내화채움구조',
   kind:{metal:'금속배관',polymer:'비금속배관',duct:'금속덕트',bundle:'다발배관',firewall:'내화벽체'}[record.category],
+  bundleKind:record.category!=='bundle'?'해당 없음'
+   :title.includes('비금속다발배관')?'비금속 다발배관':title.includes('금속다발배관')?'금속 다발배관':title.includes('S-gas')?'S-gas':'냉매배관',
   place:title.includes('바닥')?'바닥':'벽체',
   insulation,size,
  };
@@ -240,7 +243,6 @@ function initCertificateSearch(records){
  const wall=SYSTEMS.firewall;
  const items=[...records,{id:wall.certificate,category:'firewall',title:wall.certificate+' 벽체 내화벽체'}]
   .map(record=>({record,facets:searchFacets(record)}));
- const toggle=$('explorerSearchToggle'),panel=$('certificateSearch');
  let selections=[],manual=[];
  const filtered=()=>items.filter(item=>selections.every((value,step)=>value===undefined||item.facets[SEARCH_STEPS[step].key]===value));
  function optionsFor(step){
@@ -266,7 +268,7 @@ function initCertificateSearch(records){
   }
   const path=$('searchPath');path.replaceChildren();
   selections.forEach((value,index)=>{
-   if(value===undefined)return;
+   if(value===undefined||value==='해당 없음')return;
    const chip=document.createElement('button');chip.type='button';chip.className='search-chip';
    chip.textContent=value;chip.title='이 단계부터 다시 선택';
    chip.addEventListener('click',()=>{selections=selections.slice(0,index);manual=manual.filter(m=>m<index);render();});
@@ -297,44 +299,16 @@ function initCertificateSearch(records){
    box.append(button);
   }
  }
- toggle.addEventListener('click',()=>{
-  const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
-  if(open)render();
- });
  $('searchBack').addEventListener('click',()=>{
   const last=manual.pop();if(last===undefined)return;
   selections=selections.slice(0,last);render();
  });
  $('searchReset').addEventListener('click',()=>{selections=[];manual=[];render();});
- toggle.disabled=false;
+ render();
 }
 
 function populate(records){
- for(const [id,meta]of Object.entries(CATEGORIES)){
-  const list=$('certificates-'+id),items=records.filter(record=>record.category===id);
-  const count=document.createElement('p');count.className='certificate-count';count.textContent=items.length+'건';list.replaceChildren(count);
-  items.forEach((record,index)=>{
-   const button=document.createElement('button');button.type='button';button.className='certificate-choice';button.dataset.certificate=record.id;button.dataset.category=id;button.setAttribute('aria-pressed','false');
-   button.textContent=certificateTitle(record);button.addEventListener('click',()=>choose(id,record.id));
-   button.addEventListener('keydown',event=>{
-    const choices=[...list.querySelectorAll('button')];let next;
-    if(event.key==='ArrowDown')next=(index+1)%items.length;if(event.key==='ArrowUp')next=(index+items.length-1)%items.length;
-    if(event.key==='Home')next=0;if(event.key==='End')next=items.length-1;
-    if(next!==undefined){event.preventDefault();choices[next].focus();}
-    if(event.key==='Escape'){event.preventDefault();const toggle=document.querySelector(`[data-cert-toggle="${id}"]`);toggle.click();toggle.focus();}
-   });list.append(button);
-  });
- }
- // The fire-rated wall has one approved structure; list it like the others.
- {
-  const wall=SYSTEMS.firewall,list=$('certificates-firewall'),count=document.createElement('p'),button=document.createElement('button');
-  count.className='certificate-count';count.textContent='1건';
-  button.type='button';button.className='certificate-choice';button.dataset.certificate=wall.certificate;button.dataset.category='firewall';button.setAttribute('aria-pressed','false');
-  button.textContent=wall.certificate+' 내화벽체';button.addEventListener('click',()=>choose('firewall'));
-  button.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();const toggle=document.querySelector('[data-cert-toggle="firewall"]');toggle.click();toggle.focus();}});
-  list.replaceChildren(count,button);
- }
- $('certificateStatus').textContent='';toggles.forEach(button=>button.disabled=false);initCertificateSearch(records);
+ $('certificateStatus').textContent='';initCertificateSearch(records);
 }
 function fallback(){
  clearTimeout(hoverTimer);failed=true;api?.dispose();api=null;window.systemExplorer=null;
@@ -355,7 +329,7 @@ function startExplorer(){
  }
  loading=(async()=>{
   try{
-   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261116f4')]);populate(records);
+   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218c1')]);populate(records);
    $('explorerLoadStatus').textContent='시공 모형을 준비하고 있습니다.';
    api=await initHero3D($('hero3d'),$('explorerRender'),{onUpdate:update});
    window.systemExplorer=api;
