@@ -350,6 +350,18 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         });
         // Beveled package edges form a visible joint without an installation gap.
         animate(wrapped,index,[0,0,.24],i*.06,1.9);
+        if(!packing&&step.text.includes('고정클립')){
+          // Two fixing clips combined with the band: the clip tab rests on
+          // top of the support and is screwed down through its hole.
+          for(const sx of [-1,1]){
+            const clip=group(g);clip.userData.component='floor-fixing-clip';
+            box(.002,.03,.062,zinc,clip,pipeXs[i]+sx*(sleeveInner+.001),0,.044);
+            box(.045,.03,.002,zinc,clip,pipeXs[i]+sx*(sleeveInner+.023),0,.076);
+            const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,clip,pipeXs[i]+sx*(sleeveInner+.032),0,.079);
+            screw.castShadow=false;
+            animate(clip,index,[0,0,.24],i*.06,1.9);
+          }
+        }
       });
       animate(g,index,[0,0,0]);
       return;
