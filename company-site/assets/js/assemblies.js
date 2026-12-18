@@ -415,7 +415,10 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         if(step.layer&&!layerBases.has(step.layer))layerBases.set(step.layer,[...outerRadii]);
         const base=step.layer?layerBases.get(step.layer)[i]:outerRadii[i];
         const inner=inside?(step.kind==='band'?Math.max(r+.004,ow/2-t):r):base;
-        const starts=inside?[[-.07,.14]]:through?[[-actualLen-.075,actualLen*2+.15]]:faces.map(face=>[face>0?.085+offset:-.085-offset-actualLen,actualLen]);
+        // Floor hollow-insulation blankets pass through the slab with a
+        // long upper part and only 100mm below (상부 N㎜, 하부 100㎜).
+        const floorThrough=isFloor&&through&&/하부\s*100/.test(step.text);
+        const starts=inside?[[-.07,.14]]:floorThrough?[[-.175,actualLen+.25]]:through?[[-actualLen-.075,actualLen*2+.15]]:faces.map(face=>[face>0?.085+offset:-.085-offset-actualLen,actualLen]);
         for(const [z,l]of starts){
           if(step.kind==='blanket'){
             const blanket=wrappingBlanket({T,parent:g,inner,thickness:t,length:l,x:pipeXs[i],z,start:timing.steps[index].start,end:timing.steps[index].end-.1,material:materials.blanketFoil,owned,startAngle:isFloor?-Math.PI/2:Math.PI/2});
