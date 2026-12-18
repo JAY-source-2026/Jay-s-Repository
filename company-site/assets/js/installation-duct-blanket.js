@@ -1,7 +1,7 @@
 // A continuous sheet unrolls onto a rounded rectangular perimeter. The free
 // material stays in a compact roll tangent to the duct, like feeding a blanket
 // around a pipe; it never opens into two rigid flaps.
-export function wrappingDuctBlanket({T,parent,thickness,length,width,height,profile,x=0,z,start,end,material,owned}) {
+export function wrappingDuctBlanket({T,parent,thickness,length,width,height,profile,x=0,z,start,end,material,owned,overlap=0}) {
   const root=new T.Group();parent.add(root);root.position.set(x,0,z);
   Object.assign(root.userData,{component:'blanket-wrap',shape:'continuous-rectangular-wrap'});
   const home=root.position.clone(),columns=448;
@@ -16,10 +16,18 @@ export function wrappingDuctBlanket({T,parent,thickness,length,width,height,prof
     path.lineTo(-halfW,-halfH+radius);path.absarc(-halfW+radius,-halfH+radius,radius,Math.PI,Math.PI*1.5,false);
     path.lineTo(halfW-radius,-halfH);path.absarc(halfW-radius,-halfH+radius,radius,Math.PI*1.5,Math.PI*2,false);
     path.arcLengthDivisions=2048;
-    const total=path.getLength();
-    const section=u=>{const p=path.getPointAt(u),t=path.getTangentAt(u);return {x:p.x,y:p.y,tx:t.x,ty:t.y,nx:t.y,ny:-t.x};};
+    const perimeterLength=path.getLength(),total=perimeterLength+overlap;
+    const section=u=>{
+      const distance=u*total,extra=Math.max(0,distance-perimeterLength);
+      const at=overlap?(distance>perimeterLength?extra/perimeterLength:distance/perimeterLength):u;
+      const p=path.getPointAt(at),t=path.getTangentAt(at);
+      // The final 30mm rides over the first layer. A short bend lifts the
+      // free edge onto it instead of closing the sheet with a butt joint.
+      const lift=overlap?thickness*Math.min(1,extra/.003):0;
+      return {x:p.x+t.y*lift,y:p.y-t.x*lift,tx:t.x,ty:t.y,nx:t.y,ny:-t.x};
+    };
     const lengths=path.curves.map(c=>c.getLength()),weights=lengths.map((len,i)=>len+(path.curves[i].isEllipseCurve?.8:0)),weight=weights.reduce((a,b)=>a+b,0);
-    function travel(p){let q=p*weight,distance=0;for(let i=0;i<weights.length;i++){if(q<=weights[i])return (distance+lengths[i]*q/weights[i])/total;q-=weights[i];distance+=lengths[i];}return 1;}
+    function travel(p){let q=p*weight,distance=0;for(let i=0;i<weights.length;i++){if(q<=weights[i])return (distance+lengths[i]*q/weights[i])/perimeterLength;q-=weights[i];distance+=lengths[i];}return 1;}
     return {total,section,travel,closed:Array.from({length:columns+1},(_,i)=>section(i/columns))};
   }
   const sections=rows.map(r=>({...r,...perimeter(r.width,r.height)}));
