@@ -254,8 +254,13 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           const panel=(w,h,x,y,sign)=>{
             const piece=group(g);piece.userData.component='board-piece';piece.userData.workFace=face;piece.userData.half=sign>0?'upper':'lower';
             box(w-.002,h-.002,bd,mineral,piece,x,y,face*(.076+bd/2));
-            for(const dx of [-w/2+.015,w/2-.015])for(const dy of [-h/2+.015,h/2-.015]){
-              const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,x+dx,y+dy,face*(.079+bd));screw.rotation.x=Math.PI/2;
+            // Certificate drawing: screws in two staggered rows along the
+            // strip edges (15mm from the end, double row), not just corners.
+            const nx=Math.max(2,Math.round(w/.15)+1),ny=Math.max(2,Math.round(h/.15)+1),pts=new Set();
+            for(let i=0;i<nx;i++){const dx=-w/2+.015+i*(w-.03)/(nx-1);pts.add(dx+','+(-h/2+.015));pts.add(dx+','+(h/2-.015));}
+            for(let i=0;i<ny;i++){const dy=-h/2+.015+i*(h-.03)/(ny-1);pts.add((-w/2+.015)+','+dy);pts.add((w/2-.015)+','+dy);}
+            for(const pt of pts){const [dx,dy]=pt.split(',').map(Number);
+              const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,x+dx,y+dy,face*(.079+bd));screw.rotation.x=Math.PI/2;screw.castShadow=false;
             }
             animate(piece,index,[x*.12,sign*.32,face*.25],order++*.14,1.35);
           };
@@ -286,8 +291,17 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           box(right-cx-notch,.0012,.0006,bandCore,joint,(right+cx+notch)/2,0,face*(.076+bd+.0004));
           animate(joint,index,[0,0,0],2.3,.1);
           const fixings=group(g);
-          for(const x of [left+.02,right-.02])for(const y of [-bh+.02,bh-.02]){
-            const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,fixings,x,y,face*(.08+bd));screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          // Certificate drawings (e.g. FS-MP24-0617-15, FS-NP24-0617-6):
+          // 7 screws per board half — 3 along the outer edge (corners and
+          // middle) and 4 along the seam edge (both ends and beside the
+          // pipe notch), within 20mm of the board end.
+          for(const sign of [1,-1]){
+            const outerY=sign*(bh-.02),seamY=sign*.02;
+            const pts=[[left+.02,outerY],[(left+right)/2,outerY],[right-.02,outerY],
+              [left+.02,seamY],[cx-notch-.02,seamY],[cx+notch+.02,seamY],[right-.02,seamY]];
+            for(const [x,y] of pts){
+              const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,fixings,x,y,face*(.08+bd));screw.rotation.x=Math.PI/2;screw.castShadow=false;
+            }
           }
           animate(fixings,index,[0,0,face*.06],2.35,.65);
         });

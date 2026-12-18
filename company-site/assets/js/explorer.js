@@ -1,4 +1,4 @@
-import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261218floorprojection1';
+import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261218screws1';
 import { PRODUCTS } from './product-data.js?v=20261218a1';
 import { blanketPassesThrough } from './installation-blanket.js?v=20261109r10';
 const $=id=>document.getElementById(id);
@@ -338,7 +338,7 @@ function startExplorer(){
  }
  loading=(async()=>{
   try{
-   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218floorprojection1')]);populate(records);
+   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218screws1')]);populate(records);
    $('explorerLoadStatus').textContent='시공 모형을 준비하고 있습니다.';
    api=await initHero3D($('hero3d'),$('explorerRender'),{onUpdate:update});
    window.systemExplorer=api;

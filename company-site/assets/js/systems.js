@@ -60,7 +60,7 @@ export function applyCertificate(id) {
 }
 export function loadCertificates() {
   if (!loading) loading = (async () => {
-    const response = await fetch(new URL('../data/installation-certificates.json?v=20261218floorprojection1', import.meta.url));
+    const response = await fetch(new URL('../data/installation-certificates.json?v=20261218screws1', import.meta.url));
     if (!response.ok) throw new Error('인정서 시방 자료를 불러오지 못했습니다.');
     const data = await response.json();
     if (!Array.isArray(data.certificates) || data.certificates.length !== 60) throw new Error('인정서 시방 자료를 확인해주세요.');
