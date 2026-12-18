@@ -1,5 +1,5 @@
 import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261109r7';
-import { PRODUCTS } from './product-data.js?v=20261119f3';
+import { PRODUCTS } from './product-data.js?v=20261218a1';
 import { blanketPassesThrough } from './installation-blanket.js?v=20261109r10';
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-system]')];
@@ -119,7 +119,7 @@ function usedMaterials(data){
   name:key==='board'&&text.includes('SFB-100E')?'내화보드':key==='board'&&text.includes('내화채움보드M')?'내화채움보드M':key==='band'&&text.includes('단열밴드')?'단열밴드':MATERIALS[key].name,
   // Link to the product popup only when the certificate names that popup's exact product code.
   code:PRODUCTS[key].code,
-  exactCode:(data.record?.materials||[]).includes(PRODUCTS[key].code)||text.includes(PRODUCTS[key].code)
+  exactCode:PRODUCTS[key].code.split(' · ').some(code=>(data.record?.materials||[]).includes(code)||text.includes(code))
  }));
 }
 function details(id,mode=id?'install':'overview'){
@@ -215,6 +215,100 @@ document.querySelectorAll('[data-view-system]').forEach(a=>a.addEventListener('c
 overview.addEventListener('click',()=>choose(null));
 play.addEventListener('click',()=>api?.play());pause.addEventListener('click',()=>api?.pause());
 replay.addEventListener('click',()=>api?.replay());
+
+// Step-by-step certificate search: 분야 → 종류 → 위치 → 보온 → 사이즈.
+const SEARCH_STEPS=[
+ {key:'group',question:'어느 분야 인정서를 찾으십니까?',order:['내화채움구조','내화구조']},
+ {key:'kind',question:'종류를 선택하세요.',order:['금속배관','비금속배관','금속덕트','다발배관','내화벽체']},
+ {key:'place',question:'벽체입니까, 바닥입니까?',order:['벽체','바닥']},
+ {key:'insulation',question:'보온 조건을 선택하세요.',order:['보온','비보온','중공부보온','해당 없음']},
+ {key:'size',question:'사이즈를 선택하세요.',order:[]},
+];
+function searchFacets(record){
+ const title=record.title;
+ const insulation=title.includes('중공부보온')?'중공부보온':title.includes('비보온')?'비보온':title.includes('보온')?'보온':'해당 없음';
+ const drop=new Set([record.id,'벽체','바닥','보온','비보온','중공부보온','중공부관통','금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','다발배관','내화벽체','인정서']);
+ const size=title.split(/\s+/).filter(token=>token&&!drop.has(token)).join(' ')||'해당 없음';
+ return {
+  group:record.category==='firewall'?'내화구조':'내화채움구조',
+  kind:{metal:'금속배관',polymer:'비금속배관',duct:'금속덕트',bundle:'다발배관',firewall:'내화벽체'}[record.category],
+  place:title.includes('바닥')?'바닥':'벽체',
+  insulation,size,
+ };
+}
+function initCertificateSearch(records){
+ const wall=SYSTEMS.firewall;
+ const items=[...records,{id:wall.certificate,category:'firewall',title:wall.certificate+' 벽체 내화벽체'}]
+  .map(record=>({record,facets:searchFacets(record)}));
+ const toggle=$('explorerSearchToggle'),panel=$('certificateSearch');
+ let selections=[],manual=[];
+ const filtered=()=>items.filter(item=>selections.every((value,step)=>value===undefined||item.facets[SEARCH_STEPS[step].key]===value));
+ function optionsFor(step){
+  const counts=new Map();
+  for(const item of filtered()){const value=item.facets[SEARCH_STEPS[step].key];counts.set(value,(counts.get(value)||0)+1);}
+  const order=SEARCH_STEPS[step].order;
+  return [...counts.entries()].sort((a,b)=>{
+   const ia=order.indexOf(a[0]),ib=order.indexOf(b[0]);
+   if(ia!==-1||ib!==-1)return (ia===-1?99:ia)-(ib===-1?99:ib);
+   const na=parseInt(a[0]),nb=parseInt(b[0]);
+   if(!Number.isNaN(na)&&!Number.isNaN(nb))return na-nb;
+   return a[0].localeCompare(b[0],'ko');
+  });
+ }
+ function render(){
+  // Steps with a single remaining option are decided automatically and shown in the path.
+  let step=selections.findIndex(value=>value===undefined);
+  if(step===-1)step=selections.length;
+  while(step<SEARCH_STEPS.length){
+   const options=optionsFor(step);
+   if(options.length!==1)break;
+   selections[step]=options[0][0];step++;
+  }
+  const path=$('searchPath');path.replaceChildren();
+  selections.forEach((value,index)=>{
+   if(value===undefined)return;
+   const chip=document.createElement('button');chip.type='button';chip.className='search-chip';
+   chip.textContent=value;chip.title='이 단계부터 다시 선택';
+   chip.addEventListener('click',()=>{selections=selections.slice(0,index);manual=manual.filter(m=>m<index);render();});
+   path.append(chip);
+  });
+  const matches=filtered();
+  $('searchCount').textContent=matches.length+'건의 인정서가 남았습니다.';
+  $('searchBack').disabled=!manual.length;
+  const box=$('searchOptions'),results=$('searchResults');
+  box.replaceChildren();results.replaceChildren();
+  if(step>=SEARCH_STEPS.length){
+   $('searchQuestion').textContent='검색 결과입니다. 인정서를 누르면 시뮬레이션이 시작됩니다.';
+   for(const {record}of matches){
+    const button=document.createElement('button');button.type='button';button.className='certificate-choice';
+    button.textContent=record.category==='firewall'?record.id+' 내화벽체':certificateTitle(record);
+    button.addEventListener('click',()=>choose(record.category,record.category==='firewall'?undefined:record.id));
+    results.append(button);
+   }
+   return;
+  }
+  $('searchQuestion').textContent=SEARCH_STEPS[step].question;
+  for(const [value,count]of optionsFor(step)){
+   const button=document.createElement('button');button.type='button';button.className='search-option';
+   button.innerHTML='';const label=document.createElement('span');label.textContent=value;
+   const badge=document.createElement('small');badge.textContent=count+'건';
+   button.append(label,badge);
+   button.addEventListener('click',()=>{selections[step]=value;manual.push(step);render();});
+   box.append(button);
+  }
+ }
+ toggle.addEventListener('click',()=>{
+  const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open)render();
+ });
+ $('searchBack').addEventListener('click',()=>{
+  const last=manual.pop();if(last===undefined)return;
+  selections=selections.slice(0,last);render();
+ });
+ $('searchReset').addEventListener('click',()=>{selections=[];manual=[];render();});
+ toggle.disabled=false;
+}
+
 function populate(records){
  for(const [id,meta]of Object.entries(CATEGORIES)){
   const list=$('certificates-'+id),items=records.filter(record=>record.category===id);
@@ -240,7 +334,7 @@ function populate(records){
   button.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();const toggle=document.querySelector('[data-cert-toggle="firewall"]');toggle.click();toggle.focus();}});
   list.replaceChildren(count,button);
  }
- $('certificateStatus').textContent='';toggles.forEach(button=>button.disabled=false);
+ $('certificateStatus').textContent='';toggles.forEach(button=>button.disabled=false);initCertificateSearch(records);
 }
 function fallback(){
  clearTimeout(hoverTimer);failed=true;api?.dispose();api=null;window.systemExplorer=null;

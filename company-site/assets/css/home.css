@@ -393,3 +393,25 @@
   .shutter-certificate-pages { gap: 6px; height: auto; }
   .shutter-certificate-pages img { height: auto; }
 }
+
+/* Certificate search: step-by-step category narrowing above the system menu. */
+.explorer-search-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 0 0 16px; padding: 8px 10px; border: 1px solid #58718a; border-radius: 4px; background: #172c40; color: #d1e5f5; font: inherit; font-size: 11px; cursor: pointer; }
+.explorer-search-toggle:disabled { opacity: .4; cursor: wait; }
+.explorer-search-toggle span { font-size: 15px; line-height: 1; }
+.certificate-search { margin: 0 0 20px; padding: 12px; border: 1px solid #58718a; border-radius: 6px; background: #101f2e; }
+.certificate-search[hidden] { display: none; }
+.search-path { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.search-path:empty { display: none; }
+.search-chip { border: 1px solid #58718a; border-radius: 999px; background: #294762; color: #fff; font: inherit; font-size: 11px; padding: 4px 10px; cursor: pointer; }
+.search-question { margin: 0 0 10px; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.6; }
+.search-options { display: grid; gap: 8px; }
+.search-option { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 12px; border: 1px solid #58718a; border-radius: 6px; background: #172c40; color: #eaf3fb; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.search-option:hover { background: #294762; }
+.search-option small { color: #9dbbd6; font-size: 11px; }
+.search-actions { display: flex; gap: 8px; margin-top: 12px; }
+.search-actions button { padding: 6px 12px; border: 1px solid #58718a; border-radius: 4px; background: transparent; color: #c9d6e2; font: inherit; font-size: 11px; cursor: pointer; }
+.search-actions button:disabled { opacity: .4; cursor: default; }
+.search-count { margin: 12px 0 4px; color: var(--muted); font-size: 11px; }
+.search-results { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.explorer-toolbar .explorer-overview { width: auto; margin: 0; min-height: 42px; padding: 9px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; gap: 8px; }
+.explorer-toolbar { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
