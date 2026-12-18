@@ -1,7 +1,6 @@
 /* Material cards and one shared, accessible product detail window. */
 .material-card:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 7px; }
-.material-card .material-title > span { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; flex: none; font-size: 14px; line-height: 1; }
-.material-card:hover .material-title > span, .material-card:focus-visible .material-title > span { background: #c5ddf1; color: #101c2a; }
+.material-card:hover .material-title, .material-card:focus-visible .material-title { text-decoration: underline; text-underline-offset: 4px; }
 .material-dialog { width: min(960px, calc(100% - 64px)); max-width: none; max-height: min(780px, calc(100dvh - 64px)); margin: auto; padding: 0; border: 1px solid #647d925e; border-radius: 12px; background: #142536; color: var(--text); box-shadow: 0 32px 110px #0009; overflow: hidden; }
 .material-dialog[open] { display: flex; flex-direction: column; animation: material-enter .22s ease-out; }
 .material-dialog::backdrop { background: #040b15b8; backdrop-filter: blur(7px); }
