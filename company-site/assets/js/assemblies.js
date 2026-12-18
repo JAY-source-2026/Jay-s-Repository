@@ -200,10 +200,13 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         path.lineTo(-x+r,y);path.absarc(-x+r,y-r,r,Math.PI/2,Math.PI);
         path.lineTo(-x,-y+r);path.absarc(-x+r,-y+r,r,Math.PI,Math.PI*1.5);
         path.lineTo(x-r,-y);path.absarc(x-r,-y+r,r,Math.PI*1.5,Math.PI*2);
-        const points=path.getSpacedPoints(192).map(p=>new T.Vector3(p.x,p.y,z));
-        const geo=new T.TubeGeometry(new T.CatmullRomCurve3(points),192,.0006,6,false);
-        const loop=mesh(geo,steel,g);Object.assign(loop.userData,{component:'sgas-binding-wire',endInset:.1,diameter:.0012});
-        animate(loop,index,[0,0,face*.2],face>0?0:.4,1.4);
+        // Wire winds around the blanket progressively, like the other
+        // simulations, instead of a finished loop sliding into place.
+        const slot=timing.steps[index];
+        const wire=windingWire({T,parent:g,radius:.05,width:w-.006,height:h-.006,x:0,z,face,
+          start:slot.start+(face>0?0:slot.duration*.25),end:slot.end-.1,material:steel,owned});
+        Object.assign(wire.object.userData,{component:'sgas-binding-wire',endInset:.1,diameter:.0012});
+        parts.push(wire);
         // 75mm aluminium tape at the exposed blanket/pipe connection.
         const tapePositions=[],tapeIndices=[],edge=path.getSpacedPoints(192);
         for(const p of edge)for(const distance of [.6-.075,.6])tapePositions.push(p.x,p.y,face*(.075+distance));
