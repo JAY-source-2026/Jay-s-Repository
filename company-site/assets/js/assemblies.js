@@ -146,28 +146,9 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         }
       }
     }else if(isSgas&&step.kind==='board'){
-      // Board covers the whole opening as one fitted rectangle per face,
-      // brought in as upper and lower halves that meet in the middle.
+      // One fitted rectangular board per face, its centre cut out to the
+      // bundle outline so the pipes pass through the opening in the board.
       const bd=.0122,bw=ow+.2,bh=oh+.2;let order=0;
-      for(const face of faces){
-        for(const sign of [1,-1]){
-          const piece=group(g);piece.userData.component='sgas-board-panel';piece.userData.workFace=face;
-          box(bw,bh/2,bd,mineral,piece,0,sign*bh/4,face*(.076+bd/2));
-          for(let i=0;i<8;i++){
-            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,-bw/2+.04+i*(bw-.08)/7,sign*(bh/2-.035),face*(.079+bd));
-            screw.rotation.x=Math.PI/2;screw.castShadow=false;
-          }
-          for(const sx of [-1,1]){
-            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,sx*(bw/2-.035),sign*bh/4,face*(.079+bd));
-            screw.rotation.x=Math.PI/2;screw.castShadow=false;
-          }
-          animate(piece,index,[0,sign*.3,face*.25],order++*.16,1.6);
-        }
-        boardOutlines.push({face,left:-bw/2,right:bw/2,height:bh/2,cx:0,notchW:ow/2,notchH:oh/2,seams:[],z:face*(.076+bd+.0045)});
-      }
-    }else if(isSgas&&step.kind==='blanket'){
-      // Ceramic blanket rolled around the whole bundle: a rounded sleeve,
-      // not an angular box, extending 600mm on each side.
       const rounded=(w,h,r)=>{
         const shape=new T.Shape(),x=-w/2,y=-h/2;
         shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -176,14 +157,34 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);return shape;
       };
       for(const face of faces){
-        const outer=rounded(ow+.02,oh+.02,.09);
-        outer.holes.push(rounded(ow-.03,oh-.03,.07));
-        const geo=new T.ExtrudeGeometry(outer,{depth:.6,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:3,curveSegments:24});
+        const shape=new T.Shape();
+        shape.moveTo(-bw/2,-bh/2);shape.lineTo(bw/2,-bh/2);shape.lineTo(bw/2,bh/2);shape.lineTo(-bw/2,bh/2);shape.closePath();
+        shape.holes.push(rounded(ow-.01,oh-.01,.085));
+        const geo=new T.ExtrudeGeometry(shape,{depth:bd,bevelEnabled:false,curveSegments:32});
         owned.add(geo);
-        const sleeve=mesh(geo,materials.blanketFoil,g,0,0,face>0?.085:-.085-.6);
-        sleeve.userData.component='sgas-blanket-roll';
-        const part=animate(sleeve,index,[0,0,face*.35],face>0?0:.5,1.9);
-        part.object=sleeve;
+        const piece=group(g);piece.userData.component='sgas-board-panel';piece.userData.workFace=face;
+        mesh(geo,mineral,piece,0,0,face>0?.076:-.076-bd);
+        for(let i=0;i<8;i++)for(const sign of [-1,1]){
+          const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,-bw/2+.04+i*(bw-.08)/7,sign*(bh/2-.035),face*(.079+bd));
+          screw.rotation.x=Math.PI/2;screw.castShadow=false;
+        }
+        for(const sx of [-1,1])for(const sy of [-1,0,1]){
+          const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,sx*(bw/2-.035),sy*(bh/2-.035),face*(.079+bd));
+          screw.rotation.x=Math.PI/2;screw.castShadow=false;
+        }
+        animate(piece,index,[0,.18,face*.3],order++*.3,1.7);
+        boardOutlines.push({face,left:-bw/2,right:bw/2,height:bh/2,cx:0,notchW:ow/2,notchH:oh/2,seams:[],z:face*(.076+bd+.0045)});
+      }
+    }else if(isSgas&&step.kind==='blanket'){
+      // Ceramic blanket sheet rolled around the bundle, the same wrapping
+      // motion as the duct simulation, 600mm on each side.
+      const slot=timing.steps[index];
+      for(const face of faces){
+        const blanket=wrappingBlanket({T,parent:g,inner:0,thickness:.025,length:.6,width:ow-.02,height:oh-.02,
+          z:face>0?.085:-.085-.6,start:slot.start+(face>0?0:slot.duration*.18),end:slot.end-.1,
+          material:materials.blanketFoil,owned});
+        blanket.object.userData.component='sgas-blanket-wrap';
+        parts.push(blanket);
       }
     }else if(isSgas&&step.kind==='fixing'){
       // Binding wire looped around the rolled blanket on both sides.
