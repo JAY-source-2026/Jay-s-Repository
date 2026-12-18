@@ -1,4 +1,4 @@
-import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261109r7';
+import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261218floorprojection1';
 import { PRODUCTS } from './product-data.js?v=20261218a1';
 import { blanketPassesThrough } from './installation-blanket.js?v=20261109r10';
 const $=id=>document.getElementById(id);
@@ -150,6 +150,15 @@ function details(id,mode=id?'install':'overview'){
  }
  if(data.record){
   $('certificateSpec').querySelector('summary').textContent=data.certificate+' · 시방 상세';
+  const floor=data.record.geometry.orientation==='floor'?data.record.geometry.floorInstallation:null;
+  if(floor?.sleeve.enabled){
+   const li=document.createElement('li'),title=document.createElement('h4'),text=document.createElement('p');
+   title.textContent='슬래브·슬리브 표현';
+   text.textContent=floor.stackedFill
+    ? '슬리브 설치 예시입니다(미설치도 인정 범위에 포함). 슬리브는 원문 최소값인 마감면 위 30mm, 상층 충진재는 단면도의 돌출 형태를 설명하기 위한 20mm로 표시합니다. 충진재 돌출 20mm는 원문 지정 치수가 아닙니다.'
+    : '슬리브 설치 예시입니다(미설치도 인정 범위에 포함). 단열밴드와 슬리브는 원문 단면도처럼 슬래브 내부에서 마감합니다.';
+   li.append(title,text);$('certificateInstructions').append(li);
+  }
   data.record.steps.forEach((step,index)=>{
    const li=document.createElement('li'),title=document.createElement('h4'),text=document.createElement('p');
    title.textContent=step.title;text.textContent=step.text;
@@ -329,7 +338,7 @@ function startExplorer(){
  }
  loading=(async()=>{
   try{
-   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218floorstack1')]);populate(records);
+   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218floorprojection1')]);populate(records);
    $('explorerLoadStatus').textContent='시공 모형을 준비하고 있습니다.';
    api=await initHero3D($('hero3d'),$('explorerRender'),{onUpdate:update});
    window.systemExplorer=api;

@@ -1,5 +1,5 @@
-import { SYSTEMS } from './systems.js?v=20261109r7';
-import { buildAssembly } from './assemblies.js?v=20261218floorstack1';
+import { SYSTEMS } from './systems.js?v=20261218floorprojection1';
+import { buildAssembly } from './assemblies.js?v=20261218floorprojection1';
 import { openingBandMaterials } from './installation-band.js?v=20261110r1';
 import { buildSiteContext } from './site-context.js?v=20261106r2';
 import { FACTORY, buildFactory } from './factory.js?v=20261218c1';
@@ -282,6 +282,7 @@ export async function initHero3D(canvas, host, { onUpdate = () => {} } = {}) {
     if (m.routeGroup) m.routeGroup.visible = !active && !m.assembly?.isFloor;
     if (m.upper) m.upper.visible = !active && !m.assembly?.isFloor;
     if(m.assembly?.sectionSlab){m.wall.visible=!active;m.assembly.sectionSlab.visible=active;}
+    if(m.assembly?.floorSleeve){m.assembly.floorSleeve.visible=!active;m.assembly.sectionSleeve.visible=active;}
     const constructionTime = installing ? t : m.id==='duct'?0:SYSTEMS[m.id].duration;
     for (const p of m.parts) {
       const partTime = p.face < 0 ? SYSTEMS[m.id].duration : constructionTime;

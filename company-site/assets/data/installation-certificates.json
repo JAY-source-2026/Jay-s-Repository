@@ -1,5 +1,5 @@
 {
-  "version": "20261105r3",
+  "version": "20261218floorprojection1",
   "certificates": [
     {
       "id": "FS-MP24-0617-15",
@@ -1294,7 +1294,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -1387,7 +1410,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -1480,7 +1526,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -1573,7 +1642,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -1676,7 +1768,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -1794,6 +1909,28 @@
           "width": 700.0,
           "halfHeight": 350.0,
           "thickness": 8.84
+        },
+        "floorInstallation": {
+          "stackedFill": false,
+          "fillProjectionMm": 0,
+          "fillProjectionSourceMm": 0,
+          "fillProjectionBasis": "no-projection",
+          "layerWidthMm": null,
+          "sleeve": {
+            "enabled": false,
+            "optional": false,
+            "projectionMm": 0,
+            "projectionSourceMm": null,
+            "projectionBasis": "not-specified",
+            "thicknessMm": null,
+            "thicknessSchematic": false,
+            "material": null
+          },
+          "sourcePages": [
+            4,
+            5,
+            7
+          ]
         }
       },
       "steps": [
@@ -1897,7 +2034,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -1997,7 +2157,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -2097,7 +2280,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -2197,7 +2403,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -2312,7 +2541,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -2404,7 +2656,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            6,
+            8,
+            9
+          ]
+        }
       },
       "steps": [
         {
@@ -2496,7 +2771,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            6,
+            8,
+            9
+          ]
+        }
       },
       "steps": [
         {
@@ -2588,7 +2886,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            6,
+            8,
+            9
+          ]
+        }
       },
       "steps": [
         {
@@ -2690,7 +3011,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            6,
+            8,
+            9
+          ]
+        }
       },
       "steps": [
         {
@@ -2792,7 +3136,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            6,
+            8,
+            9
+          ]
+        }
       },
       "steps": [
         {
@@ -3539,7 +3906,29 @@
         },
         "faces": [
           -1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": false,
+          "fillProjectionMm": 0,
+          "fillProjectionSourceMm": 0,
+          "fillProjectionBasis": "no-projection",
+          "layerWidthMm": null,
+          "sleeve": {
+            "enabled": false,
+            "optional": false,
+            "projectionMm": 0,
+            "projectionSourceMm": null,
+            "projectionBasis": "not-specified",
+            "thicknessMm": null,
+            "thicknessSchematic": false,
+            "material": null
+          },
+          "sourcePages": [
+            4,
+            5,
+            7
+          ]
+        }
       },
       "steps": [
         {
@@ -3593,7 +3982,29 @@
         },
         "faces": [
           -1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": false,
+          "fillProjectionMm": 0,
+          "fillProjectionSourceMm": 0,
+          "fillProjectionBasis": "no-projection",
+          "layerWidthMm": null,
+          "sleeve": {
+            "enabled": false,
+            "optional": false,
+            "projectionMm": 0,
+            "projectionSourceMm": null,
+            "projectionBasis": "not-specified",
+            "thicknessMm": null,
+            "thicknessSchematic": false,
+            "material": null
+          },
+          "sourcePages": [
+            4,
+            5,
+            7
+          ]
+        }
       },
       "steps": [
         {
@@ -3647,7 +4058,29 @@
         },
         "faces": [
           -1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": false,
+          "fillProjectionMm": 0,
+          "fillProjectionSourceMm": 0,
+          "fillProjectionBasis": "no-projection",
+          "layerWidthMm": null,
+          "sleeve": {
+            "enabled": false,
+            "optional": false,
+            "projectionMm": 0,
+            "projectionSourceMm": null,
+            "projectionBasis": "not-specified",
+            "thicknessMm": null,
+            "thicknessSchematic": false,
+            "material": null
+          },
+          "sourcePages": [
+            4,
+            5,
+            7
+          ]
+        }
       },
       "steps": [
         {
@@ -3701,7 +4134,29 @@
         },
         "faces": [
           -1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": false,
+          "fillProjectionMm": 0,
+          "fillProjectionSourceMm": 0,
+          "fillProjectionBasis": "no-projection",
+          "layerWidthMm": null,
+          "sleeve": {
+            "enabled": false,
+            "optional": false,
+            "projectionMm": 0,
+            "projectionSourceMm": null,
+            "projectionBasis": "not-specified",
+            "thicknessMm": null,
+            "thicknessSchematic": false,
+            "material": null
+          },
+          "sourcePages": [
+            4,
+            5,
+            7
+          ]
+        }
       },
       "steps": [
         {
@@ -3760,7 +4215,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -3858,7 +4336,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -3956,7 +4457,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -4054,7 +4578,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            8
+          ]
+        }
       },
       "steps": [
         {
@@ -4153,7 +4700,30 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": true,
+          "fillProjectionMm": 20,
+          "fillProjectionSourceMm": null,
+          "fillProjectionBasis": "section-drawing-schematic",
+          "layerWidthMm": 80,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 30,
+            "projectionSourceMm": 30,
+            "projectionBasis": "minimum-from-spec",
+            "thicknessMm": 1,
+            "thicknessSchematic": true,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            5,
+            7,
+            9
+          ]
+        }
       },
       "steps": [
         {
@@ -5131,7 +5701,29 @@
         },
         "faces": [
           1
-        ]
+        ],
+        "floorInstallation": {
+          "stackedFill": false,
+          "fillProjectionMm": 0,
+          "fillProjectionSourceMm": 0,
+          "fillProjectionBasis": "no-projection",
+          "layerWidthMm": null,
+          "sleeve": {
+            "enabled": true,
+            "optional": true,
+            "projectionMm": 0,
+            "projectionSourceMm": null,
+            "projectionBasis": "flush-in-section",
+            "thicknessMm": 0.5,
+            "thicknessSchematic": false,
+            "material": "galvanized-steel"
+          },
+          "sourcePages": [
+            4,
+            6,
+            8
+          ]
+        }
       },
       "steps": [
         {

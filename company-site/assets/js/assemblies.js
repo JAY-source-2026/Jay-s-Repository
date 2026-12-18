@@ -13,6 +13,9 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
   const config = record.geometry, isFloor = config.orientation === 'floor', isDuct = record.category === 'duct', bundle = record.category === 'bundle';
   const floorBandIndex = isFloor && ['metal','polymer'].includes(record.category)
     ? record.steps.findIndex((step,index)=>step.kind==='band' && record.steps[index+1]?.kind==='packing') : -1;
+  const floorDetail = isFloor ? config.floorInstallation : null;
+  const fillTop = floorDetail?.fillProjectionMm>0 ? .075+floorDetail.fillProjectionMm/1000 : .065;
+  let floorSleeve=null, sectionSleeve=null;
   const root = new T.Group(); parent.add(root);
   const elevation=isFloor?level:CY;
   root.position.set(0, elevation, WALL_Z);
@@ -85,6 +88,31 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     section.lineTo(wallWidth/2,0);section.lineTo(wallWidth/2,back);section.lineTo(-wallWidth/2,back);section.closePath();
     sectionSlab=mesh(new T.ExtrudeGeometry(section,{depth:.15,bevelEnabled:false,curveSegments:48}),concrete,room,0,0,-.075);
     sectionSlab.userData.component='floor-section-slab';sectionSlab.visible=false;
+  }
+  if(floorDetail?.sleeve.enabled){
+    const spec=floorDetail.sleeve,t=spec.thicknessMm/1000;
+    const bottom=-.075,top=.075+spec.projectionMm/1000;
+    // Sleeve is an existing, hollow opening liner, separate from pipe insulation.
+    floorSleeve=group(room);sectionSleeve=group(room);sectionSleeve.visible=false;
+    for(const [owner,cutaway] of [[floorSleeve,false],[sectionSleeve,true]]){
+      Object.assign(owner.userData,{component:'floor-opening-sleeve',cutaway,
+        coverage:[bottom,top],projectionMm:spec.projectionMm,optional:spec.optional,
+        thicknessMm:spec.thicknessMm,sourcePages:floorDetail.sourcePages});
+      if(opening.diameter){
+        const outer=ow/2,inner=outer-t;
+        if(!cutaway)ring(outer,inner,top-bottom,zinc,owner,0,0,bottom);
+        else{
+          const shape=new T.Shape();shape.absarc(0,0,outer,0,Math.PI,false);
+          shape.lineTo(-inner,0);shape.absarc(0,0,inner,Math.PI,0,true);shape.closePath();
+          mesh(new T.ExtrudeGeometry(shape,{depth:top-bottom,bevelEnabled:false,curveSegments:48}),zinc,owner,0,0,bottom);
+        }
+      }else{
+        // Four thin sheet-metal sides; front half follows the slab cutaway.
+        box(ow,t,top-bottom,zinc,owner,0,oh/2-t/2,(bottom+top)/2);
+        if(!cutaway)box(ow,t,top-bottom,zinc,owner,0,-oh/2+t/2,(bottom+top)/2);
+        for(const sign of [-1,1])box(t,cutaway?oh/2:oh,top-bottom,zinc,owner,sign*(ow/2-t/2),cutaway?oh/4:0,(bottom+top)/2);
+      }
+    }
   }
   const pipeMaterial=config.pipeMaterial==='pvc'?pvc:config.pipeMaterial==='copper'?materials.copper:steel;
   const workLength=Math.max(.1,...record.steps.filter(s=>['blanket','glasswool','rubber'].includes(s.kind)).map(s=>(s.lengthMm||700)/1000+(s.offsetMm||0)/1000),...record.steps.flatMap(s=>Object.values(s.perNominal||{}).map(p=>(p.lengthMm||0)/1000)));
@@ -292,17 +320,19 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
       });
       return; // Neither the sleeve nor its group participates in step animation.
     }else if(floorBandIndex>=0 && (index===floorBandIndex || index===floorBandIndex+1)){
-      // Two separately packaged materials, per the user's floor-pipe clarification.
-      // Fit the stack to the existing schematic 150mm slab (not a CAD dimension):
-      // lower band -75..-5mm, upper packing -5..65mm, leaving 10mm at the top.
-      // wrappedBandRing extends toward -Z; local +Z is upward on floor models.
-      const packing=index===floorBandIndex+1, width=.07, z=packing?.065:-.005;
+      // LatheGeometry rotated +PI/2 extends toward +Z (up on floors).
+      // Position actual mesh bounds, not just its metadata, below the approved top.
+      const packing=index===floorBandIndex+1;
+      const top=floorDetail?.fillProjectionMm>0?fillTop:.065;
+      const width=Math.min((floorDetail?.layerWidthMm||70)/1000,(top+.075)/2);
+      const z=top-(packing?1:2)*width;
+      const sleeveInner=ow/2-(floorDetail?.sleeve.enabled?floorDetail.sleeve.thicknessMm/1000+.0002:0);
       radii.forEach((r,i)=>{
-        const inner=Math.min(Math.max(r,outerRadii[i]),ow/2-.001);
-        const wrapped=wrappedBandRing({T,parent:g,inner,thickness:ow/2-inner,width,x:pipeXs[i],z,materials,owned});
+        const inner=Math.min(Math.max(r,outerRadii[i]),sleeveInner-.001);
+        const wrapped=wrappedBandRing({T,parent:g,inner,thickness:sleeveInner-inner,width,x:pipeXs[i],z,materials,owned});
         Object.assign(wrapped.userData,{
           component:packing?'wrapped-floor-packing':'wrapped-opening-band',
-          materialKind:step.kind,stackLayer:packing?1:0,coverage:[z-width,z],schematic:true
+          materialKind:step.kind,stackLayer:packing?1:0,coverage:[z,z+width],schematic:true,projectionMm:floorDetail?.fillProjectionMm||0
         });
         // Beveled package edges form a visible joint without an installation gap.
         animate(wrapped,index,[0,0,.24],i*.06,1.9);
@@ -315,10 +345,15 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
       const mat=step.kind==='rubber'||step.kind==='band'?bandCore:step.kind==='packing'?wool:step.kind==='glasswool'?materials.glasswool:foil;
       const len=inside?.14:Math.max(.1,(step.lengthMm||700)/1000);
       if(isDuct){
-        const t=step.kind==='band'?.024:step.kind==='insulation-band'?.06:thickness;
+        let t=step.kind==='band'?.024:step.kind==='insulation-band'?.06:thickness;
+        if(isFloor && floorDetail && step.kind==='insulation-band'){
+          // Fit the schematic composite inside the lined opening on both axes.
+          t=Math.min(t,(ow-2.602)/2-ductThickness-floorDetail.sleeve.thicknessMm/1000-.0002,
+            (oh-.652)/2-ductThickness-floorDetail.sleeve.thicknessMm/1000-.0002);
+        }
         if(step.kind==='blanket')ductBlanketSegments=[];
         const continuousFloor=isFloor&&step.kind==='blanket'&&step.text.includes('연속시공');
-        const starts=inside?[[-.07,.14]]:continuousFloor?[[serviceEnds.back,length]]:through?[[-len-.075,len*2+.15]]:faces.map(face=>[face>0?.085:-.085-len,len]);
+        const starts=inside?[[isFloor && floorDetail?-.075:-.07,.14]]:continuousFloor?[[serviceEnds.back,length]]:through?[[-len-.075,len*2+.15]]:faces.map(face=>[face>0?.085:-.085-len,len]);
         for(const [z,l]of starts){
           const w=2.602+ductThickness*2,h=.652+ductThickness*2;
           if(step.kind==='blanket'){
@@ -387,9 +422,10 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           if(p.notch)paths.push(circle(cx,p.notch,z));
           else if(!p.skipInner)paths.push([v(-r,-p.notchH,z),v(r,-p.notchH,z),v(r,p.notchH,z),v(-r,p.notchH,z),v(-r,-p.notchH,z)]);
         }else if(isDuct){
-          const x=ow/2,y=oh/2,z=face*.09;
+          const x=ow/2,y=oh/2,z=isFloor && floorDetail?.fillProjectionMm===0?.07:face*.09;
           paths.push([v(-x,-y,z),v(x,-y,z),v(x,y,z),v(-x,y,z),v(-x,-y,z)]);
-        }else radii.forEach((r,i)=>paths.push(circle(pipeXs[i],outerRadii[i]+.003,face*.09)));
+        }else radii.forEach((r,i)=>paths.push(circle(pipeXs[i],outerRadii[i]+.003,
+          floorBandIndex>=0?fillTop+.005:face*.09)));
         const slot=timing.steps[index];
         parts.push(caulkingPass({T,parent:g,paths,materials,start:slot.start+.12,end:slot.end-.35,face,scale:isDuct?1.5:1,owned}));
       }
@@ -421,5 +457,5 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
   root.userData.certificate=record.id;
   const viewSpan=isDuct?3.5:Math.max(.8,ow+.35,(config.boardMm?.width||0)/1000*1.6);
   const viewPoints=isDuct?[]:null,workBounds=measureWork(T,root,work,parts,timing,viewPoints);
-  return {root,room,service,work,wall,sectionSlab,parts,pipes,pipeLayout,serviceEnds,viewSpan,viewPoints,workBounds,workLength,maxDiameter:Math.max(...diameters)/1000,existingInsulation:Boolean(existingInsulation),isFloor,record,owned,blanketLayer,dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});owned.forEach(geo=>geo.dispose());}};
+  return {root,room,service,work,wall,sectionSlab,floorSleeve,sectionSleeve,parts,pipes,pipeLayout,serviceEnds,viewSpan,viewPoints,workBounds,workLength,maxDiameter:Math.max(...diameters)/1000,existingInsulation:Boolean(existingInsulation),isFloor,record,owned,blanketLayer,dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});owned.forEach(geo=>geo.dispose());}};
 }
