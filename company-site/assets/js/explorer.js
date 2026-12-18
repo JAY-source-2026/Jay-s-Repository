@@ -219,7 +219,7 @@ replay.addEventListener('click',()=>api?.replay());
 // Step-by-step certificate search: 분야 → 종류 → 위치 → 보온 → 사이즈.
 const SEARCH_STEPS=[
  {key:'group',question:'어느 분야 인정서를 찾으십니까?',order:['내화채움구조','내화구조']},
- {key:'kind',question:'종류를 선택하세요.',order:['금속배관','비금속배관','금속덕트','다발배관','내화벽체']},
+ {key:'kind',question:'종류를 선택하세요.',order:['금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','S-gas 다발배관','냉매배관','내화벽체']},
  {key:'place',question:'벽체입니까, 바닥입니까?',order:['벽체','바닥']},
  {key:'insulation',question:'보온 조건을 선택하세요.',order:['보온','비보온','중공부보온','해당 없음']},
  {key:'size',question:'사이즈를 선택하세요.',order:[]},
@@ -227,11 +227,13 @@ const SEARCH_STEPS=[
 function searchFacets(record){
  const title=record.title;
  const insulation=title.includes('중공부보온')?'중공부보온':title.includes('비보온')?'비보온':title.includes('보온')?'보온':'해당 없음';
- const drop=new Set([record.id,'벽체','바닥','보온','비보온','중공부보온','중공부관통','금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','다발배관','내화벽체','인정서']);
+ const drop=new Set([record.id,'벽체','바닥','보온','비보온','중공부보온','중공부관통','금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','다발배관','S-gas','냉매배관','내화벽체','인정서']);
  const size=title.split(/\s+/).filter(token=>token&&!drop.has(token)).join(' ')||'해당 없음';
  return {
   group:record.category==='firewall'?'내화구조':'내화채움구조',
-  kind:{metal:'금속배관',polymer:'비금속배관',duct:'금속덕트',bundle:'다발배관',firewall:'내화벽체'}[record.category],
+  kind:record.category==='bundle'
+   ?(title.includes('비금속다발배관')?'비금속다발배관':title.includes('금속다발배관')?'금속다발배관':title.includes('S-gas')?'S-gas 다발배관':'냉매배관')
+   :{metal:'금속배관',polymer:'비금속배관',duct:'금속덕트',firewall:'내화벽체'}[record.category],
   place:title.includes('바닥')?'바닥':'벽체',
   insulation,size,
  };
