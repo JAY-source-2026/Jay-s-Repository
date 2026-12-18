@@ -1,4 +1,4 @@
-import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261109r7';
+import { SYSTEMS, MATERIALS, SOURCES, CATEGORIES, loadCertificates, applyCertificate } from './systems.js?v=20261218floorprojection1';
 import { PRODUCTS } from './product-data.js?v=20261218a1';
 import { blanketPassesThrough } from './installation-blanket.js?v=20261109r10';
 const $=id=>document.getElementById(id);
@@ -51,7 +51,7 @@ document.addEventListener('keydown',event=>{
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
 });
-const overviewHint=()=> '메뉴나 오른쪽 화살표를 눌러 인정서를 선택하면 시공 순서를 보여드립니다.';
+const overviewHint=()=> '왼쪽 검색에서 인정서를 선택하면 시공 순서를 보여드립니다.';
 function explainStep(data,index){
  const step=data.record?.steps[index];
  if(!step)return data.instructions[index]||'선택한 인정서의 시공 순서와 마감 상태를 확인합니다.';
@@ -150,6 +150,15 @@ function details(id,mode=id?'install':'overview'){
  }
  if(data.record){
   $('certificateSpec').querySelector('summary').textContent=data.certificate+' · 시방 상세';
+  const floor=data.record.geometry.orientation==='floor'?data.record.geometry.floorInstallation:null;
+  if(floor?.sleeve.enabled){
+   const li=document.createElement('li'),title=document.createElement('h4'),text=document.createElement('p');
+   title.textContent='슬래브·슬리브 표현';
+   text.textContent=floor.stackedFill
+    ? '슬리브 설치 예시입니다(미설치도 인정 범위에 포함). 슬리브는 원문 최소값인 마감면 위 30mm, 상층 충진재는 단면도의 돌출 형태를 설명하기 위한 20mm로 표시합니다. 충진재 돌출 20mm는 원문 지정 치수가 아닙니다.'
+    : '슬리브 설치 예시입니다(미설치도 인정 범위에 포함). 단열밴드와 슬리브는 원문 단면도처럼 슬래브 내부에서 마감합니다.';
+   li.append(title,text);$('certificateInstructions').append(li);
+  }
   data.record.steps.forEach((step,index)=>{
    const li=document.createElement('li'),title=document.createElement('h4'),text=document.createElement('p');
    title.textContent=step.title;text.textContent=step.text;
@@ -243,7 +252,6 @@ function initCertificateSearch(records){
  const wall=SYSTEMS.firewall;
  const items=[...records,{id:wall.certificate,category:'firewall',title:wall.certificate+' 벽체 내화벽체'}]
   .map(record=>({record,facets:searchFacets(record)}));
- const toggle=$('explorerSearchToggle'),panel=$('certificateSearch');
  let selections=[],manual=[];
  const filtered=()=>items.filter(item=>selections.every((value,step)=>value===undefined||item.facets[SEARCH_STEPS[step].key]===value));
  function optionsFor(step){
@@ -300,45 +308,16 @@ function initCertificateSearch(records){
    box.append(button);
   }
  }
- toggle.addEventListener('click',()=>{
-  const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
-  if(open)render();
- });
  $('searchBack').addEventListener('click',()=>{
   const last=manual.pop();if(last===undefined)return;
   selections=selections.slice(0,last);render();
  });
  $('searchReset').addEventListener('click',()=>{selections=[];manual=[];render();});
- $('searchClose').addEventListener('click',()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');});
- toggle.disabled=false;
+ render();
 }
 
 function populate(records){
- for(const [id,meta]of Object.entries(CATEGORIES)){
-  const list=$('certificates-'+id),items=records.filter(record=>record.category===id);
-  const count=document.createElement('p');count.className='certificate-count';count.textContent=items.length+'건';list.replaceChildren(count);
-  items.forEach((record,index)=>{
-   const button=document.createElement('button');button.type='button';button.className='certificate-choice';button.dataset.certificate=record.id;button.dataset.category=id;button.setAttribute('aria-pressed','false');
-   button.textContent=certificateTitle(record);button.addEventListener('click',()=>choose(id,record.id));
-   button.addEventListener('keydown',event=>{
-    const choices=[...list.querySelectorAll('button')];let next;
-    if(event.key==='ArrowDown')next=(index+1)%items.length;if(event.key==='ArrowUp')next=(index+items.length-1)%items.length;
-    if(event.key==='Home')next=0;if(event.key==='End')next=items.length-1;
-    if(next!==undefined){event.preventDefault();choices[next].focus();}
-    if(event.key==='Escape'){event.preventDefault();const toggle=document.querySelector(`[data-cert-toggle="${id}"]`);toggle.click();toggle.focus();}
-   });list.append(button);
-  });
- }
- // The fire-rated wall has one approved structure; list it like the others.
- {
-  const wall=SYSTEMS.firewall,list=$('certificates-firewall'),count=document.createElement('p'),button=document.createElement('button');
-  count.className='certificate-count';count.textContent='1건';
-  button.type='button';button.className='certificate-choice';button.dataset.certificate=wall.certificate;button.dataset.category='firewall';button.setAttribute('aria-pressed','false');
-  button.textContent=wall.certificate+' 내화벽체';button.addEventListener('click',()=>choose('firewall'));
-  button.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();const toggle=document.querySelector('[data-cert-toggle="firewall"]');toggle.click();toggle.focus();}});
-  list.replaceChildren(count,button);
- }
- $('certificateStatus').textContent='';toggles.forEach(button=>button.disabled=false);initCertificateSearch(records);
+ $('certificateStatus').textContent='';initCertificateSearch(records);
 }
 function fallback(){
  clearTimeout(hoverTimer);failed=true;api?.dispose();api=null;window.systemExplorer=null;
@@ -359,7 +338,7 @@ function startExplorer(){
  }
  loading=(async()=>{
   try{
-   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261116f4')]);populate(records);
+   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218floorprojection1')]);populate(records);
    $('explorerLoadStatus').textContent='시공 모형을 준비하고 있습니다.';
    api=await initHero3D($('hero3d'),$('explorerRender'),{onUpdate:update});
    window.systemExplorer=api;
