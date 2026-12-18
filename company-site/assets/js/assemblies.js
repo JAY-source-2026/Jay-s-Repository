@@ -146,31 +146,44 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         }
       }
     }else if(isSgas&&step.kind==='board'){
-      // Board frame strips around the opening on both faces, with screws.
-      const bd=.0122;let order=0;
+      // Board covers the whole opening as one fitted rectangle per face,
+      // brought in as upper and lower halves that meet in the middle.
+      const bd=.0122,bw=ow+.2,bh=oh+.2;let order=0;
       for(const face of faces){
-        const z=face*(.076+bd/2);
-        const pieces=[[.836,.1,0,oh/2+.045],[.836,.1,0,-(oh/2+.045)],[.1,.3145,ow/2+.045,0],[.1,.3145,-(ow/2+.045),0]];
-        for(const [w,h,x,y]of pieces){
-          const piece=group(g);piece.userData.component='sgas-board-frame';piece.userData.workFace=face;
-          box(w,h,bd,mineral,piece,x,y,z);
-          const nx=Math.max(2,Math.round(w/.18)),ny=Math.max(2,Math.round(h/.18));
-          for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
-            if(w>.2&&j>0&&j<ny-1)continue;if(h>.2&&i>0&&i<nx-1)continue;
-            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,x-w/2+.02+(w-.04)*(nx===1?.5:i/(nx-1)),y-h/2+.02+(h-.04)*(ny===1?.5:j/(ny-1)),face*(.079+bd));
+        for(const sign of [1,-1]){
+          const piece=group(g);piece.userData.component='sgas-board-panel';piece.userData.workFace=face;
+          box(bw,bh/2,bd,mineral,piece,0,sign*bh/4,face*(.076+bd/2));
+          for(let i=0;i<8;i++){
+            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,-bw/2+.04+i*(bw-.08)/7,sign*(bh/2-.035),face*(.079+bd));
             screw.rotation.x=Math.PI/2;screw.castShadow=false;
           }
-          animate(piece,index,[x*.15,y*.6,face*.25],order++*.14,1.5);
+          for(const sx of [-1,1]){
+            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,sx*(bw/2-.035),sign*bh/4,face*(.079+bd));
+            screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          }
+          animate(piece,index,[0,sign*.3,face*.25],order++*.16,1.6);
         }
-        boardOutlines.push({face,left:-(ow/2+.095),right:ow/2+.095,height:oh/2+.095,cx:0,notchW:ow/2,notchH:oh/2,seams:[],z:face*(.076+bd+.0045)});
+        boardOutlines.push({face,left:-bw/2,right:bw/2,height:bh/2,cx:0,notchW:ow/2,notchH:oh/2,seams:[],z:face*(.076+bd+.0045)});
       }
     }else if(isSgas&&step.kind==='blanket'){
-      // Ceramic blanket sleeve around the whole bundle, 600mm each side.
+      // Ceramic blanket rolled around the whole bundle: a rounded sleeve,
+      // not an angular box, extending 600mm on each side.
+      const rounded=(w,h,r)=>{
+        const shape=new T.Shape(),x=-w/2,y=-h/2;
+        shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);
+        shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+        shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);
+        shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);return shape;
+      };
       for(const face of faces){
-        const z=face>0?.085:-.085-.6;
-        const sleeve=shell(ow-.03,oh-.03,.6,.025,materials.blanketFoil,g,z);
-        sleeve.userData.component='sgas-blanket-sleeve';
-        animate(sleeve,index,[0,0,face*.35],face>0?0:.5,1.9);
+        const outer=rounded(ow+.02,oh+.02,.09);
+        outer.holes.push(rounded(ow-.03,oh-.03,.07));
+        const geo=new T.ExtrudeGeometry(outer,{depth:.6,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:3,curveSegments:24});
+        owned.add(geo);
+        const sleeve=mesh(geo,materials.blanketFoil,g,0,0,face>0?.085:-.085-.6);
+        sleeve.userData.component='sgas-blanket-roll';
+        const part=animate(sleeve,index,[0,0,face*.35],face>0?0:.5,1.9);
+        part.object=sleeve;
       }
     }else if(isSgas&&step.kind==='fixing'){
       // Binding wire loops around the blanket sleeve on both sides.
