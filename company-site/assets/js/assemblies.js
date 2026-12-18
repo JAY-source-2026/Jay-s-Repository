@@ -207,14 +207,6 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           start:slot.start+(face>0?0:slot.duration*.25),end:slot.end-.1,material:steel,owned});
         Object.assign(wire.object.userData,{component:'sgas-binding-wire',endInset:.1,diameter:.0012});
         parts.push(wire);
-        // 75mm aluminium tape at the exposed blanket/pipe connection.
-        const tapePositions=[],tapeIndices=[],edge=path.getSpacedPoints(192);
-        for(const p of edge)for(const distance of [.6-.075,.6])tapePositions.push(p.x,p.y,face*(.075+distance));
-        for(let i=0;i<edge.length-1;i++){const j=i*2;tapeIndices.push(...(face>0?[j,j+2,j+1,j+1,j+2,j+3]:[j,j+1,j+2,j+1,j+3,j+2]));}
-        const tapeGeo=new T.BufferGeometry();tapeGeo.setAttribute('position',new T.Float32BufferAttribute(tapePositions,3));
-        tapeGeo.setIndex(tapeIndices);tapeGeo.computeVertexNormals();
-        const tape=mesh(tapeGeo,foil,g);tape.userData.component='sgas-end-tape';
-        animate(tape,index,[0,0,face*.12],.2,1.2);
       }
     }else
     if(step.kind==='reinforcement'){
