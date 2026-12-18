@@ -146,33 +146,32 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         }
       }
     }else if(isSgas&&step.kind==='board'){
-      // One fitted rectangular board per face, its centre cut out to the
-      // bundle outline so the pipes pass through the opening in the board.
-      const bd=.0122,bw=ow+.2,bh=oh+.2;let order=0;
-      const rounded=(w,h,r)=>{
-        const shape=new T.Shape(),x=-w/2,y=-h/2;
-        shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);
-        shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-        shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);
-        shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);return shape;
-      };
+      // Like the metal bundle board: upper and lower pieces, each cut to the
+      // bundle outline, brought together so they meet around the pipes.
+      const bd=.0122,bw=ow+.2,bh=oh+.2,r=.085;let order=0;
       for(const face of faces){
-        const shape=new T.Shape();
-        shape.moveTo(-bw/2,-bh/2);shape.lineTo(bw/2,-bh/2);shape.lineTo(bw/2,bh/2);shape.lineTo(-bw/2,bh/2);shape.closePath();
-        shape.holes.push(rounded(ow-.01,oh-.01,.085));
-        const geo=new T.ExtrudeGeometry(shape,{depth:bd,bevelEnabled:false,curveSegments:32});
-        owned.add(geo);
-        const piece=group(g);piece.userData.component='sgas-board-panel';piece.userData.workFace=face;
-        mesh(geo,mineral,piece,0,0,face>0?.076:-.076-bd);
-        for(let i=0;i<8;i++)for(const sign of [-1,1]){
-          const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,-bw/2+.04+i*(bw-.08)/7,sign*(bh/2-.035),face*(.079+bd));
-          screw.rotation.x=Math.PI/2;screw.castShadow=false;
+        for(const sign of [1,-1]){
+          const shape=new T.Shape();
+          shape.moveTo(-bw/2,0);shape.lineTo(-ow/2+.005,0);
+          shape.lineTo(-ow/2+.005,oh/2-r);shape.quadraticCurveTo(-ow/2+.005,oh/2,-ow/2+r,oh/2);
+          shape.lineTo(ow/2-r,oh/2);shape.quadraticCurveTo(ow/2-.005,oh/2,ow/2-.005,oh/2-r);
+          shape.lineTo(ow/2-.005,0);shape.lineTo(bw/2,0);
+          shape.lineTo(bw/2,bh/2);shape.lineTo(-bw/2,bh/2);shape.closePath();
+          const geo=new T.ExtrudeGeometry(shape,{depth:bd,bevelEnabled:false,curveSegments:32});
+          owned.add(geo);
+          const piece=group(g);piece.userData.component='sgas-board-half';piece.userData.half=sign>0?'upper':'lower';piece.userData.workFace=face;
+          const panel=mesh(geo,mineral,piece,0,0,face>0?.076:-.076-bd);
+          panel.scale.y=sign;
+          for(let i=0;i<8;i++){
+            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,-bw/2+.04+i*(bw-.08)/7,sign*(bh/2-.035),face*(.079+bd));
+            screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          }
+          for(const sx of [-1,1]){
+            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,sx*(bw/2-.035),sign*bh/4,face*(.079+bd));
+            screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          }
+          animate(piece,index,[0,sign*Math.max(.22,bh*.55),face*.22],order++*.16,1.65);
         }
-        for(const sx of [-1,1])for(const sy of [-1,0,1]){
-          const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,sx*(bw/2-.035),sy*(bh/2-.035),face*(.079+bd));
-          screw.rotation.x=Math.PI/2;screw.castShadow=false;
-        }
-        animate(piece,index,[0,.18,face*.3],order++*.3,1.7);
         boardOutlines.push({face,left:-bw/2,right:bw/2,height:bh/2,cx:0,notchW:ow/2,notchH:oh/2,seams:[],z:face*(.076+bd+.0045)});
       }
     }else if(isSgas&&step.kind==='blanket'){
