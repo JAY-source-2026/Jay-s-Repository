@@ -306,6 +306,7 @@ function initCertificateSearch(records){
   selections=selections.slice(0,last);render();
  });
  $('searchReset').addEventListener('click',()=>{selections=[];manual=[];render();});
+ $('searchClose').addEventListener('click',()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');});
  toggle.disabled=false;
 }
 
