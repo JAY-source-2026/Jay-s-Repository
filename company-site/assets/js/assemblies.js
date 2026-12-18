@@ -444,7 +444,17 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         parts.push(caulkingPass({T,parent:g,paths,materials,start:slot.start+.12,end:slot.end-.35,face,scale:isDuct?1.5:1,owned}));
       }
     }else if(step.kind==='plate'){
-      for(const face of faces)for(const sign of [-1,1]){box(ow+.27,.135,.001,zinc,g,0,sign*(oh/2+.06),face*.085);box(.135,oh,.001,zinc,g,sign*(ow/2+.06),0,face*.085);}
+      // Steel cover plate (마감판, galvanized sheet 135mm wide, 75mm overlap
+      // on the support) fixed with screws along the overlap, both faces.
+      for(const face of faces)for(const sign of [-1,1]){
+        box(ow+.27,.135,.001,zinc,g,0,sign*(oh/2+.06),face*.085);
+        box(.135,oh,.001,zinc,g,sign*(ow/2+.06),0,face*.085);
+        const screwAt=(x,y)=>{const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,g,x,y,face*.088);screw.rotation.x=Math.PI/2;screw.castShadow=false;};
+        const nx=Math.max(2,Math.round((ow+.27)/.2)+1);
+        for(let i=0;i<nx;i++)screwAt(-(ow+.27)/2+.03+i*((ow+.27)-.06)/(nx-1),sign*(oh/2+.095));
+        const ny=Math.max(2,Math.round(oh/.2)+1);
+        for(let i=0;i<ny;i++)screwAt(sign*(ow/2+.095),-oh/2+.03+i*(oh-.06)/(ny-1));
+      }
     }else if(step.kind==='fixing'){
       if(isDuct&&step.text.includes('시스템')){
         const from=Math.min(...ductBlanketSegments.map(s=>s.from)),to=Math.max(...ductBlanketSegments.map(s=>s.to));
