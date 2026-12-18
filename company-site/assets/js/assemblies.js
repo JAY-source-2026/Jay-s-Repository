@@ -186,12 +186,16 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         part.object=sleeve;
       }
     }else if(isSgas&&step.kind==='fixing'){
-      // Binding wire loops around the blanket sleeve on both sides.
+      // Binding wire looped around the rolled blanket on both sides.
       for(const face of faces){
-        const loop=group(g);loop.userData.component='sgas-binding-wire';
-        const w=ow+.02,h=oh+.02,z=face*(.085+.5);
-        box(w,.002,.002,steel,loop,0,h/2,z);box(w,.002,.002,steel,loop,0,-h/2,z);
-        box(.002,h,.002,steel,loop,w/2,0,z);box(.002,h,.002,steel,loop,-w/2,0,z);
+        const w=ow+.045,h=oh+.045,r=.1,z=face*(.085+.5),points=[];
+        for(let i=0;i<64;i++){
+          const a=i/64*Math.PI*2,cx=Math.sign(Math.cos(a))*(w/2-r),cy=Math.sign(Math.sin(a))*(h/2-r);
+          points.push(new T.Vector3(cx+Math.cos(a)*r,cy+Math.sin(a)*r,z));
+        }
+        const geo=new T.TubeGeometry(new T.CatmullRomCurve3(points,true),128,.0016,6,true);
+        owned.add(geo);
+        const loop=mesh(geo,steel,g);loop.userData.component='sgas-binding-wire';
         animate(loop,index,[0,0,face*.2],face>0?0:.4,1.4);
       }
     }else 
