@@ -3247,7 +3247,7 @@
     {
       "id": "FS-NP24-0617-1",
       "category": "polymer",
-      "title": "FS-NP24-0617-1 벽체 비금속배관 50A 인정서",
+      "title": "FS-NP24-0617-1 벽체 비금속배관 50A 인정서 (자켓 타입)",
       "code": "DO-NW50-2H-J",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-1.pdf",
       "drawingPage": 4,
@@ -3302,7 +3302,7 @@
     {
       "id": "FS-NP24-0617-2",
       "category": "polymer",
-      "title": "FS-NP24-0617-2 벽체 비금속배관 100A 인정서",
+      "title": "FS-NP24-0617-2 벽체 비금속배관 100A 인정서 (자켓 타입)",
       "code": "DO-NW100-2H-J",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-2.pdf",
       "drawingPage": 4,
@@ -3357,7 +3357,7 @@
     {
       "id": "FS-NP24-0617-3",
       "category": "polymer",
-      "title": "FS-NP24-0617-3 벽체 비금속배관 150A 인정서",
+      "title": "FS-NP24-0617-3 벽체 비금속배관 150A 인정서 (자켓 타입)",
       "code": "DO-NW150-2H-J",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-3.pdf",
       "drawingPage": 4,
@@ -3412,7 +3412,7 @@
     {
       "id": "FS-NP24-0617-4",
       "category": "polymer",
-      "title": "FS-NP24-0617-4 벽체 비금속배관 200A 인정서",
+      "title": "FS-NP24-0617-4 벽체 비금속배관 200A 인정서 (자켓 타입)",
       "code": "DO-NW200-2H-J",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-4.pdf",
       "drawingPage": 4,
@@ -3467,7 +3467,7 @@
     {
       "id": "FS-NP24-0617-5",
       "category": "polymer",
-      "title": "FS-NP24-0617-5 벽체 비금속배관 250A 인정서",
+      "title": "FS-NP24-0617-5 벽체 비금속배관 250A 인정서 (자켓 타입)",
       "code": "DO-NW250-2H-J",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-5.pdf",
       "drawingPage": 4,
@@ -3522,7 +3522,7 @@
     {
       "id": "FS-NP24-0617-6",
       "category": "polymer",
-      "title": "FS-NP24-0617-6 벽체 비금속배관 50A 인정서",
+      "title": "FS-NP24-0617-6 벽체 비금속배관 50A 인정서 (보드+자켓타입)",
       "code": "DO-NW50-2H-BJ",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-6.pdf",
       "drawingPage": 4,
@@ -3595,7 +3595,7 @@
     {
       "id": "FS-NP24-0617-7",
       "category": "polymer",
-      "title": "FS-NP24-0617-7 벽체 비금속배관 100A 인정서",
+      "title": "FS-NP24-0617-7 벽체 비금속배관 100A 인정서 (보드+자켓타입)",
       "code": "DO-NW100-2H-BJ",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-7.pdf",
       "drawingPage": 4,
@@ -3668,7 +3668,7 @@
     {
       "id": "FS-NP24-0617-8",
       "category": "polymer",
-      "title": "FS-NP24-0617-8 벽체 비금속배관 150A 인정서",
+      "title": "FS-NP24-0617-8 벽체 비금속배관 150A 인정서 (보드+자켓타입)",
       "code": "DO-NW150-2H-BJ",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-8.pdf",
       "drawingPage": 4,
@@ -3741,7 +3741,7 @@
     {
       "id": "FS-NP24-0617-9",
       "category": "polymer",
-      "title": "FS-NP24-0617-9 벽체 비금속배관 200A 인정서",
+      "title": "FS-NP24-0617-9 벽체 비금속배관 200A 인정서 (보드+자켓타입)",
       "code": "DO-NW200-2H-BJ",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-9.pdf",
       "drawingPage": 4,
@@ -3814,7 +3814,7 @@
     {
       "id": "FS-NP24-0617-10",
       "category": "polymer",
-      "title": "FS-NP24-0617-10 벽체 비금속배관 250A 인정서",
+      "title": "FS-NP24-0617-10 벽체 비금속배관 250A 인정서 (보드+자켓타입)",
       "code": "DO-NW250-2H-BJ",
       "pdf": "assets/downloads/firestop-certificates/nonmetal-pipes/FS-NP24-0617-10.pdf",
       "drawingPage": 4,
