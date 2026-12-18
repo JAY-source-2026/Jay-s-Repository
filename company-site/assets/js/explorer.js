@@ -329,7 +329,7 @@ function startExplorer(){
  }
  loading=(async()=>{
   try{
-   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218sgas1')]);populate(records);
+   const [records,{initHero3D}]=await Promise.all([loadCertificates(),import('./hero3d.js?v=20261218rubber1')]);populate(records);
    $('explorerLoadStatus').textContent='시공 모형을 준비하고 있습니다.';
    api=await initHero3D($('hero3d'),$('explorerRender'),{onUpdate:update});
    window.systemExplorer=api;

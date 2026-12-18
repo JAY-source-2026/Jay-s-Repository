@@ -277,6 +277,23 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     }else if(step.kind==='brackets'){
       // Each jacket owns its hooked L brackets so they move with it when
       // seated, then the screws advance into the support on this step's clock.
+    }else if(record.id==='FS-OS25-0513-01'&&step.kind==='rubber'){
+      // PDF pp. 7–8: 19mm rubber continuously covers only the copper service.
+      // A single sleeve advances from back to front, including the wall opening.
+      pipeLayout.forEach((pipe,i)=>{
+        if(pipe.material!==materials.copper)return;
+        const sleeve=ring(radii[i]+thickness,radii[i],length,bandCore,g,pipe.x,pipe.y,serviceEnds.back);
+        Object.assign(sleeve.userData,{component:'continuous-rubber',pipe:i,
+          coverage:[serviceEnds.back,serviceEnds.front],thickness,throughSupport:true});
+        const slot=timing.steps[index];
+        const part=animate(sleeve,index,[0,0,0],0,slot.duration-.1);
+        part.update=time=>{
+          const p=Math.max(0,Math.min(1,(time-part.start)/(part.end-part.start)));
+          sleeve.scale.z=Math.max(.000001,p*p*(3-2*p));
+          sleeve.visible=time>part.start;
+        };
+        outerRadii[i]=radii[i]+thickness;
+      });
     }else if(['blanket','glasswool','rubber','packing','band','insulation-band'].includes(step.kind)){
       const isWrap=['blanket','glasswool','rubber'].includes(step.kind),inside=!isWrap;
       const through=blanketPassesThrough(step);
@@ -384,7 +401,7 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         });
       }
     }
-    animate(g,index,['board','sealant','jacket','fixing','blanket','band','insulation-band'].includes(step.kind)?[0,0,0]:[0,.12,.18]);
+    animate(g,index,((record.id==='FS-OS25-0513-01'&&step.kind==='rubber')||['board','sealant','jacket','fixing','blanket','band','insulation-band'].includes(step.kind))?[0,0,0]:[0,.12,.18]);
   });
   root.userData.certificate=record.id;
   const viewSpan=isDuct?3.5:Math.max(.8,ow+.35,(config.boardMm?.width||0)/1000*1.6);
