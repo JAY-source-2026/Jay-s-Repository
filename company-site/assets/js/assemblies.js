@@ -254,8 +254,13 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           const panel=(w,h,x,y,sign)=>{
             const piece=group(g);piece.userData.component='board-piece';piece.userData.workFace=face;piece.userData.half=sign>0?'upper':'lower';
             box(w-.002,h-.002,bd,mineral,piece,x,y,face*(.076+bd/2));
-            for(const dx of [-w/2+.015,w/2-.015])for(const dy of [-h/2+.015,h/2-.015]){
-              const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,x+dx,y+dy,face*(.079+bd));screw.rotation.x=Math.PI/2;
+            // Certificate drawing: screws in two staggered rows along the
+            // strip edges (15mm from the end, double row), not just corners.
+            const nx=Math.max(2,Math.round(w/.15)+1),ny=Math.max(2,Math.round(h/.15)+1),pts=new Set();
+            for(let i=0;i<nx;i++){const dx=-w/2+.015+i*(w-.03)/(nx-1);pts.add(dx+','+(-h/2+.015));pts.add(dx+','+(h/2-.015));}
+            for(let i=0;i<ny;i++){const dy=-h/2+.015+i*(h-.03)/(ny-1);pts.add((-w/2+.015)+','+dy);pts.add((w/2-.015)+','+dy);}
+            for(const pt of pts){const [dx,dy]=pt.split(',').map(Number);
+              const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,x+dx,y+dy,face*(.079+bd));screw.rotation.x=Math.PI/2;screw.castShadow=false;
             }
             animate(piece,index,[x*.12,sign*.32,face*.25],order++*.14,1.35);
           };
@@ -286,8 +291,17 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           box(right-cx-notch,.0012,.0006,bandCore,joint,(right+cx+notch)/2,0,face*(.076+bd+.0004));
           animate(joint,index,[0,0,0],2.3,.1);
           const fixings=group(g);
-          for(const x of [left+.02,right-.02])for(const y of [-bh+.02,bh-.02]){
-            const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,fixings,x,y,face*(.08+bd));screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          // Certificate drawings (e.g. FS-MP24-0617-15, FS-NP24-0617-6):
+          // 7 screws per board half — 3 along the outer edge (corners and
+          // middle) and 4 along the seam edge (both ends and beside the
+          // pipe notch), within 20mm of the board end.
+          for(const sign of [1,-1]){
+            const outerY=sign*(bh-.02),seamY=sign*.02;
+            const pts=[[left+.02,outerY],[(left+right)/2,outerY],[right-.02,outerY],
+              [left+.02,seamY],[cx-notch-.02,seamY],[cx+notch+.02,seamY],[right-.02,seamY]];
+            for(const [x,y] of pts){
+              const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,fixings,x,y,face*(.08+bd));screw.rotation.x=Math.PI/2;screw.castShadow=false;
+            }
           }
           animate(fixings,index,[0,0,face*.06],2.35,.65);
         });
@@ -336,6 +350,18 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         });
         // Beveled package edges form a visible joint without an installation gap.
         animate(wrapped,index,[0,0,.24],i*.06,1.9);
+        if(!packing&&step.text.includes('고정클립')){
+          // Two fixing clips combined with the band: the clip tab rests on
+          // top of the support and is screwed down through its hole.
+          for(const sx of [-1,1]){
+            const clip=group(g);clip.userData.component='floor-fixing-clip';
+            box(.002,.03,.062,zinc,clip,pipeXs[i]+sx*(sleeveInner+.001),0,.044);
+            box(.045,.03,.002,zinc,clip,pipeXs[i]+sx*(sleeveInner+.023),0,.076);
+            const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,clip,pipeXs[i]+sx*(sleeveInner+.032),0,.079);
+            screw.castShadow=false;
+            animate(clip,index,[0,0,.24],i*.06,1.9);
+          }
+        }
       });
       animate(g,index,[0,0,0]);
       return;
@@ -430,7 +456,17 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         parts.push(caulkingPass({T,parent:g,paths,materials,start:slot.start+.12,end:slot.end-.35,face,scale:isDuct?1.5:1,owned}));
       }
     }else if(step.kind==='plate'){
-      for(const face of faces)for(const sign of [-1,1]){box(ow+.27,.135,.001,zinc,g,0,sign*(oh/2+.06),face*.085);box(.135,oh,.001,zinc,g,sign*(ow/2+.06),0,face*.085);}
+      // Steel cover plate (마감판, galvanized sheet 135mm wide, 75mm overlap
+      // on the support) fixed with screws along the overlap, both faces.
+      for(const face of faces)for(const sign of [-1,1]){
+        box(ow+.27,.135,.001,zinc,g,0,sign*(oh/2+.06),face*.085);
+        box(.135,oh,.001,zinc,g,sign*(ow/2+.06),0,face*.085);
+        const screwAt=(x,y)=>{const screw=mesh(new T.CylinderGeometry(.005,.005,.008,6),steel,g,x,y,face*.088);screw.rotation.x=Math.PI/2;screw.castShadow=false;};
+        const nx=Math.max(2,Math.round((ow+.27)/.2)+1);
+        for(let i=0;i<nx;i++)screwAt(-(ow+.27)/2+.03+i*((ow+.27)-.06)/(nx-1),sign*(oh/2+.095));
+        const ny=Math.max(2,Math.round(oh/.2)+1);
+        for(let i=0;i<ny;i++)screwAt(sign*(ow/2+.095),-oh/2+.03+i*(oh-.06)/(ny-1));
+      }
     }else if(step.kind==='fixing'){
       if(isDuct&&step.text.includes('시스템')){
         const from=Math.min(...ductBlanketSegments.map(s=>s.from)),to=Math.max(...ductBlanketSegments.map(s=>s.to));
