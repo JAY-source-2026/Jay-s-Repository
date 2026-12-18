@@ -79,10 +79,6 @@ export function buildFactory({ T, scene, models, box, mesh, group, mat, concrete
       const pane = box(width - .12, 6.12, .035, blueGlass, architecture, x, 3.2, 3.59); pane.castShadow = false;
       for (let y = .3; y < roofY; y += .55) box(width, .025, .06, frameMetal, architecture, x, y, 3.62);
       for (let dx = -1.4; dx <= 1.4; dx += .4) box(.022, 6.3, .06, frameMetal, architecture, x + dx, 3.2, 3.62);
-    } else {
-      for (const [dx, color, y, h] of [[-.8, '#b92335', 4.55, 2.45], [.0, '#f0f0df', 4.55, 2.45], [.63, '#257aa9', 4.55, 2.45], [-.8, '#c8d573', 2.95, .55]]) {
-        box(.64, h, .035, mat(color, .6, .15), architecture, x + dx, y, 3.59);
-      }
     }
   }
   for (const x of [-10.05, -5.7, -1.5, 3.9, 10.15]) {

@@ -1,10 +1,1 @@
-{
-  "source_commit": "166a5192a8e76ed3121205d663b0c92391f473c5",
-  "site": "company-site",
-  "files": 361,
-  "original_documents": "private source folders excluded; approved firestop/fireproof certificates, shutter covers, and shutter manuals included",
-  "published_firestop_certificates": 60,
-  "published_fireproof_certificates": 1,
-  "published_shutter_certificates": 6,
-  "published_shutter_manuals": 2
-}
+{"source_commit":"56684fcada09af5e59af47e5b6cf9fe8a648fe7c","published_at":"2026-12-18"}

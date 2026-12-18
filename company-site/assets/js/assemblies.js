@@ -5,12 +5,17 @@ import { caulkingPass } from './installation-tools.js?v=20261106r2';
 import { openingJacket, jacketProfile } from './installation-jacket.js?v=20261109r1';
 import { measureWork } from './installation-view.js?v=20261109r9';
 import { windingWire, wirePositions } from './installation-wire.js?v=20261106r2';
-import { wrappingBlanket, blanketPassesThrough } from './installation-blanket.js?v=20261109r10';
+import { wrappingBlanket, blanketPassesThrough } from './installation-blanket.js?v=20261218sgas1';
 import { ductChannelClamps } from './installation-duct-channels.js?v=20261109r7';
-import { wrappedBandRing, wrappedDuctBands } from './installation-band.js?v=20261110r1';
+import { wrappedBandRing, wrappedBandStrip, wrappedDuctBands } from './installation-band.js?v=20261110r1';
 export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL_Z, level=3.3 }) {
   const { concrete, steel, zinc, pvc, foil, wool, mineral, bandCore, whiteSeal } = materials;
   const config = record.geometry, isFloor = config.orientation === 'floor', isDuct = record.category === 'duct', bundle = record.category === 'bundle';
+  const floorBandIndex = isFloor && ['metal','polymer'].includes(record.category)
+    ? record.steps.findIndex((step,index)=>step.kind==='band' && record.steps[index+1]?.kind==='packing') : -1;
+  const floorDetail = isFloor ? config.floorInstallation : null;
+  const fillTop = floorDetail?.fillProjectionMm>0 ? .075+floorDetail.fillProjectionMm/1000 : .065;
+  let floorSleeve=null, sectionSleeve=null;
   const root = new T.Group(); parent.add(root);
   const elevation=isFloor?level:CY;
   root.position.set(0, elevation, WALL_Z);
@@ -54,6 +59,18 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     const gap=Math.max(.02,(ow-.1-radii.reduce((a,r)=>a+2*r,0))/(radii.length-1));
     let x=-ow/2+.05;for(let i=0;i<radii.length;i++){pipeXs[i]=x+radii[i];x+=2*radii[i]+gap;}
   }
+  // S-gas (FS-MP25-0625-03): two stacked rows inside one wide opening,
+  // 50A pipes below and 25A pipes above, per the certificate drawing.
+  const isSgas=record.id==='FS-MP25-0625-03';
+  const pipeYs=radii.map(()=>0);
+  if(isSgas){
+    radii.length=0;pipeXs.length=0;pipeYs.length=0;
+    const rows=[{d:.0605,count:12,y:-.021},{d:.034,count:20,y:.03425}];
+    for(const row of rows){
+      const span=ow-.1,gap=(span-row.count*row.d)/(row.count-1);
+      for(let i=0;i<row.count;i++){radii.push(row.d/2);pipeXs.push(-span/2+row.d/2+i*(row.d+gap));pipeYs.push(row.y);}
+    }
+  }
   const wallShape=new T.Shape();const wallWidth=isFloor?Math.max(2.8,ow+.7):bayWidth;
   wallShape.moveTo(-wallWidth/2,-CY);wallShape.lineTo(wallWidth/2,-CY);wallShape.lineTo(wallWidth/2,3.08-CY);wallShape.lineTo(-wallWidth/2,3.08-CY);wallShape.closePath();
   const hole=new T.Path();
@@ -72,6 +89,31 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     sectionSlab=mesh(new T.ExtrudeGeometry(section,{depth:.15,bevelEnabled:false,curveSegments:48}),concrete,room,0,0,-.075);
     sectionSlab.userData.component='floor-section-slab';sectionSlab.visible=false;
   }
+  if(floorDetail?.sleeve.enabled){
+    const spec=floorDetail.sleeve,t=spec.thicknessMm/1000;
+    const bottom=-.075,top=.075+spec.projectionMm/1000;
+    // Sleeve is an existing, hollow opening liner, separate from pipe insulation.
+    floorSleeve=group(room);sectionSleeve=group(room);sectionSleeve.visible=false;
+    for(const [owner,cutaway] of [[floorSleeve,false],[sectionSleeve,true]]){
+      Object.assign(owner.userData,{component:'floor-opening-sleeve',cutaway,
+        coverage:[bottom,top],projectionMm:spec.projectionMm,optional:spec.optional,
+        thicknessMm:spec.thicknessMm,sourcePages:floorDetail.sourcePages});
+      if(opening.diameter){
+        const outer=ow/2,inner=outer-t;
+        if(!cutaway)ring(outer,inner,top-bottom,zinc,owner,0,0,bottom);
+        else{
+          const shape=new T.Shape();shape.absarc(0,0,outer,0,Math.PI,false);
+          shape.lineTo(-inner,0);shape.absarc(0,0,inner,Math.PI,0,true);shape.closePath();
+          mesh(new T.ExtrudeGeometry(shape,{depth:top-bottom,bevelEnabled:false,curveSegments:48}),zinc,owner,0,0,bottom);
+        }
+      }else{
+        // Four thin sheet-metal sides; front half follows the slab cutaway.
+        box(ow,t,top-bottom,zinc,owner,0,oh/2-t/2,(bottom+top)/2);
+        if(!cutaway)box(ow,t,top-bottom,zinc,owner,0,-oh/2+t/2,(bottom+top)/2);
+        for(const sign of [-1,1])box(t,cutaway?oh/2:oh,top-bottom,zinc,owner,sign*(ow/2-t/2),cutaway?oh/4:0,(bottom+top)/2);
+      }
+    }
+  }
   const pipeMaterial=config.pipeMaterial==='pvc'?pvc:config.pipeMaterial==='copper'?materials.copper:steel;
   const workLength=Math.max(.1,...record.steps.filter(s=>['blanket','glasswool','rubber'].includes(s.kind)).map(s=>(s.lengthMm||700)/1000+(s.offsetMm||0)/1000),...record.steps.flatMap(s=>Object.values(s.perNominal||{}).map(p=>(p.lengthMm||0)/1000)));
   const serviceEnds={back:isFloor?-elevation-.22:Math.min(-3.05,-workLength-.35),front:isFloor?7-elevation:Math.max(3.95,workLength+.35)};
@@ -82,8 +124,8 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     pipeLayout.push({x:0,radius:1.3,material:zinc});
   }else radii.forEach((r,i)=>{
     const material=config.pipeMaterial==='copper'&&i>0?pvc:pipeMaterial;
-    const pipe=ring(r,Math.max(.004,r-.005),length,material,service,pipeXs[i],0,serviceEnds.back);
-    pipe.userData.component=bundle?'bundle-pipe':'service-pipe';pipe.userData.ends=serviceEnds;pipes.push(pipe);pipeLayout.push({x:pipeXs[i],radius:r,material});
+    const pipe=ring(r,Math.max(.004,r-.005),length,material,service,pipeXs[i],pipeYs[i],serviceEnds.back);
+    pipe.userData.component=bundle?'bundle-pipe':'service-pipe';pipe.userData.ends=serviceEnds;pipes.push(pipe);pipeLayout.push({x:pipeXs[i],y:pipeYs[i],radius:r,material});
   });
   let outerRadii=[...radii],ductThickness=0,blanketLayer=0,ductBlanketSegments=[];
   const ductLayers=[];
@@ -110,6 +152,93 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     if(['opening','service','glasswool'].includes(step.kind))return; // Existing pipe insulation is present from the first frame.
     const g=group(work);g.userData.component=step.kind;g.userData.sourcePage=step.page;
     const thickness=(step.thicknessMm||25)/1000;
+    if(isSgas&&step.kind==='band'&&index===2){
+      // Band 1: flat strip between the 50A row and the 25A row.
+      const strip=wrappedBandStrip({T,parent:g,length:.916,thickness:.008,width:.12,materials,owned});
+      strip.position.set(0,.01325,0);strip.userData.component='sgas-band-between-rows';
+      animate(strip,index,[0,.16,.3],0,1.9);
+    }else if(isSgas&&step.kind==='band'){
+      // Band 2: lining on all four inner faces of the opening, both sides.
+      let order=0;
+      for(const face of faces){
+        const z=face*.045;
+        for(const sign of [-1,1]){
+          const strip=wrappedBandStrip({T,parent:g,length:.916,thickness:.01,width:.06,materials,owned});
+          strip.position.set(0,sign*(oh/2-.005),z);strip.userData.component='sgas-band-lining';
+          animate(strip,index,[0,sign*.14,face*.24],order++*.12,1.6);
+          const side=wrappedBandStrip({T,parent:g,length:.1845,thickness:.01,width:.06,materials,owned});
+          side.rotation.z=Math.PI/2;side.position.set(sign*(ow/2-.005),0,z);side.userData.component='sgas-band-lining';
+          animate(side,index,[sign*.14,0,face*.24],order++*.12,1.6);
+        }
+        for(const x of [-.423,-.141,.141,.423])for(const sign of [-1,1]){
+          const clip=box(.03,.012,.012,zinc,g,x,sign*(oh/2-.012),face*.078);
+          clip.userData.component='sgas-fixing-clip';animate(clip,index,[0,0,face*.1],1.5,.6);
+        }
+        // Short sides also need clips within 50mm of each strip end.
+        for(const sign of [-1,1])for(const y of [-.05725,.05725]){
+          const clip=box(.012,.015,.012,zinc,g,sign*(ow/2-.012),y,face*.078);
+          clip.userData.component='sgas-fixing-clip';animate(clip,index,[sign*.1,0,face*.1],1.5,.6);
+        }
+      }
+    }else if(isSgas&&step.kind==='board'){
+      // User direction (2026-12-18): like the metal bundle board, upper and
+      // lower pieces each cut to the bundle outline, joined around the pipes.
+      const bd=thickness,bw=ow+.1,bh=oh+.1,r=.06;let order=0;
+      for(const face of faces){
+        for(const sign of [1,-1]){
+          const shape=new T.Shape();
+          shape.moveTo(-bw/2,0);shape.lineTo(-ow/2+.05,0);
+          shape.lineTo(-ow/2+.05,.05125-r);shape.quadraticCurveTo(-ow/2+.05,.05125,-ow/2+.05+r,.05125);
+          shape.lineTo(ow/2-.05-r,.05125);shape.quadraticCurveTo(ow/2-.05,.05125,ow/2-.05,.05125-r);
+          shape.lineTo(ow/2-.05,0);shape.lineTo(bw/2,0);
+          shape.lineTo(bw/2,bh/2);shape.lineTo(-bw/2,bh/2);shape.closePath();
+          const geo=new T.ExtrudeGeometry(shape,{depth:bd,bevelEnabled:false,curveSegments:32});
+          owned.add(geo);
+          const piece=group(g);piece.userData.component='sgas-board-half';piece.userData.half=sign>0?'upper':'lower';piece.userData.workFace=face;
+          const panel=mesh(geo,mineral,piece,0,0,face>0?.075:-.075-bd);
+          panel.scale.y=sign;
+          for(let i=0;i<8;i++){
+            const screw=mesh(new T.CylinderGeometry(.0021,.0021,.006,6),steel,piece,-bw/2+.012+i*(bw-.024)/7,sign*(bh/2-.012),face*(.078+bd));
+            screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          }
+          for(const sx of [-1,1]){
+            const screw=mesh(new T.CylinderGeometry(.0021,.0021,.006,6),steel,piece,sx*(bw/2-.012),sign*bh/4,face*(.078+bd));
+            screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          }
+          animate(piece,index,[0,sign*Math.max(.22,bh*.55),face*.22],order++*.16,1.65);
+        }
+        boardOutlines.push({face,left:-bw/2,right:bw/2,height:bh/2,cx:0,notchW:ow/2-.05,notchH:.05125,seams:[],z:face*(.075+bd+.0045)});
+      }
+    }else if(isSgas&&step.kind==='blanket'){
+      // Ceramic blanket sheet rolled around the bundle, the same wrapping
+      // motion as the duct simulation, 600mm on each side.
+      const slot=timing.steps[index];
+      for(const face of faces){
+        const blanket=wrappingBlanket({T,parent:g,inner:0,thickness:.025,length:.6,width:ow-.1,height:.1025,overlap:.033,
+          z:face>0?.075:-.075-.6,start:slot.start+(face>0?0:slot.duration*.18),end:slot.end-.1,
+          material:materials.blanketFoil,owned});
+        blanket.object.userData.component='sgas-blanket-wrap';
+        parts.push(blanket);
+      }
+    }else if(isSgas&&step.kind==='fixing'){
+      // Match the blanket's rounded rectangular outer surface; the old
+      // four quadrant arcs left long diagonal chords through the insulation.
+      for(const face of faces){
+        const w=ow-.1+.052,h=.1025+.052,r=.0266,z=face*(.075+.6-.1);
+        const path=new T.Path(),x=w/2,y=h/2;
+        path.moveTo(x,-y+r);path.lineTo(x+.025,-y+r+.003);path.lineTo(x+.025,-y+r+.033);path.lineTo(x,-y+r+.036);path.lineTo(x,y-r);path.absarc(x-r,y-r,r,0,Math.PI/2);
+        path.lineTo(-x+r,y);path.absarc(-x+r,y-r,r,Math.PI/2,Math.PI);
+        path.lineTo(-x,-y+r);path.absarc(-x+r,-y+r,r,Math.PI,Math.PI*1.5);
+        path.lineTo(x-r,-y);path.absarc(x-r,-y+r,r,Math.PI*1.5,Math.PI*2);
+        // Wire winds around the blanket progressively, like the other
+        // simulations, instead of a finished loop sliding into place.
+        const slot=timing.steps[index];
+        const wire=windingWire({T,parent:g,radius:.05,width:w-.006,height:h-.006,x:0,z,face,
+          start:slot.start+(face>0?0:slot.duration*.25),end:slot.end-.1,material:steel,owned});
+        Object.assign(wire.object.userData,{component:'sgas-binding-wire',endInset:.1,diameter:.0012});
+        parts.push(wire);
+      }
+    }else
     if(step.kind==='reinforcement'){
       for(let i=0;i<pipeXs.length-1;i++)box(.045,oh+.18,.1,zinc,g,(pipeXs[i]+pipeXs[i+1])/2,0,0);
       for(const y of [-1,1])box(ow+.15,.04,.1,zinc,g,0,y*(oh/2+.02),0);
@@ -178,16 +307,53 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     }else if(step.kind==='brackets'){
       // Each jacket owns its hooked L brackets so they move with it when
       // seated, then the screws advance into the support on this step's clock.
+    }else if(record.id==='FS-OS25-0513-01'&&step.kind==='rubber'){
+      // PDF pp. 7–8: 19mm rubber continuously covers only the copper service.
+      // Preinstalled insulation stays visible from the opening check onward.
+      service.add(g);
+      pipeLayout.forEach((pipe,i)=>{
+        if(pipe.material!==materials.copper)return;
+        const sleeve=ring(radii[i]+thickness,radii[i],length,bandCore,g,pipe.x,pipe.y,serviceEnds.back);
+        Object.assign(sleeve.userData,{component:'continuous-rubber',pipe:i,
+          coverage:[serviceEnds.back,serviceEnds.front],thickness,throughSupport:true});
+        outerRadii[i]=radii[i]+thickness;
+      });
+      return; // Neither the sleeve nor its group participates in step animation.
+    }else if(floorBandIndex>=0 && (index===floorBandIndex || index===floorBandIndex+1)){
+      // LatheGeometry rotated +PI/2 extends toward +Z (up on floors).
+      // Position actual mesh bounds, not just its metadata, below the approved top.
+      const packing=index===floorBandIndex+1;
+      const top=floorDetail?.fillProjectionMm>0?fillTop:.065;
+      const width=Math.min((floorDetail?.layerWidthMm||70)/1000,(top+.075)/2);
+      const z=top-(packing?1:2)*width;
+      const sleeveInner=ow/2-(floorDetail?.sleeve.enabled?floorDetail.sleeve.thicknessMm/1000+.0002:0);
+      radii.forEach((r,i)=>{
+        const inner=Math.min(Math.max(r,outerRadii[i]),sleeveInner-.001);
+        const wrapped=wrappedBandRing({T,parent:g,inner,thickness:sleeveInner-inner,width,x:pipeXs[i],z,materials,owned});
+        Object.assign(wrapped.userData,{
+          component:packing?'wrapped-floor-packing':'wrapped-opening-band',
+          materialKind:step.kind,stackLayer:packing?1:0,coverage:[z,z+width],schematic:true,projectionMm:floorDetail?.fillProjectionMm||0
+        });
+        // Beveled package edges form a visible joint without an installation gap.
+        animate(wrapped,index,[0,0,.24],i*.06,1.9);
+      });
+      animate(g,index,[0,0,0]);
+      return;
     }else if(['blanket','glasswool','rubber','packing','band','insulation-band'].includes(step.kind)){
       const isWrap=['blanket','glasswool','rubber'].includes(step.kind),inside=!isWrap;
       const through=blanketPassesThrough(step);
       const mat=step.kind==='rubber'||step.kind==='band'?bandCore:step.kind==='packing'?wool:step.kind==='glasswool'?materials.glasswool:foil;
       const len=inside?.14:Math.max(.1,(step.lengthMm||700)/1000);
       if(isDuct){
-        const t=step.kind==='band'?.024:step.kind==='insulation-band'?.06:thickness;
+        let t=step.kind==='band'?.024:step.kind==='insulation-band'?.06:thickness;
+        if(isFloor && floorDetail && step.kind==='insulation-band'){
+          // Fit the schematic composite inside the lined opening on both axes.
+          t=Math.min(t,(ow-2.602)/2-ductThickness-floorDetail.sleeve.thicknessMm/1000-.0002,
+            (oh-.652)/2-ductThickness-floorDetail.sleeve.thicknessMm/1000-.0002);
+        }
         if(step.kind==='blanket')ductBlanketSegments=[];
         const continuousFloor=isFloor&&step.kind==='blanket'&&step.text.includes('연속시공');
-        const starts=inside?[[-.07,.14]]:continuousFloor?[[serviceEnds.back,length]]:through?[[-len-.075,len*2+.15]]:faces.map(face=>[face>0?.085:-.085-len,len]);
+        const starts=inside?[[isFloor && floorDetail?-.075:-.07,.14]]:continuousFloor?[[serviceEnds.back,length]]:through?[[-len-.075,len*2+.15]]:faces.map(face=>[face>0?.085:-.085-len,len]);
         for(const [z,l]of starts){
           const w=2.602+ductThickness*2,h=.652+ductThickness*2;
           if(step.kind==='blanket'){
@@ -254,11 +420,12 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
           if(p.seams)for(const seam of p.seams)paths.push(seam.map(([x,y])=>v(x,y,z)));
           else paths.push([v(left,0,z),v(cx-r,0,z)],[v(cx+r,0,z),v(right,0,z)]);
           if(p.notch)paths.push(circle(cx,p.notch,z));
-          else paths.push([v(-r,-p.notchH,z),v(r,-p.notchH,z),v(r,p.notchH,z),v(-r,p.notchH,z),v(-r,-p.notchH,z)]);
+          else if(!p.skipInner)paths.push([v(-r,-p.notchH,z),v(r,-p.notchH,z),v(r,p.notchH,z),v(-r,p.notchH,z),v(-r,-p.notchH,z)]);
         }else if(isDuct){
-          const x=ow/2,y=oh/2,z=face*.09;
+          const x=ow/2,y=oh/2,z=isFloor && floorDetail?.fillProjectionMm===0?.07:face*.09;
           paths.push([v(-x,-y,z),v(x,-y,z),v(x,y,z),v(-x,y,z),v(-x,-y,z)]);
-        }else radii.forEach((r,i)=>paths.push(circle(pipeXs[i],outerRadii[i]+.003,face*.09)));
+        }else radii.forEach((r,i)=>paths.push(circle(pipeXs[i],outerRadii[i]+.003,
+          floorBandIndex>=0?fillTop+.005:face*.09)));
         const slot=timing.steps[index];
         parts.push(caulkingPass({T,parent:g,paths,materials,start:slot.start+.12,end:slot.end-.35,face,scale:isDuct?1.5:1,owned}));
       }
@@ -285,10 +452,10 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         });
       }
     }
-    animate(g,index,['board','sealant','jacket','fixing','blanket','band','insulation-band'].includes(step.kind)?[0,0,0]:[0,.12,.18]);
+    animate(g,index,(['board','sealant','jacket','fixing','blanket','band','insulation-band'].includes(step.kind))?[0,0,0]:[0,.12,.18]);
   });
   root.userData.certificate=record.id;
   const viewSpan=isDuct?3.5:Math.max(.8,ow+.35,(config.boardMm?.width||0)/1000*1.6);
   const viewPoints=isDuct?[]:null,workBounds=measureWork(T,root,work,parts,timing,viewPoints);
-  return {root,room,service,work,wall,sectionSlab,parts,pipes,pipeLayout,serviceEnds,viewSpan,viewPoints,workBounds,workLength,maxDiameter:Math.max(...diameters)/1000,existingInsulation:Boolean(existingInsulation),isFloor,record,owned,blanketLayer,dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});owned.forEach(geo=>geo.dispose());}};
+  return {root,room,service,work,wall,sectionSlab,floorSleeve,sectionSleeve,parts,pipes,pipeLayout,serviceEnds,viewSpan,viewPoints,workBounds,workLength,maxDiameter:Math.max(...diameters)/1000,existingInsulation:Boolean(existingInsulation),isFloor,record,owned,blanketLayer,dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});owned.forEach(geo=>geo.dispose());}};
 }
