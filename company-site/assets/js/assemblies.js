@@ -11,6 +11,8 @@ import { wrappedBandRing, wrappedBandStrip, wrappedDuctBands } from './installat
 export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL_Z, level=3.3 }) {
   const { concrete, steel, zinc, pvc, foil, wool, mineral, bandCore, whiteSeal } = materials;
   const config = record.geometry, isFloor = config.orientation === 'floor', isDuct = record.category === 'duct', bundle = record.category === 'bundle';
+  const floorBandIndex = isFloor && ['metal','polymer'].includes(record.category)
+    ? record.steps.findIndex((step,index)=>step.kind==='band' && record.steps[index+1]?.kind==='packing') : -1;
   const root = new T.Group(); parent.add(root);
   const elevation=isFloor?level:CY;
   root.position.set(0, elevation, WALL_Z);
@@ -289,6 +291,24 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
         outerRadii[i]=radii[i]+thickness;
       });
       return; // Neither the sleeve nor its group participates in step animation.
+    }else if(floorBandIndex>=0 && (index===floorBandIndex || index===floorBandIndex+1)){
+      // Two separately packaged materials, per the user's floor-pipe clarification.
+      // Fit the stack to the existing schematic 150mm slab (not a CAD dimension):
+      // lower band -75..-5mm, upper packing -5..65mm, leaving 10mm at the top.
+      // wrappedBandRing extends toward -Z; local +Z is upward on floor models.
+      const packing=index===floorBandIndex+1, width=.07, z=packing?.065:-.005;
+      radii.forEach((r,i)=>{
+        const inner=Math.min(Math.max(r,outerRadii[i]),ow/2-.001);
+        const wrapped=wrappedBandRing({T,parent:g,inner,thickness:ow/2-inner,width,x:pipeXs[i],z,materials,owned});
+        Object.assign(wrapped.userData,{
+          component:packing?'wrapped-floor-packing':'wrapped-opening-band',
+          materialKind:step.kind,stackLayer:packing?1:0,coverage:[z-width,z],schematic:true
+        });
+        // Beveled package edges form a visible joint without an installation gap.
+        animate(wrapped,index,[0,0,.24],i*.06,1.9);
+      });
+      animate(g,index,[0,0,0]);
+      return;
     }else if(['blanket','glasswool','rubber','packing','band','insulation-band'].includes(step.kind)){
       const isWrap=['blanket','glasswool','rubber'].includes(step.kind),inside=!isWrap;
       const through=blanketPassesThrough(step);
