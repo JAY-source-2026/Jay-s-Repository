@@ -7,7 +7,7 @@ import { measureWork } from './installation-view.js?v=20261109r9';
 import { windingWire, wirePositions } from './installation-wire.js?v=20261106r2';
 import { wrappingBlanket, blanketPassesThrough } from './installation-blanket.js?v=20261109r10';
 import { ductChannelClamps } from './installation-duct-channels.js?v=20261109r7';
-import { wrappedBandRing, wrappedDuctBands } from './installation-band.js?v=20261110r1';
+import { wrappedBandRing, wrappedBandStrip, wrappedDuctBands } from './installation-band.js?v=20261110r1';
 export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL_Z, level=3.3 }) {
   const { concrete, steel, zinc, pvc, foil, wool, mineral, bandCore, whiteSeal } = materials;
   const config = record.geometry, isFloor = config.orientation === 'floor', isDuct = record.category === 'duct', bundle = record.category === 'bundle';
@@ -54,6 +54,18 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     const gap=Math.max(.02,(ow-.1-radii.reduce((a,r)=>a+2*r,0))/(radii.length-1));
     let x=-ow/2+.05;for(let i=0;i<radii.length;i++){pipeXs[i]=x+radii[i];x+=2*radii[i]+gap;}
   }
+  // S-gas (FS-MP25-0625-03): two stacked rows inside one wide opening,
+  // 50A pipes below and 25A pipes above, per the certificate drawing.
+  const isSgas=record.id==='FS-MP25-0625-03';
+  const pipeYs=radii.map(()=>0);
+  if(isSgas){
+    radii.length=0;pipeXs.length=0;pipeYs.length=0;
+    const rows=[{d:.0605,count:12,y:-.032},{d:.034,count:20,y:.024}];
+    for(const row of rows){
+      const span=ow-.07,gap=(span-row.count*row.d)/(row.count-1);
+      for(let i=0;i<row.count;i++){radii.push(row.d/2);pipeXs.push(-span/2+row.d/2+i*(row.d+gap));pipeYs.push(row.y);}
+    }
+  }
   const wallShape=new T.Shape();const wallWidth=isFloor?Math.max(2.8,ow+.7):bayWidth;
   wallShape.moveTo(-wallWidth/2,-CY);wallShape.lineTo(wallWidth/2,-CY);wallShape.lineTo(wallWidth/2,3.08-CY);wallShape.lineTo(-wallWidth/2,3.08-CY);wallShape.closePath();
   const hole=new T.Path();
@@ -82,8 +94,8 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     pipeLayout.push({x:0,radius:1.3,material:zinc});
   }else radii.forEach((r,i)=>{
     const material=config.pipeMaterial==='copper'&&i>0?pvc:pipeMaterial;
-    const pipe=ring(r,Math.max(.004,r-.005),length,material,service,pipeXs[i],0,serviceEnds.back);
-    pipe.userData.component=bundle?'bundle-pipe':'service-pipe';pipe.userData.ends=serviceEnds;pipes.push(pipe);pipeLayout.push({x:pipeXs[i],radius:r,material});
+    const pipe=ring(r,Math.max(.004,r-.005),length,material,service,pipeXs[i],pipeYs[i],serviceEnds.back);
+    pipe.userData.component=bundle?'bundle-pipe':'service-pipe';pipe.userData.ends=serviceEnds;pipes.push(pipe);pipeLayout.push({x:pipeXs[i],y:pipeYs[i],radius:r,material});
   });
   let outerRadii=[...radii],ductThickness=0,blanketLayer=0,ductBlanketSegments=[];
   const ductLayers=[];
@@ -110,6 +122,66 @@ export function buildAssembly({ T, parent, record, bayWidth, materials, CY, WALL
     if(['opening','service','glasswool'].includes(step.kind))return; // Existing pipe insulation is present from the first frame.
     const g=group(work);g.userData.component=step.kind;g.userData.sourcePage=step.page;
     const thickness=(step.thicknessMm||25)/1000;
+    if(isSgas&&step.kind==='band'&&index===2){
+      // Band 1: flat strip between the 50A row and the 25A row.
+      const strip=wrappedBandStrip({T,parent:g,length:.916,thickness:.008,width:.12,materials,owned});
+      strip.position.set(0,-.004,0);strip.userData.component='sgas-band-between-rows';
+      animate(strip,index,[0,.16,.3],0,1.9);
+    }else if(isSgas&&step.kind==='band'){
+      // Band 2: lining on all four inner faces of the opening, both sides.
+      let order=0;
+      for(const face of faces){
+        const z=face*.045;
+        for(const sign of [-1,1]){
+          const strip=wrappedBandStrip({T,parent:g,length:.916,thickness:.01,width:.06,materials,owned});
+          strip.position.set(0,sign*(oh/2-.005),z);strip.userData.component='sgas-band-lining';
+          animate(strip,index,[0,sign*.14,face*.24],order++*.12,1.6);
+          const side=wrappedBandStrip({T,parent:g,length:.1845,thickness:.01,width:.06,materials,owned});
+          side.rotation.z=Math.PI/2;side.position.set(sign*(ow/2-.005),0,z);side.userData.component='sgas-band-lining';
+          animate(side,index,[sign*.14,0,face*.24],order++*.12,1.6);
+        }
+        for(const x of [-.36,-.12,.12,.36])for(const sign of [-1,1]){
+          const clip=box(.03,.012,.012,zinc,g,x,sign*(oh/2-.012),face*.078);
+          clip.userData.component='sgas-fixing-clip';animate(clip,index,[0,0,face*.1],1.5,.6);
+        }
+      }
+    }else if(isSgas&&step.kind==='board'){
+      // Board frame strips around the opening on both faces, with screws.
+      const bd=.0122;let order=0;
+      for(const face of faces){
+        const z=face*(.076+bd/2);
+        const pieces=[[.836,.1,0,oh/2+.045],[.836,.1,0,-(oh/2+.045)],[.1,.3145,ow/2+.045,0],[.1,.3145,-(ow/2+.045),0]];
+        for(const [w,h,x,y]of pieces){
+          const piece=group(g);piece.userData.component='sgas-board-frame';piece.userData.workFace=face;
+          box(w,h,bd,mineral,piece,x,y,z);
+          const nx=Math.max(2,Math.round(w/.18)),ny=Math.max(2,Math.round(h/.18));
+          for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+            if(w>.2&&j>0&&j<ny-1)continue;if(h>.2&&i>0&&i<nx-1)continue;
+            const screw=mesh(new T.CylinderGeometry(.004,.004,.006,6),steel,piece,x-w/2+.02+(w-.04)*(nx===1?.5:i/(nx-1)),y-h/2+.02+(h-.04)*(ny===1?.5:j/(ny-1)),face*(.079+bd));
+            screw.rotation.x=Math.PI/2;screw.castShadow=false;
+          }
+          animate(piece,index,[x*.15,y*.6,face*.25],order++*.14,1.5);
+        }
+        boardOutlines.push({face,left:-(ow/2+.095),right:ow/2+.095,height:oh/2+.095,cx:0,notchW:ow/2,notchH:oh/2,seams:[],z:face*(.076+bd+.0045)});
+      }
+    }else if(isSgas&&step.kind==='blanket'){
+      // Ceramic blanket sleeve around the whole bundle, 600mm each side.
+      for(const face of faces){
+        const z=face>0?.085:-.085-.6;
+        const sleeve=shell(ow-.03,oh-.03,.6,.025,materials.blanketFoil,g,z);
+        sleeve.userData.component='sgas-blanket-sleeve';
+        animate(sleeve,index,[0,0,face*.35],face>0?0:.5,1.9);
+      }
+    }else if(isSgas&&step.kind==='fixing'){
+      // Binding wire loops around the blanket sleeve on both sides.
+      for(const face of faces){
+        const loop=group(g);loop.userData.component='sgas-binding-wire';
+        const w=ow+.02,h=oh+.02,z=face*(.085+.5);
+        box(w,.002,.002,steel,loop,0,h/2,z);box(w,.002,.002,steel,loop,0,-h/2,z);
+        box(.002,h,.002,steel,loop,w/2,0,z);box(.002,h,.002,steel,loop,-w/2,0,z);
+        animate(loop,index,[0,0,face*.2],face>0?0:.4,1.4);
+      }
+    }else 
     if(step.kind==='reinforcement'){
       for(let i=0;i<pipeXs.length-1;i++)box(.045,oh+.18,.1,zinc,g,(pipeXs[i]+pipeXs[i+1])/2,0,0);
       for(const y of [-1,1])box(ow+.15,.04,.1,zinc,g,0,y*(oh/2+.02),0);
