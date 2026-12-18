@@ -219,7 +219,8 @@ replay.addEventListener('click',()=>api?.replay());
 // Step-by-step certificate search: 분야 → 종류 → 위치 → 보온 → 사이즈.
 const SEARCH_STEPS=[
  {key:'group',question:'어느 분야 인정서를 찾으십니까?',order:['내화채움구조','내화구조']},
- {key:'kind',question:'종류를 선택하세요.',order:['금속배관','비금속배관','금속덕트','금속다발배관','비금속다발배관','S-gas 다발배관','냉매배관','내화벽체']},
+ {key:'kind',question:'종류를 선택하세요.',order:['금속배관','비금속배관','금속덕트','다발배관','내화벽체']},
+ {key:'bundleKind',question:'다발배관 종류를 선택하세요.',order:['금속 다발배관','비금속 다발배관','S-gas','냉매배관','해당 없음']},
  {key:'place',question:'벽체입니까, 바닥입니까?',order:['벽체','바닥']},
  {key:'insulation',question:'보온 조건을 선택하세요.',order:['보온','비보온','중공부보온','해당 없음']},
  {key:'size',question:'사이즈를 선택하세요.',order:[]},
@@ -231,9 +232,9 @@ function searchFacets(record){
  const size=title.split(/\s+/).filter(token=>token&&!drop.has(token)).join(' ')||'해당 없음';
  return {
   group:record.category==='firewall'?'내화구조':'내화채움구조',
-  kind:record.category==='bundle'
-   ?(title.includes('비금속다발배관')?'비금속다발배관':title.includes('금속다발배관')?'금속다발배관':title.includes('S-gas')?'S-gas 다발배관':'냉매배관')
-   :{metal:'금속배관',polymer:'비금속배관',duct:'금속덕트',firewall:'내화벽체'}[record.category],
+  kind:{metal:'금속배관',polymer:'비금속배관',duct:'금속덕트',bundle:'다발배관',firewall:'내화벽체'}[record.category],
+  bundleKind:record.category!=='bundle'?'해당 없음'
+   :title.includes('비금속다발배관')?'비금속 다발배관':title.includes('금속다발배관')?'금속 다발배관':title.includes('S-gas')?'S-gas':'냉매배관',
   place:title.includes('바닥')?'바닥':'벽체',
   insulation,size,
  };
@@ -268,7 +269,7 @@ function initCertificateSearch(records){
   }
   const path=$('searchPath');path.replaceChildren();
   selections.forEach((value,index)=>{
-   if(value===undefined)return;
+   if(value===undefined||value==='해당 없음')return;
    const chip=document.createElement('button');chip.type='button';chip.className='search-chip';
    chip.textContent=value;chip.title='이 단계부터 다시 선택';
    chip.addEventListener('click',()=>{selections=selections.slice(0,index);manual=manual.filter(m=>m<index);render();});
