@@ -308,6 +308,26 @@ function initCertificateSearch(records){
    box.append(button);
   }
  }
+ const numberInput=$('certificateNumberInput'),numberResults=$('certificateNumberResults');
+ if(numberInput&&numberResults){
+  const normalize=value=>value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  numberInput.addEventListener('input',()=>{
+   const query=normalize(numberInput.value);
+   numberResults.replaceChildren();
+   if(query.length<2)return;
+   const found=items.filter(({record})=>normalize(record.id).includes(query));
+   if(!found.length){
+    const empty=document.createElement('p');empty.className='search-count';
+    empty.textContent='해당 인정서가 없습니다.';numberResults.append(empty);return;
+   }
+   for(const {record}of found.slice(0,10)){
+    const button=document.createElement('button');button.type='button';button.className='certificate-choice';
+    button.textContent=record.category==='firewall'?record.id+' 내화벽체':certificateTitle(record);
+    button.addEventListener('click',()=>choose(record.category,record.category==='firewall'?undefined:record.id));
+    numberResults.append(button);
+   }
+  });
+ }
  $('searchBack').addEventListener('click',()=>{
   const last=manual.pop();if(last===undefined)return;
   selections=selections.slice(0,last);render();

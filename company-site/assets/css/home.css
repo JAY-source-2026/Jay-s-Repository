@@ -398,6 +398,11 @@
 .explorer-search-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 0 0 16px; padding: 8px 10px; border: 1px solid #58718a; border-radius: 4px; background: #172c40; color: #d1e5f5; font: inherit; font-size: 11px; cursor: pointer; }
 .explorer-search-toggle:disabled { opacity: .4; cursor: wait; }
 .explorer-search-toggle span { font-size: 15px; line-height: 1; }
+.certificate-number-search { margin: 0 0 14px; }
+.certificate-number-search label { display: block; margin: 0 0 6px; color: #cfe0ef; font-size: 14px; font-weight: 600; }
+.certificate-number-search input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #58718a; border-radius: 6px; background: #0b1826; color: #eaf3fb; font-size: 15px; }
+.certificate-number-search input::placeholder { color: #7d93a9; }
+.certificate-number-search .search-results { margin-top: 8px; }
 .certificate-search { margin: 0 0 20px; padding: 12px; border: 1px solid #58718a; border-radius: 6px; background: #101f2e; }
 .certificate-search[hidden] { display: none; }
 .search-path { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
