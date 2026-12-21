@@ -65,53 +65,9 @@
           }
         ]
       }
-    },
-    {
-      "id": "software",
-      "name": "설계소프트웨어 자료실",
-      "lead": "설계소프트웨어의 홍보자료와 기타자료를 확인하세요.",
-      "label": "설계소프트웨어",
-      "boards": [
-        "promo",
-        "other"
-      ]
     }
   ],
   "items": [
-    {
-      "cat": "software",
-      "title": "내화채움(충전)구조 자동 설계소프트웨어 DESkey 사용설명서",
-      "date": "2022-03-03",
-      "tag": "매뉴얼",
-      "body": "DESkey 사용설명서. 현장 조건 입력부터 인정구조 선정, 물량 산출까지의 절차를 안내합니다.",
-      "images": [
-        "assets/media/archive/software/deskey-manual.jpg"
-      ],
-      "file": {
-        "name": "DESkey Manual.pdf",
-        "size": "2.6MB",
-        "href": ""
-      },
-      "id": "deskey-manual",
-      "board": "other"
-    },
-    {
-      "cat": "software",
-      "title": "내화채움(충전)구조 자동 설계소프트웨어 DESkey 카달로그",
-      "date": "2022-03-03",
-      "tag": "카달로그",
-      "body": "DESkey 카달로그. 자동 설계소프트웨어의 기능과 도입 효과를 정리했습니다.",
-      "images": [
-        "assets/media/archive/software/deskey-catalog.jpg"
-      ],
-      "file": {
-        "name": "디오이엔씨_SW카달로그2022.pdf",
-        "size": "2.8MB",
-        "href": ""
-      },
-      "id": "deskey-catalog",
-      "board": "promo"
-    },
     {
       "id": "certificate-fs-mp24-0617-15",
       "cat": "firestop",
