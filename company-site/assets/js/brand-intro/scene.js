@@ -20,9 +20,7 @@ export async function createScene(stage,onLost){
  const scene=new T.Scene();scene.background=new T.Color('#071321');scene.fog=new T.Fog('#071321',18,45);
  const camera=new T.PerspectiveCamera(34,1,.1,90);
  let env;
- // HDR(6MB)은 기다리지 않고 뒤에서 불러온다. 인트로 시작이 늦어지는 주원인이라
- // 먼저 기본 조명으로 시작하고, 도착하면 환경광을 입힌다.
- new HDRLoader().loadAsync(new URL('../../media/intro/studio_small_09_2k.hdr',import.meta.url).href).then(hdr=>{if(disposed)return;const pmrem=new T.PMREMGenerator(renderer);env=pmrem.fromEquirectangular(hdr);scene.environment=env.texture;scene.environmentIntensity=.85;scene.environmentRotation.y=.7;hdr.dispose();pmrem.dispose();}).catch(()=>{});
+ try{const hdr=await new HDRLoader().loadAsync(new URL('../../media/intro/studio_small_09_2k.hdr',import.meta.url).href),pmrem=new T.PMREMGenerator(renderer);env=pmrem.fromEquirectangular(hdr);scene.environment=env.texture;scene.environmentIntensity=.85;scene.environmentRotation.y=.7;hdr.dispose();pmrem.dispose();}catch{ /* Directional studio lighting remains available. */ }
  scene.add(new T.HemisphereLight(0xc6dfff,0x0b1320,1.1));
  const key=new T.DirectionalLight(0xe8f1ff,2.5);key.position.set(-5,8,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:.5,far:35});key.shadow.bias=-.0002;key.shadow.normalBias=.02;scene.add(key);
  const rim=new T.DirectionalLight(0x84baff,1.5);rim.position.set(6,4,-4);scene.add(rim);
