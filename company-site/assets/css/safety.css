@@ -1,0 +1,111 @@
+/* 안전보건경영 페이지 (safety.html)
+   색: 남색 #1d3a55 / 로고 파랑 #2D5682 / 배경 #f4f7fa. 최소 글자 12px, 영어 킥커 없음.
+   글자 기준: 페이지 제목 ≤36px, 섹션 제목 ≤26px, 본문 15px, 작은 설명 13~14px, 굵기 ≤600. */
+.safety-page {
+    --sf-navy: #1d3a55;
+    --sf-blue: #2D5682;
+    --sf-bg: #f4f7fa;
+    --sf-line: #d8e0e8;
+    --sf-edge: #b9c7d5;
+    --sf-text: #203346;
+    --sf-soft: #4d6073;
+    --sf-sky: #9dbbd6;
+    --sf-sky-2: #c5ddf1;
+    background: #fff;
+}
+.safety-page #main { padding-top: var(--hd-h); color: var(--sf-text); }
+.sf-wrap { width: min(1120px, 100%); margin: 0 auto; padding-inline: 32px; }
+.sf-sec { padding: 72px 0; background: #fff; }
+.sf-sec--tint { background: var(--sf-bg); }
+.sf-sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 32px; }
+.sf-sec-head h2 { color: var(--sf-navy); font-size: clamp(22px, 2.2vw, 26px); font-weight: 600; }
+.sf-sec-note { margin: 0; padding: 4px 12px; border-radius: 999px; background: #e3ecf5; color: var(--sf-blue); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.sf-sub { margin: 44px 0 16px; color: var(--sf-navy); font-size: clamp(18px, 1.6vw, 20px); font-weight: 600; }
+
+/* ===== 1. 머리 · 제목과 본문 문단 ===== */
+.sf-top { padding: 48px 0 72px; background: #fff; }
+.sf-title { margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--sf-line); color: var(--sf-navy); font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; }
+.sf-lead { max-width: 38em; margin: 0; color: var(--sf-text); font-size: 15px; line-height: 1.8; letter-spacing: -.02em; word-break: keep-all; }
+
+/* ===== 2. 안전보건경영방침 ===== */
+.sf-preamble { margin: 0 0 8px; padding: 4px 0 4px 22px; border-left: 3px solid var(--sf-navy); color: var(--sf-text); font-size: 15px; line-height: 1.8; letter-spacing: -.02em; }
+.sf-doclist { counter-reset: sf-item; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sf-edge); }
+.sf-doclist li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 8px; padding: 14px 4px; border-bottom: 1px solid var(--sf-line); color: var(--sf-text); font-size: 15px; line-height: 1.7; letter-spacing: -.02em; word-break: keep-all; }
+.sf-doclist li { counter-increment: sf-item; }
+.sf-doclist li::before { content: counter(sf-item) "."; color: var(--sf-navy); font-weight: 600; }
+.sf-sign { margin: 36px 0 0; padding-top: 22px; border-top: 1px solid var(--sf-edge); text-align: right; font-size: 15px; line-height: 1.75; }
+.sf-sign time { display: block; color: var(--sf-soft); }
+.sf-sign strong { display: block; color: var(--sf-navy); font-size: 17px; font-weight: 600; }
+
+/* ===== 3. 2027 안전보건 목표 ===== */
+.sf-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.sf-goals li { padding: 26px 24px; border-top: 3px solid var(--sf-navy); border-radius: 4px 4px 14px 14px; background: var(--sf-bg); }
+.sf-goals h3 { display: flex; flex-direction: column-reverse; gap: 6px; margin-bottom: 12px; color: var(--sf-navy); font-size: 15px; font-weight: 600; }
+.sf-goal-value { color: var(--sf-blue); font-size: clamp(30px, 3vw, 36px); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; }
+.sf-goals p { color: var(--sf-soft); font-size: 14px; line-height: 1.65; }
+
+/* ===== 4. 안전보건관리체계 조직도 ===== */
+.sf-org { --c: #8ea3b8; display: flex; flex-direction: column; align-items: stretch; }
+.sf-node { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 16px; border: 1.5px solid var(--sf-edge); border-radius: 10px; background: #fff; color: var(--sf-navy); font-size: 14px; font-weight: 600; line-height: 1.35; text-align: center; }
+.sf-node--top { width: 240px; margin: 0 auto; border-color: var(--sf-navy); background: var(--sf-navy); color: #fff; font-size: 15px; }
+.sf-node--chief { width: 240px; border-color: var(--sf-blue); background: var(--sf-blue); color: #fff; font-size: 15px; }
+.sf-node--staff { min-height: 44px; padding: 8px 14px; font-size: 13px; }
+.sf-node--unit { width: 100%; border-color: #a9bfd4; background: #e3ecf5; }
+.sf-node--sub { width: 100%; min-height: 44px; font-size: 13px; font-weight: 500; }
+
+.sf-org-chief { display: grid; grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr); }
+.sf-chief-col { position: relative; display: flex; align-items: center; justify-content: center; grid-column: 2; }
+.sf-line { position: absolute; background: var(--c); }
+.sf-line--up { left: calc(50% - 1px); top: 0; bottom: calc(50% + 26px); width: 2px; }
+.sf-line--down { left: calc(50% - 1px); top: calc(50% + 26px); bottom: 0; width: 2px; }
+.sf-line--side { left: calc(50% + 120px); right: 0; top: calc(50% - 1px); height: 2px; }
+.sf-staff { position: relative; display: flex; flex-direction: column; justify-content: center; grid-column: 3; gap: 10px; align-self: center; width: 232px; margin: 0; padding: 0 0 0 28px; list-style: none; }
+.sf-staff::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 2px; background: var(--c); }
+.sf-staff li { position: relative; display: flex; }
+.sf-staff li::before { content: ""; position: absolute; left: -28px; top: calc(50% - 1px); width: 28px; height: 2px; background: var(--c); }
+.sf-staff .sf-node { flex: 1; }
+
+.sf-units { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 32px 0 0; list-style: none; }
+.sf-units::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 16px; background: var(--c); }
+.sf-units > li { position: relative; display: flex; flex-direction: column; align-items: center; }
+.sf-units > li::before { content: ""; position: absolute; top: -16px; left: -9px; right: -9px; height: 2px; background: var(--c); }
+.sf-units > li:first-child::before { left: calc(50% - 1px); }
+.sf-units > li:last-child::before { right: calc(50% - 1px); }
+.sf-units > li::after { content: ""; position: absolute; top: -16px; left: calc(50% - 1px); width: 2px; height: 16px; background: var(--c); }
+.sf-units .sf-vline { width: 2px; height: 16px; background: var(--c); }
+
+/* ===== 5. 인증 ===== */
+.sf-certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.sf-cert { margin: 0; }
+.sf-cert-img { display: flex; align-items: center; justify-content: center; aspect-ratio: 21 / 29.7; overflow: hidden; border: 2px dashed var(--sf-edge); border-radius: 12px; background: var(--sf-bg); }
+.sf-cert-img img { width: 100%; height: 100%; object-fit: contain; }
+.sf-cert-img:has(img) { border-style: solid; border-color: var(--sf-line); background: #fff; }
+.sf-cert-img:has(img) .sf-cert-empty { display: none; }
+.sf-cert-empty { padding: 0 20px; color: #56697c; font-size: 14px; font-weight: 400; text-align: center; }
+.sf-cert figcaption { padding: 16px 4px 0; }
+.sf-cert h3 { color: var(--sf-navy); font-size: 18px; font-weight: 600; }
+.sf-cert figcaption p { margin-top: 4px; color: var(--sf-soft); font-size: 14px; }
+
+/* ===== 반응형 ===== */
+@media (max-width: 960px) {
+    .sf-goals, .sf-certs { grid-template-columns: 1fr; }
+    .sf-certs { max-width: 420px; margin-inline: auto; }
+    .sf-units { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+    .sf-units::before, .sf-units > li::before, .sf-units > li::after { display: none; }
+    .sf-units { padding-top: 24px; }
+    .sf-org-chief { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+    .sf-chief-col { grid-column: auto; }
+    .sf-line { display: none; }
+    .sf-staff { grid-column: auto; width: min(100%, 320px); padding-left: 0; }
+    .sf-staff::before, .sf-staff li::before { display: none; }
+    .sf-node--top { margin-bottom: 0; }
+}
+@media (max-width: 760px) {
+    .sf-wrap { padding-inline: 20px; }
+    .sf-sec { padding: 52px 0; }
+    .sf-top { padding: 32px 0 52px; }
+    .sf-preamble { padding-left: 16px; }
+    .sf-units { grid-template-columns: 1fr; }
+    .sf-node--top, .sf-node--chief { width: 100%; }
+    .sf-sign { text-align: left; }
+}
