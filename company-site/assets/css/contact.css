@@ -13,7 +13,7 @@
 }
 #contact .wrap { max-width: 1280px; }
 #contact .sec-head { margin-bottom: 36px; }
-#contact .label { margin-bottom: 10px; font-size: 11px; letter-spacing: .16em; }
+#contact .label { margin-bottom: 10px; font-size: 12px; letter-spacing: .16em; }
 #contact .sec-title { font-size: clamp(32px, 3.2vw, 44px); font-weight: 650; }
 #contact .ct-intro { margin-top: 14px; color: var(--muted); font-size: 15px; }
 #contact .ct-grid { grid-template-columns: minmax(260px, .72fr) minmax(0, 1.7fr); gap: 32px; }
