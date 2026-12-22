@@ -135,7 +135,7 @@ function details(id,mode=id?'install':'overview'){
  $('certificateSpec').hidden=!data?.record;
  $('certificateInstructions').replaceChildren();
  if(!data){
-  $('systemKicker').textContent='A CLOSER LOOK AT SAFETY';$('systemTitle').textContent='인정서별 시공 방법을 살펴보세요.';
+  $('systemKicker').textContent='';$('systemTitle').textContent='인정서별 시공 방법을 살펴보세요.';
   $('explorerHint').textContent=overviewHint();$('heroMedia').setAttribute('aria-label','인정서별 시공 방법 3D 모형');return;
  }
  $('systemKicker').textContent=data.certificate;$('systemTitle').textContent=(data.record?certificateTitle(data.record):data.title).replace(data.certificate,'').trim();
