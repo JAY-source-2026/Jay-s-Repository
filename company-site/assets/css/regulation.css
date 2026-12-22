@@ -24,7 +24,7 @@
 .reg-hero h2 { max-width: 900px; font-size: clamp(20px, 2.2vw, 28px); font-weight: 650; line-height: 1.42; letter-spacing: -.03em; word-break: keep-all; }
 .reg-hero h2 em { color: #a9cdec; font-style: normal; }
 .reg-hero-source { margin-top: 22px; color: #9fb3c6; font-size: 14px; }
-.reg-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 64px; border-top: 1px solid #ffffff2b; }
+.reg-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 64px; border-top: 1px solid #ffffff2b; }
 .reg-facts > div { padding: 28px 28px 0 0; }
 .reg-facts > div + div { padding-left: 28px; border-left: 1px solid #ffffff1f; }
 .reg-facts dt { color: #9fb3c6; font-size: 14px; }
