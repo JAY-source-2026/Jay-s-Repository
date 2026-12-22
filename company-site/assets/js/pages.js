@@ -198,7 +198,19 @@
     panel.setAttribute("aria-busy", "true");
     panel.innerHTML = '<p class="empty">자료를 불러오는 중입니다…</p>';
 
-    getJSON("assets/data/archive.json?v=20261120b1").then(function (data) {
+    Promise.all([
+      getJSON("assets/data/archive.json?v=20261120b1"),
+      fetch("https://doenc-admin.doenc.workers.dev/api/materials").then(function (r) { return r.ok ? r.json() : { materials: [] }; }).catch(function () { return { materials: [] }; })
+    ]).then(function (results) {
+      var data = results[0];
+      (results[1].materials || []).forEach(function (m) {
+        data.items.push({
+          id: "api-" + m.id, cat: m.category, board: m.board, group: m.group_name || undefined,
+          title: m.title, date: new Date(m.created_at).toISOString().slice(0, 10), tag: "", body: [],
+          file: { name: m.file_name, href: "https://doenc-admin.doenc.workers.dev/api/materials/" + m.id + "/file",
+                  size: m.size ? (m.size / 1048576).toFixed(2) + " MB" : "", type: m.content_type || "" }
+        });
+      });
       var previous = null;
       var pageSize = 10;
       var categoryNav = document.getElementById("archiveCategoryNav");
