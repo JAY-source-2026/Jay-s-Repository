@@ -22,7 +22,7 @@ export async function createScene(stage,onLost){
  let env;
  try{const hdr=await new HDRLoader().loadAsync(new URL('../../media/intro/studio_small_09_2k.hdr',import.meta.url).href),pmrem=new T.PMREMGenerator(renderer);env=pmrem.fromEquirectangular(hdr);scene.environment=env.texture;scene.environmentIntensity=.85;scene.environmentRotation.y=.7;hdr.dispose();pmrem.dispose();}catch{ /* Directional studio lighting remains available. */ }
  scene.add(new T.HemisphereLight(0xc6dfff,0x0b1320,1.1));
- const key=new T.DirectionalLight(0xe8f1ff,2.5);key.position.set(-5,8,7);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:.5,far:35});key.shadow.bias=-.0002;key.shadow.normalBias=.02;scene.add(key);
+ const key=new T.DirectionalLight(0xe8f1ff,2.5);key.position.set(-5,8,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-9,right:9,top:8,bottom:-8,near:.5,far:35});key.shadow.bias=-.0002;key.shadow.normalBias=.02;scene.add(key);
  const rim=new T.DirectionalLight(0x84baff,1.5);rim.position.set(6,4,-4);scene.add(rim);
  const floor=mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:'#091523',roughness:.5,metalness:.07,envMap:env?.texture,envMapIntensity:.02,dithering:true}),scene);floor.rotation.x=-Math.PI/2;floor.position.y=GROUND;floor.castShadow=false;
  // Shallow satin-blue extrusion keeps the original mark clean at its display size.
@@ -42,7 +42,7 @@ export async function createScene(stage,onLost){
  const project=v=>{v.project(camera);return{x:(v.x+1)*width/2,y:(1-v.y)*height/2};};
  function resize(w,h){width=w;height=h;mobile=w<=760;
   // The settled mark is small on a phone; a lighter blue keeps it clear against the dark backdrop.
-  brand.set(mobile?'#5aa2f2':'#2d5682');brandEdge.set(mobile?'#4a8fe0':'#27507a');renderer.setPixelRatio(Math.min(3,Math.max(2,devicePixelRatio),Math.sqrt(9000000/(w*h))));renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
+  brand.set(mobile?'#5aa2f2':'#2d5682');brandEdge.set(mobile?'#4a8fe0':'#27507a');renderer.setPixelRatio(Math.min(mobile?1.5:2,devicePixelRatio||1,Math.sqrt(4000000/(w*h))));renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
  function render(t){
   const fall=clamp(t-4.35),age=t-5.35,enter=phase(t,2.4,4.35),press=fall*fall*(.3+.7*fall),stand=phase(t,6.45,8.05),shake=phase(t,8.05,8.3)*(1-phase(t,9.45,9.75));
   // Spit: D leans back and swells (wind-up), then snaps forward and
@@ -91,7 +91,7 @@ export async function createScene(stage,onLost){
   scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
   const center=project(seed.getWorldPosition(new T.Vector3())),top=project(seed.localToWorld(new T.Vector3(0,1.375,0))),bottom=project(seed.localToWorld(new T.Vector3(0,-1.375,0)));
   renderer.render(scene,camera);
-  lastState={time:t,mobile,press,stand,spit,opening,oTravel,oTransform:{sameLogoObject:seed===logo.dotSolid,objectId:seed.uuid,visible:seed.visible,remainingO:false,sourceScale:seedStart,scale:childScale},logoScale:dScale,logoDepth:.14,fire:flamePower,fireCompression:fire.getState(),impact:{active:shock.visible,age,shakeX,shakeY,roll,bounce},seedScreen:{...center,height:Math.abs(bottom.y-top.y)},quality:{pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,shadow:4096,hdr:'2k',wordmarkWidth:4096,curveSegments:72,pixelBudget:9000000}};
+  lastState={time:t,mobile,press,stand,spit,opening,oTravel,oTransform:{sameLogoObject:seed===logo.dotSolid,objectId:seed.uuid,visible:seed.visible,remainingO:false,sourceScale:seedStart,scale:childScale},logoScale:dScale,logoDepth:.14,fire:flamePower,fireCompression:fire.getState(),impact:{active:shock.visible,age,shakeX,shakeY,roll,bounce},seedScreen:{...center,height:Math.abs(bottom.y-top.y)},quality:{pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,shadow:2048,hdr:'2k',wordmarkWidth:4096,curveSegments:72,pixelBudget:4000000}};
   return lastState;
  }
  function dispose(){if(disposed)return;disposed=true;renderer.domElement.removeEventListener('webglcontextlost',lost);const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);});for(const m of materials)for(const v of Object.values(m))if(v?.isTexture)textures.add(v);for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();env?.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.domElement.remove();}
