@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>디오이엔씨 관리자</title>
+<style>
+  :root { --fg:#1f2933; --muted:#667085; --line:#d9dee5; --bg:#f5f7fa; --card:#fff; --accent:#c8102e; --accent-d:#a00d25; --ok:#1a7f4b; --warn:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:var(--fg); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:10px 20px; display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:16px; margin:0; flex:1; }
+  header .who { color:var(--muted); }
+  main { max-width:1100px; margin:20px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .auth { max-width:400px; margin:60px auto; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  label { display:block; margin:10px 0 4px; font-weight:600; font-size:13px; }
+  input, select, button { font:inherit; }
+  input[type=text], input[type=email], input[type=password], select, input[type=file] { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button { padding:7px 14px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button:hover:not(:disabled) { background:#f0f2f5; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.primary:hover:not(:disabled) { background:var(--accent-d); }
+  button.danger { color:var(--accent); border-color:#f0b4bd; }
+  button.small { padding:3px 9px; font-size:12px; }
+  .tabs { display:flex; gap:4px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+  .tabs button { border:0; border-bottom:2px solid transparent; border-radius:0; background:none; padding:9px 16px; color:var(--muted); }
+  .tabs button.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap; }
+  td.actions { white-space:nowrap; }
+  td.actions button { margin-right:4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0 14px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .row select { width:auto; }
+  .msg { padding:9px 12px; border-radius:6px; margin:12px 0; font-size:13px; }
+  .msg.err { background:#fdecee; color:#9b1c2e; }
+  .msg.ok { background:#e8f6ee; color:var(--ok); }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#eef0f3; }
+  .badge.active { background:#e8f6ee; color:var(--ok); }
+  .badge.pending { background:#fff3e0; color:var(--warn); }
+  .badge.disabled { background:#eee; color:#777; }
+  .badge.locked { background:#fdecee; color:#9b1c2e; }
+  .muted { color:var(--muted); }
+  .empty { text-align:center; color:var(--muted); padding:30px 0; }
+  .scroll { overflow-x:auto; }
+  dialog { border:1px solid var(--line); border-radius:8px; padding:20px; width:min(440px,92vw); }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  .temp { font:600 18px/1.4 ui-monospace,Consolas,monospace; background:#f5f7fa; border:1px dashed var(--line); padding:10px; text-align:center; user-select:all; margin:10px 0; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<header id="topbar" class="hidden">
+  <h1>디오이엔씨 홈페이지 관리자</h1>
+  <span class="who" id="who"></span>
+  <button id="btn-logout" class="small">로그아웃</button>
+</header>
+
+<main id="root"></main>
+
+<dialog id="dlg"></dialog>
+
+<script>
+'use strict';
+
+// ===================================================================
+// 설정: Worker 배포 주소. 배포 후 본인의 workers.dev(또는 커스텀 도메인) 주소로 바꾸세요.
+// ===================================================================
+const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:8787'
+  : 'https://doenc-admin.doenc.workers.dev';
+
+const CATEGORY_LABEL = { firestop: '내화채움구조', fireproof: '내화구조', shutter: '스크린방화셔터' };
+const BOARD_LABEL = { recognition: '인정서', promo: '홍보자료', other: '기타' };
+const ROLE_LABEL = { master: '마스터', staff: '직원' };
+const STATUS_LABEL = { pending: '승인 대기', active: '사용 중', disabled: '비활성화' };
+const ALLOWED_EXT = ['pdf', 'jpg', 'png', 'zip', 'xlsx', 'docx', 'pptx', 'hwp'];
+const MAX_BYTES = 50 * 1024 * 1024;
+
+// ---------------------------------------------------------------- 상태
+const state = {
+  token: sessionStorage.getItem('doenc_token') || null,
+  user: null,
+  tab: 'materials',
+};
+
+// ---------------------------------------------------------------- 유틸
+// 모든 화면은 textContent/DOM 노드로만 만든다. (서버에서 온 값을 innerHTML에 넣지 않음)
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) {
+    if (c == null || c === false) continue;
+    el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+const root = document.getElementById('root');
+const dlg = document.getElementById('dlg');
+
+function fmtDate(ms) {
+  if (!ms) return '-';
+  const d = new Date(ms);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function fmtSize(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1024 / 1024).toFixed(1) + ' MB';
+}
+
+function msgBox(kind, text) {
+  return h('div', { class: 'msg ' + kind }, text);
+}
+
+function showMsg(container, kind, text) {
+  container.replaceChildren(text ? msgBox(kind, text) : '');
+}
+
+class ApiError extends Error {
+  constructor(status, data) {
+    super((data && data.error) || '요청에 실패했습니다.');
+    this.status = status;
+    this.code = data && data.code;
+  }
+}
+
+async function api(path, { method = 'GET', body, form, auth = true } = {}) {
+  const headers = {};
+  if (auth && state.token) headers.Authorization = 'Bearer ' + state.token;
+  let payload;
+  if (form) payload = form;
+  else if (body !== undefined) { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body); }
+
+  let res;
+  try {
+    res = await fetch(API_BASE + path, { method, headers, body: payload });
+  } catch {
+    throw new ApiError(0, { error: '서버에 연결할 수 없습니다. 네트워크 또는 API 주소를 확인해 주세요.' });
+  }
+  let data = null;
+  try { data = await res.json(); } catch { /* 본문 없음 */ }
+  if (!res.ok) {
+    if (res.status === 401 && auth && state.token) { logout(true); }
+    else if (res.status === 403 && data && data.code === 'PASSWORD_CHANGE_REQUIRED' && state.user) {
+      state.user.must_change_password = true;
+      render();
+    }
+    throw new ApiError(res.status, data);
+  }
+  return data;
+}
+
+function saveSession(data) {
+  state.token = data.token;
+  state.user = data.user;
+  sessionStorage.setItem('doenc_token', data.token);
+}
+
+function logout(expired) {
+  state.token = null;
+  state.user = null;
+  sessionStorage.removeItem('doenc_token');
+  render(expired ? '세션이 만료되었거나 계정 상태가 변경되어 로그아웃되었습니다.' : '');
+}
+
+function openDialog(...nodes) {
+  dlg.replaceChildren(...nodes);
+  if (!dlg.open) dlg.showModal();
+}
+function closeDialog() { if (dlg.open) dlg.close(); }
+
+// ---------------------------------------------------------------- 로그인 / 가입
+function renderAuth(notice) {
+  let mode = 'login';
+  const box = h('div', { class: 'card auth' });
+  const draw = () => {
+    const msg = h('div');
+    if (notice && mode === 'login') { msg.append(msgBox('err', notice)); notice = ''; }
+    const email = h('input', { type: 'email', autocomplete: 'username', required: true, placeholder: 'name@doenc.com' });
+    const pw = h('input', { type: 'password', autocomplete: mode === 'login' ? 'current-password' : 'new-password', required: true });
+    const name = h('input', { type: 'text', autocomplete: 'name', maxlength: 50 });
+    const pw2 = h('input', { type: 'password', autocomplete: 'new-password' });
+    const submit = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, mode === 'login' ? '로그인' : '가입 요청');
+
+    const form = h('form', {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        submit.disabled = true;
+        showMsg(msg, '', '');
+        try {
+          if (mode === 'login') {
+            const data = await api('/api/auth/login', { method: 'POST', auth: false, body: { email: email.value, password: pw.value } });
+            saveSession(data);
+            state.tab = 'materials';
+            render();
+          } else {
+            if (pw.value !== pw2.value) throw new Error('비밀번호 확인이 일치하지 않습니다.');
+            const data = await api('/api/auth/signup', { method: 'POST', auth: false, body: { email: email.value, name: name.value, password: pw.value } });
+            mode = 'login';
+            draw();
+            box.querySelector('.slot').append(msgBox('ok', data.message));
+            return;
+          }
+        } catch (err) {
+          showMsg(msg, 'err', err.message);
+          submit.disabled = false;
+        }
+      },
+    },
+      mode === 'signup' ? [h('label', {}, '이름'), name] : null,
+      h('label', {}, '회사 이메일'), email,
+      h('label', {}, '비밀번호'), pw,
+      mode === 'signup' ? [h('label', {}, '비밀번호 확인'), pw2,
+        h('p', { class: 'muted' }, '@doenc.com 이메일만 가입할 수 있고, 마스터 승인 후 사용할 수 있습니다. 비밀번호는 영문+숫자 포함 10자 이상입니다.')] : null,
+      submit,
+    );
+
+    box.replaceChildren(
+      h('h2', {}, mode === 'login' ? '관리자 로그인' : '계정 가입 요청'),
+      h('div', { class: 'slot' }, msg),
+      form,
+      h('p', { style: 'text-align:center;margin:14px 0 0' },
+        h('button', { class: 'small', type: 'button', onclick: () => { mode = mode === 'login' ? 'signup' : 'login'; draw(); } },
+          mode === 'login' ? '계정이 없으신가요? 가입 요청' : '로그인으로 돌아가기')),
+    );
+    email.focus();
+  };
+  draw();
+  root.replaceChildren(box);
+}
+
+// ---------------------------------------------------------------- 비밀번호 변경 (임시 비밀번호 로그인 시 강제)
+function renderChangePassword() {
+  const forced = state.user.must_change_password;
+  const msg = h('div');
+  const cur = h('input', { type: 'password', autocomplete: 'current-password', required: true });
+  const n1 = h('input', { type: 'password', autocomplete: 'new-password', required: true });
+  const n2 = h('input', { type: 'password', autocomplete: 'new-password', required: true });
+  const submit = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, '비밀번호 변경');
+
+  const form = h('form', {
+    onsubmit: async (e) => {
+      e.preventDefault();
+      showMsg(msg, '', '');
+      if (n1.value !== n2.value) return showMsg(msg, 'err', '새 비밀번호 확인이 일치하지 않습니다.');
+      submit.disabled = true;
+      try {
+        const data = await api('/api/auth/change-password', { method: 'POST', body: { current_password: cur.value, new_password: n1.value } });
+        saveSession(data);
+        state.tab = 'materials';
+        render();
+      } catch (err) {
+        showMsg(msg, 'err', err.message);
+        submit.disabled = false;
+      }
+    },
+  },
+    h('label', {}, forced ? '임시 비밀번호' : '현재 비밀번호'), cur,
+    h('label', {}, '새 비밀번호'), n1,
+    h('label', {}, '새 비밀번호 확인'), n2,
+    h('p', { class: 'muted' }, '영문과 숫자를 모두 포함해 10자 이상. 임시(현재) 비밀번호와 달라야 합니다.'),
+    submit,
+  );
+
+  const card = h('div', { class: 'card auth' },
+    h('h2', {}, forced ? '비밀번호를 변경해 주세요' : '비밀번호 변경'),
+    forced ? h('p', {}, '임시 비밀번호로 로그인하셨습니다. 보안을 위해 새 비밀번호를 설정해야 다른 기능을 사용할 수 있습니다.') : null,
+    msg, form,
+    !forced ? h('p', { style: 'text-align:center' }, h('button', { class: 'small', type: 'button', onclick: () => { state.tab = 'materials'; render(); } }, '취소')) : null,
+  );
+  root.replaceChildren(card);
+  cur.focus();
+}
+
+// ---------------------------------------------------------------- 메인 화면
+function renderApp() {
+  const isMaster = state.user.role === 'master';
+  const tabs = [['materials', '자료 관리']];
+  if (isMaster) tabs.push(['users', '계정 관리'], ['audit', '감사기록']);
+  tabs.push(['password', '비밀번호 변경']);
+
+  const body = h('div');
+  const bar = h('div', { class: 'tabs' }, tabs.map(([key, label]) =>
+    h('button', { class: key === state.tab ? 'active' : '', onclick: () => { state.tab = key; render(); } }, label)));
+  root.replaceChildren(bar, body);
+
+  if (state.tab === 'materials') renderMaterials(body);
+  else if (state.tab === 'users' && isMaster) renderUsers(body);
+  else if (state.tab === 'audit' && isMaster) renderAudit(body);
+  else if (state.tab === 'password') { renderChangePassword(); root.prepend(bar); }
+}
+
+// ---- 자료 ----
+function select(options, value) {
+  return h('select', {}, Object.entries(options).map(([k, label]) => h('option', { value: k, selected: k === value }, label)));
+}
+
+// 인정서 게시판은 마스터 전용: staff에게는 선택지를 숨긴다. (서버에서도 403으로 강제)
+function writableBoards() {
+  if (state.user.role === 'master') return BOARD_LABEL;
+  return Object.fromEntries(Object.entries(BOARD_LABEL).filter(([k]) => k !== 'recognition'));
+}
+
+function renderMaterials(body) {
+  const msg = h('div');
+  const isMaster = state.user.role === 'master';
+  const category = select(CATEGORY_LABEL);
+  const board = select(writableBoards());
+  const group = h('input', { type: 'text', maxlength: 100, placeholder: '예: 2024년 인정서 (선택)' });
+  const title = h('input', { type: 'text', maxlength: 200, required: true });
+  const file = h('input', { type: 'file', required: true, accept: ALLOWED_EXT.map((e) => '.' + e).join(',') });
+  const submit = h('button', { class: 'primary', type: 'submit', style: 'margin-top:14px' }, '업로드');
+
+  const upload = h('form', {
+    onsubmit: async (e) => {
+      e.preventDefault();
+      showMsg(msg, '', '');
+      const f = file.files[0];
+      if (!f) return;
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (!ALLOWED_EXT.includes(ext)) return showMsg(msg, 'err', `허용되지 않는 파일 형식입니다. (${ALLOWED_EXT.join(', ')})`);
+      if (f.size > MAX_BYTES) return showMsg(msg, 'err', '파일은 50MB를 넘을 수 없습니다.');
+      const fd = new FormData();
+      fd.set('category', category.value);
+      fd.set('board', board.value);
+      fd.set('group', group.value);
+      fd.set('title', title.value);
+      fd.set('file', f);
+      submit.disabled = true;
+      submit.textContent = '업로드 중...';
+      try {
+        await api('/api/materials', { method: 'POST', form: fd });
+        showMsg(msg, 'ok', '업로드했습니다.');
+        title.value = ''; file.value = '';
+        loadList();
+      } catch (err) {
+        showMsg(msg, 'err', err.message);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = '업로드';
+      }
+    },
+  },
+    h('div', { class: 'grid' },
+      h('div', {}, h('label', {}, '구분'), category),
+      h('div', {}, h('label', {}, '게시판'), board),
+      h('div', {}, h('label', {}, '그룹'), group)),
+    h('label', {}, '제목'), title,
+    h('label', {}, '파일 (최대 50MB · ' + ALLOWED_EXT.join(', ') + ')'), file,
+    submit);
+
+  // 목록
+  const listBox = h('div');
+  const fCat = select({ '': '구분 전체', ...CATEGORY_LABEL });
+  const fBoard = select({ '': '게시판 전체', ...BOARD_LABEL });
+  fCat.addEventListener('change', () => loadList());
+  fBoard.addEventListener('change', () => loadList());
+
+  async function loadList() {
+    listBox.replaceChildren(h('p', { class: 'empty' }, '불러오는 중...'));
+    try {
+      const q = new URLSearchParams();
+      if (fCat.value) q.set('category', fCat.value);
+      if (fBoard.value) q.set('board', fBoard.value);
+      const { materials } = await api('/api/admin/materials?' + q);
+      if (!materials.length) return listBox.replaceChildren(h('p', { class: 'empty' }, '등록된 자료가 없습니다.'));
+      listBox.replaceChildren(h('div', { class: 'scroll' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['구분', '게시판', '그룹', '제목', '파일', '크기', '올린이', '등록일', ''].map((t) => h('th', {}, t)))),
+        h('tbody', {}, materials.map((m) => h('tr', {},
+          h('td', {}, m.category), h('td', {}, BOARD_LABEL[m.board] || m.board), h('td', {}, m.group || '-'),
+          h('td', {}, m.title),
+          h('td', {}, h('a', { href: API_BASE + '/api/materials/' + encodeURIComponent(m.id) + '/file', target: '_blank', rel: 'noopener' }, m.file_name)),
+          h('td', {}, fmtSize(m.size)), h('td', {}, m.uploaded_by), h('td', {}, fmtDate(m.created_at)),
+          h('td', { class: 'actions' },
+            ...((isMaster || m.board !== 'recognition') ? [
+              h('button', { class: 'small', onclick: () => editDialog(m, loadList) }, '수정'),
+              h('button', { class: 'small danger', onclick: () => deleteMaterial(m, loadList, msg) }, '삭제'),
+            ] : [])),
+        ))))));
+    } catch (err) {
+      listBox.replaceChildren(msgBox('err', err.message));
+    }
+  }
+
+  body.replaceChildren(
+    h('div', { class: 'card' }, h('h2', {}, '자료 올리기'), msg, upload),
+    h('div', { class: 'card' }, h('h2', {}, '등록된 자료'), h('div', { class: 'row' }, fCat, fBoard), listBox),
+  );
+  loadList();
+}
+
+async function deleteMaterial(m, reload, msg) {
+  if (!confirm(`"${m.title}" 자료를 삭제할까요?\n파일도 함께 삭제되며 되돌릴 수 없습니다.`)) return;
+  try {
+    await api('/api/materials/' + encodeURIComponent(m.id), { method: 'DELETE' });
+    showMsg(msg, 'ok', '삭제했습니다.');
+    reload();
+  } catch (err) {
+    showMsg(msg, 'err', err.message);
+  }
+}
+
+function editDialog(m, reload) {
+  const msg = h('div');
+  const category = select(CATEGORY_LABEL, m.category);
+  const board = select(writableBoards(), m.board);
+  const group = h('input', { type: 'text', maxlength: 100, value: m.group || '' });
+  const title = h('input', { type: 'text', maxlength: 200, required: true, value: m.title });
+  openDialog(
+    h('h2', {}, '자료 정보 수정'),
+    msg,
+    h('form', {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        try {
+          await api('/api/materials/' + encodeURIComponent(m.id), { method: 'PATCH', body: { category: category.value, board: board.value, group: group.value, title: title.value } });
+          closeDialog();
+          reload();
+        } catch (err) { showMsg(msg, 'err', err.message); }
+      },
+    },
+      h('label', {}, '구분'), category, h('label', {}, '게시판'), board,
+      h('label', {}, '그룹'), group, h('label', {}, '제목'), title,
+      h('p', { class: 'muted' }, '파일 자체를 바꾸려면 새로 업로드한 뒤 기존 자료를 삭제하세요.'),
+      h('div', { class: 'row', style: 'justify-content:flex-end;margin-top:14px' },
+        h('button', { type: 'button', onclick: closeDialog }, '취소'),
+        h('button', { class: 'primary', type: 'submit' }, '저장'))),
+  );
+}
+
+// ---- 계정 관리 ----
+function renderUsers(body) {
+  const msg = h('div');
+  const listBox = h('div');
+
+  async function act(u, action, confirmText, payload) {
+    if (confirmText && !confirm(confirmText)) return;
+    try {
+      const method = action === 'delete' ? 'DELETE' : 'POST';
+      const path = '/api/admin/users/' + encodeURIComponent(u.id) + (action === 'delete' ? '' : '/' + action);
+      const data = await api(path, { method, body: payload });
+      if (data.temp_password) tempPasswordDialog(u, data.temp_password);
+      else showMsg(msg, 'ok', '처리했습니다.');
+      load();
+    } catch (err) {
+      showMsg(msg, 'err', err.message);
+    }
+  }
+
+  function actionsFor(u) {
+    if (u.id === state.user.id) return h('span', { class: 'muted' }, '(본인)');
+    const btn = (label, fn, cls = '') => h('button', { class: 'small ' + cls, onclick: fn }, label);
+    const out = [];
+    if (u.status === 'pending') {
+      out.push(btn('승인', () => act(u, 'approve')),
+        btn('거부', () => act(u, 'reject', `${u.email} 가입 요청을 거부(삭제)할까요?`), 'danger'));
+    } else {
+      if (u.status === 'active') out.push(btn('비활성화', () => act(u, 'disable', `${u.email} 계정을 비활성화할까요? 즉시 로그아웃됩니다.`)));
+      else out.push(btn('활성화', () => act(u, 'enable')));
+      out.push(btn('비밀번호 초기화', () => act(u, 'reset-password', `${u.email} 의 비밀번호를 초기화하고 임시 비밀번호를 발급할까요?`)));
+      out.push(btn(u.role === 'master' ? '직원으로 변경' : '마스터로 변경',
+        () => act(u, 'role', `${u.email} 의 역할을 ${u.role === 'master' ? '직원' : '마스터'}(으)로 변경할까요?`, { role: u.role === 'master' ? 'staff' : 'master' })));
+      out.push(btn('삭제', () => act(u, 'delete', `${u.email} 계정을 삭제할까요? 되돌릴 수 없습니다.`), 'danger'));
+    }
+    return out;
+  }
+
+  async function load() {
+    listBox.replaceChildren(h('p', { class: 'empty' }, '불러오는 중...'));
+    try {
+      const { users } = await api('/api/admin/users');
+      listBox.replaceChildren(h('div', { class: 'scroll' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['이메일', '이름', '역할', '상태', '가입일', '마지막 로그인', ''].map((t) => h('th', {}, t)))),
+        h('tbody', {}, users.map((u) => h('tr', {},
+          h('td', {}, u.email), h('td', {}, u.name), h('td', {}, ROLE_LABEL[u.role] || u.role),
+          h('td', {},
+            h('span', { class: 'badge ' + u.status }, STATUS_LABEL[u.status] || u.status),
+            u.locked ? [' ', h('span', { class: 'badge locked', title: '로그인 실패로 잠김 (비밀번호 초기화/활성화로 해제)' }, '잠김')] : null,
+            u.must_change_password ? [' ', h('span', { class: 'badge', title: '임시 비밀번호 사용 중' }, '임시 비번')] : null),
+          h('td', {}, fmtDate(u.created_at)), h('td', {}, fmtDate(u.last_login_at)),
+          h('td', { class: 'actions' }, actionsFor(u)),
+        ))))));
+    } catch (err) {
+      listBox.replaceChildren(msgBox('err', err.message));
+    }
+  }
+
+  body.replaceChildren(h('div', { class: 'card' }, h('h2', {}, '계정 관리'), msg, listBox));
+  load();
+}
+
+function tempPasswordDialog(u, temp) {
+  openDialog(
+    h('h2', {}, '임시 비밀번호 발급'),
+    h('p', {}, `${u.email} 의 임시 비밀번호입니다. 이 창을 닫으면 다시 볼 수 없으니 본인에게 안전하게 전달해 주세요.`),
+    h('div', { class: 'temp' }, temp),
+    h('p', { class: 'muted' }, '해당 직원은 이 비밀번호로 로그인하면 새 비밀번호를 설정해야 합니다. 기존 로그인과 잠금은 해제되었습니다.'),
+    h('div', { class: 'row', style: 'justify-content:flex-end' },
+      h('button', { onclick: async (e) => { try { await navigator.clipboard.writeText(temp); e.target.textContent = '복사됨'; } catch { /* 수동 복사 */ } } }, '복사'),
+      h('button', { class: 'primary', onclick: closeDialog }, '닫기')),
+  );
+}
+
+// ---- 감사기록 ----
+function renderAudit(body) {
+  const listBox = h('div');
+  body.replaceChildren(h('div', { class: 'card' }, h('h2', {}, '감사기록 (최근 200건)'), listBox));
+  (async () => {
+    try {
+      const { audit } = await api('/api/admin/audit?limit=200');
+      if (!audit.length) return listBox.replaceChildren(h('p', { class: 'empty' }, '기록이 없습니다.'));
+      listBox.replaceChildren(h('div', { class: 'scroll' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['일시', '수행자', '작업', '대상', '내용'].map((t) => h('th', {}, t)))),
+        h('tbody', {}, audit.map((a) => h('tr', {},
+          h('td', {}, fmtDate(a.at)), h('td', {}, a.actor_email), h('td', {}, a.action), h('td', {}, a.target), h('td', {}, a.detail)))))));
+    } catch (err) {
+      listBox.replaceChildren(msgBox('err', err.message));
+    }
+  })();
+}
+
+// ---------------------------------------------------------------- 시작
+function render(notice) {
+  const top = document.getElementById('topbar');
+  if (!state.token) {
+    top.classList.add('hidden');
+    return renderAuth(notice);
+  }
+  if (!state.user) {
+    // 새로고침 후 세션 복원
+    api('/api/auth/me').then((d) => { state.user = d.user; render(); }).catch(() => { if (state.token) logout(true); });
+    root.replaceChildren(h('p', { class: 'empty' }, '불러오는 중...'));
+    return;
+  }
+  top.classList.remove('hidden');
+  document.getElementById('who').textContent = `${state.user.name} (${ROLE_LABEL[state.user.role] || state.user.role}) · ${state.user.email}`;
+  if (state.user.must_change_password) return renderChangePassword(); // 임시 비밀번호: 변경 전에는 다른 화면 불가
+  renderApp();
+}
+
+document.getElementById('btn-logout').addEventListener('click', () => logout(false));
+render();
+</script>
+</body>
+</html>
