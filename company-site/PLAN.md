@@ -1,3 +1,8 @@
+## 2026-12-22 — 직원 관리자 로그인 공개
+- Cloudflare Workers+D1+R2(doenc-admin.doenc.workers.dev) 관리자 서버 배포, 마스터 one@doenc.com
+- admin.html 공개, 자료실이 API 자료를 함께 표시. 인정서는 마스터만, 홍보·기타는 승인 직원 관리
+- source 283a024, deploy 7836082, live verified
+
 # 2026-12-21 — 설계소프트웨어 섹션 삭제 공개
 
 - 사업영역·자료실·문의 항목에서 설계소프트웨어 제거, 페이지 주소는 메인으로 이동. 연혁 DESkey 기록은 유지(상무님 결정).
