@@ -23,8 +23,8 @@
 .sf-sub { margin: 44px 0 16px; color: var(--sf-navy); font-size: clamp(18px, 1.6vw, 20px); font-weight: 600; }
 
 /* ===== 1. 머리 · 제목과 본문 문단 ===== */
-.sf-top { padding: 48px 0 72px; background: #fff; }
-.sf-title { margin-bottom: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--sf-line); color: var(--sf-navy); font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; }
+.sf-top { padding: 48px 0 8px; background: #fff; }
+.sf-title { margin-bottom: 0; padding-bottom: 22px; border-bottom: 1px solid var(--sf-line); color: var(--sf-navy); font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; }
 .sf-lead { max-width: 38em; margin: 0; color: var(--sf-text); font-size: 15px; line-height: 1.8; letter-spacing: -.02em; word-break: keep-all; }
 
 /* ===== 2. 안전보건경영방침 ===== */
