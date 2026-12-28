@@ -1,0 +1,31 @@
+{
+  "revision": "20261111m2",
+  "preview": "https://redesigned-fishstick-77vprgr9qxvwcrj59-8000.app.github.dev/concepts/material-motion/?v=20261111m2",
+  "published": false,
+  "mainFilesPreserved": true,
+  "files": {
+    "motion.css": "6ee0b742e86ece7bc3cc306372c6eae83d954d7e31ff9b01438281d4bb2bc873",
+    "index.html": "5f4a40d1d31015aae40c31a4c629d6819d027ced29fc506c669e875812cd8060",
+    "motion.js": "832736b0d2be8710612ca33fdc6300c87355ac8dec5672d34d8ec2147ecd9009",
+    "sources.json": "84cf736771c19e9d5d00bf46a99bd477273ae23064eef6d777d94187b1184058",
+    "review/checks.json": "c90b85024a423c00255ccf33d193a3ff3ca8886a25af6db7da0f155fdae2a49e",
+    "review/final-320.png": "06805ee4942b5e43aa217625f629f3c18b45cc275b84b5af1503de7c317d730a",
+    "review/capture.mjs": "f13258d5002b94d67db73a7363db07155dae24cac1d5ed7ae978f46712385ab7",
+    "review/final-desktop.png": "9dc9be5e9b592dc9be279e3883b93ccdbbd3eab0afdc2c9e1e4a02df4fddaba6",
+    "review/mobile-6.png": "cd1a0b7945e3c193862ca10a3937f68c535816df264127ef8ee053893854170d",
+    "review/first-checks.json": "afc1af7a36cfa8f1411be89dd390a72468ae3a857e1d53df37e11ba92b17ba39",
+    "review/verify.mjs": "6164071e09c7666363ad887f3557f62a87e6fa0929f27edf554b55518208d982",
+    "review/mobile-0.png": "339a627a771789c59072f5056fd635abd8c1f3b886dedc9c8d308dba93bdbba6",
+    "review/final-small-mobile.png": "4e19267c1bc57fc7a507436355db183b029cb45aa027f782ba2b459551678d95",
+    "review/opening-desktop.png": "df8fb2664e5ba6660943f9780682149ddff2cb9c14ad3a0ff09ab7e79a0ab8a0",
+    "review/desktop-0.png": "4fb37152b4c9b9e36fa0dfa9d371f7166405a3b0211461ec5e31a835461bcbc2",
+    "review/final-1366.png": "ee50f4502f016135879424ba1df2af4d3cf2b4c61853ffaac84310a1ea392a66",
+    "review/review.mjs": "3533ed8fece957191538aa56a23585aa384544fd0b53fddada347f231c94593b",
+    "review/mobile-14.png": "4674dc1c950e4cfd02fd58c066f20796dff3bcd7f90c64da2440cf6a6a7c6c7a",
+    "review/final-mobile.png": "601a4ddd1620764bd7814cbf43988ecd08cdb9c824e71ce49268f09dfd35e9f7",
+    "review/final-390.png": "d09527261545f1092c38870d3bcd482febdf7575571c9d2259ffd132dadfb5ab",
+    "review/desktop-6.png": "407dea45da84c4c04b64a0e2817d6e6d1c83fe0e47fe07b2453b0fd7ba672c56",
+    "review/final-laptop.png": "c7d75022440ea3265130843c252db25ca74fc1c11b6f0e99950a480035667059",
+    "review/desktop-14.png": "5fdd96d36d58ec691213bee30db64391499d34eca519a014306605c87a218c53"
+  }
+}

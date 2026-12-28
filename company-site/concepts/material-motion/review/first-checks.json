@@ -1,0 +1,65 @@
+{
+  "errors": [],
+  "states": [
+    {
+      "ready": true,
+      "time": 14,
+      "paused": true,
+      "mobile": false,
+      "reduced": true,
+      "manual": false,
+      "duration": 14,
+      "errors": [],
+      "jacket": {
+        "x": 3.3,
+        "y": -0.41844000000000015,
+        "angle": -3.451479197428993,
+        "radius": 1.38156
+      },
+      "canvas": {
+        "width": 960,
+        "height": 600
+      }
+    },
+    {
+      "ready": true,
+      "time": 0,
+      "paused": true,
+      "mobile": false,
+      "reduced": true,
+      "manual": false,
+      "duration": 14,
+      "errors": [],
+      "jacket": {
+        "x": -1.8,
+        "y": -0.41844000000000015,
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "canvas": {
+        "width": 960,
+        "height": 600
+      }
+    },
+    {
+      "ready": true,
+      "time": 6,
+      "paused": true,
+      "mobile": false,
+      "reduced": true,
+      "manual": false,
+      "duration": 14,
+      "errors": [],
+      "jacket": {
+        "x": 2.2995607264123246,
+        "y": -0.41844000000000015,
+        "angle": -2.7273417921858805,
+        "radius": 1.38156
+      },
+      "canvas": {
+        "width": 960,
+        "height": 600
+      }
+    }
+  ]
+}

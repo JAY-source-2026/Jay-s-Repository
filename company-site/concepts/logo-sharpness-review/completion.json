@@ -1,0 +1,21 @@
+{
+ "revision": "20261111s6",
+ "scope": "Logo sharpness and resolution only. Scenario, timing, materials, camera, fire, products, handoff unchanged.",
+ "changes": {
+  "assets/media/intro/logo-vector.json": "paths replaced by sharp vector reconstruction (two least-squares straight edges, tangent fillet arc, 6 Schneider cubic Beziers for the upper curve, exact area-moment ellipses for hole and O as 4 cubic arcs each). Previous fit kept as pathsFit. Raw contours, bounds, centers unchanged. Mean deviation from the subpixel alpha contour 0.43 px, max 1.09 px (outer); ellipse max 0.66/0.78 px at 384 px source width.",
+  "assets/js/brand-intro/logo.js": "curveSegments 24 -> 48",
+  "assets/js/brand-intro/scene.js": "wordmark canvas 2048x560 -> 4096x1120 with max anisotropy + trilinear mipmaps; render pixel ratio cap 2.25 -> 2.5 and pixel budget 6.0M -> 9.0M (1920x1080 now renders at 2.0x instead of 1.7x); quality state records logoVector s6",
+  "index.html / player.js / fire.js": "cache-busting version 20261111s5 -> 20261111s6 for intro assets only"
+ },
+ "evidence": {
+  "before": "before-*.png (s5, same frames)",
+  "after": "after-*.png",
+  "zoom": "zoom-edges.png: s5 diagonal edge waviness and O rim faceting vs s6 straight edge and round rim",
+  "fullVerification": "checks.json (PASS, 0 JS errors, 0 HTTP errors, 1920/1366/390/320 no overflow, natural handoff, SKIP, reduced motion, deep link, no-WebGL fallback)"
+ },
+ "backups": {
+  "before": "../.local-backups/doenc-home-intro-s6-before/",
+  "after": "../.local-backups/doenc-home-intro-20261111s6/"
+ },
+ "status": "Local only. Not committed, not deployed."
+}

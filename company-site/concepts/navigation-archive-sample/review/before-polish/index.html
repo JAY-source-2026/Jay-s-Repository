@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>디오이엔씨 · 첫 화면과 자료실 샘플</title>
+  <link rel="stylesheet" href="review-shell.css">
+</head>
+<body>
+  <header class="review-bar">
+    <span class="review-title">DOENC <span>디자인 샘플</span></span>
+    <nav class="review-pages" aria-label="샘플 페이지">
+      <button type="button" data-page="home" aria-pressed="true">첫 화면</button>
+      <button type="button" data-page="archive" aria-pressed="false">자료실</button>
+    </nav>
+    <div class="review-options" role="group" aria-label="수정 전후 비교">
+      <button type="button" data-version="original" aria-pressed="false">기존 공개본</button>
+      <button type="button" data-version="sample" aria-pressed="true">새 샘플</button>
+    </div>
+  </header>
+  <main><iframe id="previewFrame" title="디오이엔씨 디자인 샘플"></iframe></main>
+  <p id="reviewStatus" class="sr-only" aria-live="polite"></p>
+  <script src="review-shell.js"></script>
+</body>
+</html>

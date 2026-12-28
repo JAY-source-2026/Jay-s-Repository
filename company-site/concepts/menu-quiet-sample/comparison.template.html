@@ -1,0 +1,47 @@
+<div id="doenc-quiet-sample-comparison" aria-label="디오이엔씨 메뉴 정돈 샘플 비교">
+  <div class="viz-controls sample-controls" role="group" aria-label="화면 크기">
+    <button class="btn" type="button" data-device="desktop" aria-pressed="true">PC</button>
+    <button class="btn" type="button" data-device="mobile" aria-pressed="false">모바일</button>
+  </div>
+  <div class="viz-carousel" aria-label="메뉴 정돈 샘플과 기존 공개본" data-previous-label="이전 화면" data-next-label="다음 화면">
+    <section data-variant="메뉴 정돈 샘플" aria-label="메뉴 정돈 샘플">
+      <img class="sample-desktop" src="QUIET_DESKTOP_IMAGE" alt="메뉴 상자를 구분선으로 정리한 샘플. 기존 제품 사진과 좌우 배치, 스크린·철재·기타 셔터 분류를 유지했습니다.">
+      <img class="sample-mobile" src="QUIET_MOBILE_IMAGE" alt="메뉴 정돈 샘플의 모바일 화면. 제품명과 모델명을 두 줄로 정리하고 셔터 분류의 펼침 버튼을 간소화했습니다." hidden>
+    </section>
+    <section data-variant="기존 공개본" aria-label="수정 전 공개 홈페이지" hidden>
+      <img class="sample-desktop" src="ORIGINAL_DESKTOP_IMAGE" alt="기존 공개 홈페이지. 파란 시뮬레이션 버튼과 상자로 나뉜 제품·셔터 메뉴가 있습니다.">
+      <img class="sample-mobile" src="ORIGINAL_MOBILE_IMAGE" alt="수정 전 공개 홈페이지의 모바일 화면." hidden>
+    </section>
+  </div>
+</div>
+<style>
+  #doenc-quiet-sample-comparison .sample-controls { margin-bottom: calc(var(--font-size-base) * 1); padding-right: 90px; }
+  #doenc-quiet-sample-comparison img { display: block; width: 100%; height: auto; }
+  #doenc-quiet-sample-comparison img[hidden] { display: none; }
+  #doenc-quiet-sample-comparison .sample-mobile { max-width: 390px; margin-inline: auto; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('doenc-quiet-sample-comparison');
+  const buttons = root.querySelectorAll('[data-device]');
+  let device = 'desktop';
+  function applyDevice(value) {
+    device = value === 'mobile' ? 'mobile' : 'desktop';
+    root.querySelectorAll('.sample-desktop').forEach(img => { img.hidden = device !== 'desktop'; });
+    root.querySelectorAll('.sample-mobile').forEach(img => { img.hidden = device !== 'mobile'; });
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
+  }
+  function restore(saved) {
+    const value = saved?.privateContent?.device;
+    applyDevice(value === 'desktop' || value === 'mobile' ? value : (matchMedia('(max-width: 600px)').matches ? 'mobile' : 'desktop'));
+  }
+  restore(window.openai?.widgetState);
+  buttons.forEach(button => button.addEventListener('click', () => {
+    applyDevice(button.dataset.device);
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:{device}}).catch(() => {});
+  }));
+  window.addEventListener('openai:set_globals', event => {
+    if (event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState);
+  });
+})();
+</script>

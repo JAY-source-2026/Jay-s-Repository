@@ -1,0 +1,25 @@
+{
+  "created": "2026-11-11",
+  "scope": "Separate homepage hero animation sample; no main-site replacement or publication.",
+  "reference": "https://www.eyecapkorea.com/ko",
+  "reference_observed": "Full-width product films at /images/home/main_01.mp4 and home posters; composition and motion direction only. No reference imagery, videos, logos or copy included.",
+  "slogan": "우리는 기술을 만들고 / 기술은 안전을 만듭니다.",
+  "product_model": {
+    "jacket": "Existing openingJacket / jacketProfile(267), SFBA-200 250A folded shell, black inner layers, hooks and wing nuts. Mounting brackets omitted for a free unmounted product.",
+    "board": "Two white halves, round opening and thin edges based on the original board product photograph. Stage dimensions are visual proportions, not installation dimensions."
+  },
+  "motion": "14-second brand animation: product close-up, a closed jacket rolls along a level floor while the camera retreats, two-line slogan reveal, held final composition. Artistic movement, not a construction procedure.",
+  "rendering": "Local Three.js; procedural studio reflections and microtextures; no generated product image for 3D geometry.",
+  "inputs": {
+    "company-site/assets/images/products/jacket.webp": "bcd32d3b88e000d8d1d5d947e3d4c5a0aad7ca4aab23f16d27cbe6109a5ad794",
+    "company-site/assets/images/products/board.webp": "88cd7af3e0001be86523ef426c9e0d5119444e88bfde7c8559e8fb24926c734b",
+    "company-site/assets/js/installation-jacket.js": "f43d0c692782e776d41e719df109393762e0bba05c0efd195ecbbd2dedd657c3"
+  },
+  "main_files": {
+    "company-site/index.html": "53c3fe273e00701261de4c3f7b8ff55e7dafd5b2ea626126c9f3e6701bb42378",
+    "company-site/assets/js/hero3d.js": "467f1a19a9a28ac1199b805bcd8bd90202d1c484f07bcde26402d319d2837c8b",
+    "company-site/assets/js/explorer.js": "780bd50d0256fbda616a8bc178064951090f06bf51416e7969eae795a3657f90",
+    "company-site/assets/css/home.css": "74effed9fca551fa54e196cc0a46c00f18dee56c9fb498f6d9f75d3d6ebf6aad",
+    "company-site/assets/css/signature.css": "451bb2902901b0fe940fb3a80bb8c96fecce80b0deef3d31d0ddc4355ae844fa"
+  }
+}

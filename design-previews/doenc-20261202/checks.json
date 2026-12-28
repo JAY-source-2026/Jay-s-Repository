@@ -1,0 +1,110 @@
+[
+  {
+    "device": "desktop",
+    "variant": "current",
+    "overflow": false,
+    "heroHeight": 768,
+    "visibleProductMenuButtons": 11,
+    "sourceImages": [
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-board-isolated-v1.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-jacket-isolated-v1.webp"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "device": "desktop",
+    "variant": "quiet",
+    "overflow": false,
+    "heroHeight": 768,
+    "visibleProductMenuButtons": 11,
+    "sourceImages": [
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-board-isolated-v1.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-jacket-isolated-v1.webp"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "device": "desktop",
+    "variant": "product",
+    "overflow": false,
+    "heroHeight": 768,
+    "visibleProductMenuButtons": 11,
+    "sourceImages": [
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-board-isolated-v1.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-jacket-isolated-v1.webp"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "device": "mobile",
+    "variant": "current",
+    "overflow": false,
+    "heroHeight": 1026.15625,
+    "visibleProductMenuButtons": 11,
+    "sourceImages": [
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-board-isolated-v1.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-jacket-isolated-v1.webp"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "device": "mobile",
+    "variant": "quiet",
+    "overflow": false,
+    "heroHeight": 1030.765625,
+    "visibleProductMenuButtons": 11,
+    "sourceImages": [
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-board-isolated-v1.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-jacket-isolated-v1.webp"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "device": "mobile",
+    "variant": "product",
+    "overflow": false,
+    "heroHeight": 1088.171875,
+    "visibleProductMenuButtons": 11,
+    "sourceImages": [
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-board-isolated-v1.webp"
+      },
+      {
+        "loaded": true,
+        "src": "assets/media/hero/doenc-jacket-isolated-v1.webp"
+      }
+    ],
+    "errors": []
+  }
+]

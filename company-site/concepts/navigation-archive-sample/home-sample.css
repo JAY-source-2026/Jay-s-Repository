@@ -1,0 +1,73 @@
+/* First screen: category tabs and product controls within the existing brand. */
+.signature-hero { --signature-line: #3d5368; }
+.signature-eyebrow { display: none; }
+.signature-copy h1 { font-size: clamp(2rem, 3vw, 2.875rem); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
+.signature-copy h1 em { color: #b9d9f6; }
+.signature-lead { color: #b9c9d8; font-size: 1rem; }
+.signature-products::before { display: none; }
+.signature-actions { gap: 12px; align-items: stretch; }
+.signature-actions .signature-sim { min-height: 54px; padding: 8px 16px 8px 8px; font-size: .875rem; background: #5aa2f2; border-color: #5aa2f2; color: #071321; box-shadow: none; }
+.signature-sim::after { display: none; }
+.signature-sim-icon { width: 34px; height: 34px; background: #17324b; color: #e2eef8; }
+.signature-sim-label { white-space: normal; }
+.signature-sim-arrow { display: none; }
+.signature-actions .signature-sim:hover { background: #8cc2ff; border-color: #8cc2ff; transform: none; }
+.signature-actions .signature-secondary { padding-inline: 18px; font-size: .875rem; background: #112437; border-color: #526b82; color: #e2eef8; }
+.signature-actions .signature-secondary span { display: none; }
+.signature-actions .signature-secondary:hover { background: #25435f; border-color: #b9d9f6; }
+.signature-categories { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 8px; padding: 0; border: 0; }
+.signature-category { display: contents; }
+.signature-category-heading { display: contents; }
+.signature-category-trigger { grid-row: 1; justify-content: center; min-height: 54px; padding: 13px 16px; background: #112437; border: 1px solid #3d5368; color: #b9c9d8; font-size: 1.0625rem; font-weight: 650; }
+.signature-category[data-category="firestop"] .signature-category-trigger { grid-column: 1; }
+.signature-category[data-category="shutter"] .signature-category-trigger { grid-column: 2; }
+.signature-category-trigger::before { display: none; }
+.signature-category[data-current="true"] .signature-category-trigger { background: #d9e6f1; border-color: #d9e6f1; color: #142c42; }
+.signature-category-trigger:hover { background: #25435f; color: #fff; }
+.signature-category[data-current="true"] .signature-category-trigger:hover { background: #f6f8fb; color: #142c42; }
+.signature-category[data-current="false"] .signature-submenu,
+.signature-category[data-current="false"] .signature-category-link { display: none; }
+.signature-submenu { grid-column: 1 / -1; grid-row: 2; padding-top: 12px; gap: 8px; }
+#signatureFirestopMenu { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.signature-submenu button { min-height: 65px; padding: 12px 14px; background: #112437; border: 1px solid #3d5368; font-size: .875rem; color: #e2eef8; }
+.signature-product-label small { display: block; font-size: .75rem; font-weight: 400; color: #b2c6d7; margin-top: 4px; }
+.signature-submenu button:hover, .signature-submenu button:focus-visible { background: #25435f; border-color: #8cc2ff; }
+.signature-submenu button[aria-pressed="true"] { background: #2b4a68; border-color: #8cc2ff; color: #fff; font-weight: 650; }
+.signature-category-link { grid-column: 1 / -1; grid-row: 3; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; border: 0; border-radius: 0; color: #b9d9f6; font-size: .875rem; }
+.signature-category-link span { display: none; }
+.signature-category-link:hover { background: transparent; text-decoration: underline; text-underline-offset: 5px; }
+#signatureShutterMenu { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-content: start; gap: 8px; }
+.signature-category[data-current="false"] #signatureShutterMenu { display: none; }
+.signature-submenu .signature-shutter-group { grid-row: 1; padding: 12px; min-height: 54px; background: #112437; border: 1px solid #3d5368; font-size: .875rem; }
+.signature-submenu .signature-shutter-group .signature-shutter-group-name { white-space: normal; flex: 1; }
+.signature-submenu .signature-shutter-group[aria-expanded="true"] { background: #2b4a68; border-color: #8cc2ff; }
+.signature-shutter-arrow { width: 20px; height: 20px; border: 0; }
+.signature-shutter-group[aria-expanded="true"] .signature-shutter-arrow { border: 0; }
+.signature-shutter-items { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0; margin: 0; border: 0; }
+.signature-shutter-items button { min-height: 54px; font-size: .8125rem; }
+.signature-hero ::selection { background: #b9d9f6; color: #071321; }
+@media(min-width:900px) and (max-height:950px) {
+  .signature-showcase { grid-template-rows: minmax(150px,1fr) auto; }
+}
+@media(max-width:1180px) and (min-width:761px) {
+  .signature-copy h1 { font-size: 2rem; }
+  .signature-lead { font-size: .875rem; }
+  .signature-actions .signature-sim, .signature-actions .signature-secondary { font-size: .8125rem; }
+  .signature-submenu button { padding-inline: 10px; }
+}
+@media(max-width:760px) {
+  .signature-layout { gap: 24px; padding-top: 30px; }
+  .signature-copy h1 { font-size: clamp(1.625rem,7.4vw,2.25rem); }
+  .signature-lead { font-size: .875rem; }
+  .signature-actions .signature-sim { font-size: .8125rem; min-height: 50px; }
+  .signature-actions .signature-secondary { font-size: .8125rem; min-height: 50px; }
+  .signature-categories { gap: 0 6px; }
+  .signature-category-trigger { min-height: 52px; font-size: 1rem; }
+  #signatureFirestopMenu { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .signature-submenu button { padding: 12px; font-size: .875rem; min-height: 68px; }
+  .signature-category-link { font-size: .8125rem; }
+  #signatureShutterMenu { grid-template-columns: 1fr; }
+  .signature-submenu .signature-shutter-group { grid-row: auto; min-height: 48px; }
+  .signature-shutter-items { grid-row: auto; grid-template-columns: 1fr; }
+  .signature-shutter-items button { min-height: 48px; font-size: .875rem; }
+}

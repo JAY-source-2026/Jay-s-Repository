@@ -1,0 +1,45 @@
+<div id="doenc-archive-final-compare" aria-label="자료실 최종 다듬기 전후 비교">
+  <div class="viz-controls compare-controls" role="group" aria-label="화면 크기">
+    <button class="btn" type="button" data-device="desktop" aria-pressed="true">PC</button>
+    <button class="btn" type="button" data-device="mobile" aria-pressed="false">모바일</button>
+  </div>
+  <div class="viz-carousel" aria-label="자료실 수정 전후" data-previous-label="이전 화면" data-next-label="다음 화면">
+    <section data-variant="다듬은 샘플" aria-label="최종 다듬은 자료실">
+      <img class="compare-image" data-device="desktop" src="POLISHED_DESKTOP" alt="최종 자료실. 제목 오른쪽에 검색창을 배치하고, 문서 제목을 키우고, 오른쪽 끝에 PDF 열기 링크를 정렬한 실제 PC 화면입니다.">
+      <img class="compare-image" data-device="mobile" src="POLISHED_MOBILE" alt="최종 모바일 자료실. 검색창을 자료 유형 탭 위에 배치하고, 자료명과 인정번호를 구분하며 오른쪽에 PDF 열기를 표시합니다." hidden>
+    </section>
+    <section data-variant="이전 샘플" aria-label="이번 수정 직전 자료실" hidden>
+      <img class="compare-image" data-device="desktop" src="PREVIOUS_DESKTOP" alt="직전 자료실. 제목과 검색창이 위아래로 나뉘고, 회색 목록 머리글과 작은 PDF 버튼이 있는 PC 화면입니다.">
+      <img class="compare-image" data-device="mobile" src="PREVIOUS_MOBILE" alt="직전 모바일 자료실. 자료 유형 탭 아래 검색창이 있고 문서 옆에 테두리 있는 PDF 버튼이 표시됩니다." hidden>
+    </section>
+  </div>
+</div>
+<style>
+  #doenc-archive-final-compare .compare-controls { padding-right: 90px; margin-bottom: calc(var(--font-size-base) * 1); }
+  #doenc-archive-final-compare .compare-image { display: block; width: 100%; height: auto; }
+  #doenc-archive-final-compare .compare-image[hidden] { display: none; }
+  #doenc-archive-final-compare .compare-image[data-device="mobile"] { max-width: 390px; margin-inline: auto; }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('doenc-archive-final-compare');
+  const images=root.querySelectorAll('.compare-image');
+  const buttons=root.querySelectorAll('button[data-device]');
+  let device='desktop';
+  function render(){
+    images.forEach(img=>{img.hidden=img.dataset.device!==device;});
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.device===device)));
+  }
+  function restore(saved){
+    const choice=saved?.privateContent?.device;
+    device=choice==='desktop'||choice==='mobile'?choice:(matchMedia('(max-width:600px)').matches?'mobile':'desktop');
+    render();
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    device=button.dataset.device;render();
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:{device}}).catch(()=>{});
+  }));
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState)restore(event.detail.globals.widgetState);});
+})();
+</script>

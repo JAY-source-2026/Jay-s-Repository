@@ -1,0 +1,92 @@
+{
+  "layouts": [
+    {
+      "home": {
+        "width": 1366,
+        "scrollWidth": 1366,
+        "broken": []
+      },
+      "archive": {
+        "width": 1366,
+        "scrollWidth": 1366,
+        "firstRowTop": 511.96875
+      }
+    },
+    {
+      "home": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "broken": []
+      },
+      "archive": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "firstRowTop": 511.96875
+      }
+    },
+    {
+      "home": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "broken": []
+      },
+      "archive": {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "firstRowTop": 497.96875
+      }
+    },
+    {
+      "home": {
+        "width": 390,
+        "scrollWidth": 390,
+        "broken": []
+      },
+      "archive": {
+        "width": 390,
+        "scrollWidth": 390,
+        "firstRowTop": 701.59375
+      }
+    },
+    {
+      "home": {
+        "width": 320,
+        "scrollWidth": 320,
+        "broken": []
+      },
+      "archive": {
+        "width": 320,
+        "scrollWidth": 320,
+        "firstRowTop": 701.59375
+      }
+    }
+  ],
+  "checks": [
+    {
+      "width": 1366,
+      "pagination": true,
+      "returnFocus": true,
+      "preview": true,
+      "search": true,
+      "pdf": true,
+      "empty": true,
+      "categories": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "pagination": true,
+      "returnFocus": true,
+      "preview": true,
+      "search": true,
+      "pdf": true,
+      "empty": true,
+      "categories": true,
+      "keyboard": true
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "externalStatus": 200,
+  "scope": "Home selectors and archive navigation/UI. Browser WebGL disabled; original 3D renderer not revalidated."
+}

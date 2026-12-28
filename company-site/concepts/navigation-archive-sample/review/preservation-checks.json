@@ -1,0 +1,11 @@
+{
+  "published:index.html": true,
+  "published:assets/js/signature.js": true,
+  "published:assets/data/archive.json": true,
+  "working:company-site/index.html": true,
+  "working:company-site/assets/css/signature.css": true,
+  "working:company-site/assets/js/signature.js": true,
+  "working:company-site/archive.html": true,
+  "working:company-site/assets/css/archive.css": true,
+  "working:company-site/assets/js/pages.js": true
+}

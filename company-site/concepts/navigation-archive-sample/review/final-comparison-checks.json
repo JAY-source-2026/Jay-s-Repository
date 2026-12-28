@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "width": 1068,
+      "scroll": 1068
+    },
+    {
+      "width": 358,
+      "scroll": 358
+    },
+    {
+      "width": 288,
+      "scroll": 288
+    }
+  ],
+  "errors": []
+}

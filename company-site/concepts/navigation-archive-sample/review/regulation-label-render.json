@@ -1,0 +1,33 @@
+{
+  "renders": [
+    {
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "text": "품질인정제도란?",
+      "href": "regulation.html",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(23, 50, 75)"
+    },
+    {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "text": "품질인정제도란?",
+      "href": "regulation.html",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(23, 50, 75)"
+    },
+    {
+      "viewport": 320,
+      "scrollWidth": 320,
+      "text": "품질인정제도란?",
+      "href": "regulation.html",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(23, 50, 75)"
+    }
+  ],
+  "errors": [],
+  "bad": []
+}

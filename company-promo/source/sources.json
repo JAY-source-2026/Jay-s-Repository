@@ -1,0 +1,41 @@
+{
+  "document": "디오이엔씨 회사소개 한 장 홍보자료",
+  "format": "A4 portrait, 210 × 297 mm",
+  "created": "2026-11-02",
+  "sources": [
+    {
+      "file": "company-site/assets/자료/(주)디오이엔씨-2025년도 카달로그_251014.pdf",
+      "use": "회사 설립연도(1999), 회사소개, 자체 개발 기술, 핵심 사업 분류, 제품 정보"
+    },
+    {
+      "file": "company-site/assets/자료/내화구조 벽체 인정서(FR-WS26-0102-1) - (주)디오이엔씨.pdf",
+      "use": "내화벽체 제품군 확인. 본 홍보자료에는 성능 수치나 인정범위를 일반화하여 표시하지 않음."
+    },
+    {
+      "file": "company-site/assets/자료/공동구(통신구,전력구)방화벽 기술자료.pptx",
+      "use": "공동구·통신구·전력구의 방화벽 적용, slide 16의 실제 전력구 사진(image59.jpeg)"
+    },
+    {
+      "file": "company-site/assets/media/archive/shutter/square.jpg",
+      "use": "무기둥 각형 스크린 방화셔터의 적용, 하단 왼쪽 KT 현장 사진을 레이아웃 안에서 표시"
+    },
+    {
+      "file": "company-site/assets/media/archive/shutter/curved.jpg",
+      "use": "무기둥 곡선형 스크린 방화셔터의 적용 확인"
+    },
+    {
+      "file": "company-site/assets/data/archive.json",
+      "use": "DESkey 사용설명서의 현장 조건 입력, 인정구조 선정, 물량 산출 절차"
+    },
+    {
+      "file": "company-site/about.html",
+      "use": "회사소개와 연락처, 이메일 확인"
+    },
+    {
+      "file": "company-site/assets/자료/1. 로고 및 시그니쳐 컬러.jpg",
+      "use": "브랜드 심볼과 회사 블루 참조"
+    }
+  ],
+  "font": "Pretendard v1.3.9 (Regular, SemiBold, Bold, ExtraBold), SIL Open Font License 1.1; ../assets/FONT-LICENSE.txt",
+  "notes": "회사 제공 자료와 기존 홈페이지 자료를 사용. 홈페이지 파일은 변경하지 않음. HTML과 assets 폴더를 함께 보관하면 원고를 편집하고 다시 인쇄할 수 있음."
+}

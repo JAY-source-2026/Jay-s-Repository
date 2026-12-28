@@ -1,0 +1,122 @@
+{
+  "created": "2026-11-11",
+  "scope": "Separate 32-second logo story sample; existing public homepage and material-motion sample retained.",
+  "request": "Start with a solid D; cut and eject its inner piece to form the original company mark; then cut and eject the center of the solid O to become the jacket; increase quality and compress the fire physically beneath D.",
+  "sourceLogo": "company-site/assets/images/doenc_mark.png",
+  "logoModel": "Original PNG alpha-isocontours extracted with marching squares. Outer D, D opening and separate O use measured contours, proportions and placement. Contours are smoothed at sigma 1.2 source pixels only to remove raster stair steps; no manually drawn substitute or sphere. Initial D and O are solid opaque meshes; their real internal pieces separate before openings become visible. Source PNG is unchanged.",
+  "products": "Existing sourced SFBA-200 250A jacket geometry and photo-based split board from the prior sample; actual mesh morph from a rounded blue o to the final jacket, no transparent model overlay.",
+  "artDirection": "Dark studio, HDR reflections, blue coated emblem, procedural turbulent fire, smoke, embers and fire light. Browser-rendered brand fiction, not a fire test or construction instruction.",
+  "timeline": [
+    {
+      "seconds": [
+        0,
+        2.4
+      ],
+      "scene": "Fire appears; no headline."
+    },
+    {
+      "seconds": [
+        2.4,
+        6.4
+      ],
+      "scene": "D enters, presses with straight side, extinguishes fire."
+    },
+    {
+      "seconds": [
+        6.45,
+        10.1
+      ],
+      "scene": "D stands and shakes."
+    },
+    {
+      "seconds": [
+        10.15,
+        14.85
+      ],
+      "scene": "D spits out O; company mark and wordmark form."
+    },
+    {
+      "seconds": [
+        14.85,
+        20.15
+      ],
+      "scene": "Small o emerges and morphs into jacket."
+    },
+    {
+      "seconds": [
+        20.3,
+        26.1
+      ],
+      "scene": "Jacket rolls to board and stops."
+    },
+    {
+      "seconds": [
+        26.4,
+        32
+      ],
+      "scene": "Slogan, small navigation and product notes appear; final frame holds."
+    }
+  ],
+  "externalAssets": [
+    {
+      "asset": "assets/studio_small_09_1k.hdr",
+      "source": "https://polyhaven.com/a/studio_small_09",
+      "author": "Sergej Majboroda",
+      "license": "CC0",
+      "md5": "d5d7eb9d26d341d6aa4d11c1a54fd97c",
+      "retained": "Previous revision asset retained, current scene uses 2K."
+    },
+    {
+      "asset": "assets/HDRLoader.js",
+      "source": "https://github.com/mrdoob/three.js/blob/r185/examples/jsm/loaders/HDRLoader.js",
+      "license": "MIT",
+      "change": "local Three.js import path"
+    },
+    {
+      "asset": "assets/studio_small_09_2k.hdr",
+      "source": "https://polyhaven.com/a/studio_small_09",
+      "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr",
+      "author": "Sergej Majboroda",
+      "license": "CC0",
+      "sha256": "36724313c0fc66dab126ff90f081b85a0b1ef47be65eda1417bd20b033f0573f"
+    }
+  ],
+  "inputs": {
+    "company-site/assets/images/doenc_mark.png": "c759b0d5a428f2186393fe774a8aaa2e29ce76140d08f7aadb7f1885e6c1ce15",
+    "company-site/assets/images/products/jacket.webp": "bcd32d3b88e000d8d1d5d947e3d4c5a0aad7ca4aab23f16d27cbe6109a5ad794",
+    "company-site/assets/images/products/board.webp": "88cd7af3e0001be86523ef426c9e0d5119444e88bfde7c8559e8fb24926c734b",
+    "company-site/assets/js/installation-jacket.js": "f43d0c692782e776d41e719df109393762e0bba05c0efd195ecbbd2dedd657c3"
+  },
+  "preservedMainFiles": {
+    "company-site/index.html": "53c3fe273e00701261de4c3f7b8ff55e7dafd5b2ea626126c9f3e6701bb42378",
+    "company-site/assets/js/hero3d.js": "467f1a19a9a28ac1199b805bcd8bd90202d1c484f07bcde26402d319d2837c8b",
+    "company-site/assets/js/explorer.js": "780bd50d0256fbda616a8bc178064951090f06bf51416e7969eae795a3657f90",
+    "company-site/assets/css/home.css": "74effed9fca551fa54e196cc0a46c00f18dee56c9fb498f6d9f75d3d6ebf6aad",
+    "company-site/assets/css/signature.css": "451bb2902901b0fe940fb3a80bb8c96fecce80b0deef3d31d0ddc4355ae844fa"
+  },
+  "revision": "20261111s3",
+  "logoVerification": "review/outline-check.json compares contour fill against native PNG alpha. review/checks.json tests actual 3D ray intersections before and after both cuts.",
+  "fireModel": "The flame and ember volume is bounded by the actual straight underside of D, including world-space shader clipping at the contact ceiling and footprint. Flame height decreases with the floor clearance; power reaches zero at contact (5.35s), and cannot reignite when D stands.",
+  "quality": "2K HDR studio environment, 2048 shadow map, antialiased supersampling at up to 2x (4.8M pixel cap), smooth bevel normals, 1K zinc/board textures, 512px core textures, sample-only UV mapping on the unchanged sourced jacket mesh.",
+  "outlineComparison": {
+    "passed": true,
+    "source": "assets/images/doenc_mark.png",
+    "width": 384,
+    "height": 220,
+    "raw": {
+      "intersection": 30320,
+      "union": 30391,
+      "mismatch": 71,
+      "interiorMismatch": 0,
+      "iou": 0.9976637820407357
+    },
+    "smoothed": {
+      "intersection": 30248,
+      "union": 30436,
+      "mismatch": 188,
+      "interiorMismatch": 0,
+      "iou": 0.9938231042186884
+    },
+    "smoothing": "Gaussian contour smoothing, sigma 1.2 source pixels, uniform 0.5-pixel arc-length samples, to remove raster stair steps."
+  }
+}

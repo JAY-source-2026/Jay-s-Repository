@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>디오이엔씨 · 메뉴 정돈 샘플</title>
+  <link rel="stylesheet" href="review-shell.css">
+</head>
+<body>
+  <header class="review-bar">
+    <span class="review-title">메뉴 정돈 <span>샘플</span></span>
+    <div class="review-options" role="group" aria-label="디자인 비교">
+      <button type="button" data-mode="original" aria-pressed="false">기존 화면</button>
+      <button type="button" data-mode="quiet" aria-pressed="true">메뉴 정돈안</button>
+    </div>
+    <a class="review-home" href="snapshot/index.html?intro=off" target="previewFrame">홈 화면으로</a>
+  </header>
+  <main>
+    <iframe id="previewFrame" name="previewFrame" src="snapshot/index.html?intro=off" title="디오이엔씨 메뉴 정돈 샘플"></iframe>
+  </main>
+  <p id="reviewStatus" class="sr-only" aria-live="polite">메뉴 정돈안</p>
+  <script src="review-shell.js"></script>
+</body>
+</html>

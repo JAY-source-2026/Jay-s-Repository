@@ -1,0 +1,542 @@
+{
+  "errors": [],
+  "bad": [],
+  "states": [
+    {
+      "ready": true,
+      "elapsed": 4.35,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 4.35,
+        "mobile": false,
+        "fire": 1,
+        "dVisible": true,
+        "dPosition": [
+          -0.2155938607087089,
+          3,
+          0.1
+        ],
+        "dAngle": 0.635525182662085,
+        "press": 0,
+        "stand": 0,
+        "shake": 0,
+        "spit": 0,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.27210514681575115,
+        "position": [
+          2.816050424050649,
+          4.363182275471008,
+          0.1
+        ],
+        "angle": 0,
+        "radius": 1.38156,
+        "opening": 0,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": false,
+          "height": 3.6415689138107608,
+          "compression": 0.17237070140664534,
+          "underSide": 1.8765689138107609,
+          "ceiling": 1.8585689138107608,
+          "flameTop": 1.8535689138107607,
+          "emberTop": 1.762572156906128,
+          "power": 1
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": true,
+          "oCenterFilled": false,
+          "solidD": true,
+          "solidO": false,
+          "dotRing": false
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 4.88,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 4.88,
+        "mobile": false,
+        "fire": 1,
+        "dVisible": true,
+        "dPosition": [
+          -0.2155938607087089,
+          0.9554043424523795,
+          0.1
+        ],
+        "dAngle": 0.635525182662085,
+        "press": 0.5561151458000004,
+        "stand": 0,
+        "shake": 0,
+        "spit": 0,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.27210514681575115,
+        "position": [
+          2.816050424050649,
+          2.3185866179233874,
+          0.1
+        ],
+        "angle": 0,
+        "radius": 1.38156,
+        "opening": 0,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": false,
+          "height": 1.5969732562631402,
+          "compression": 0.6370515326674682,
+          "underSide": -0.16802674373685988,
+          "ceiling": -0.18602674373685987,
+          "flameTop": -0.1910267437368598,
+          "emberTop": -0.23117305088043216,
+          "power": 1
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": true,
+          "oCenterFilled": false,
+          "solidD": true,
+          "solidO": false,
+          "dotRing": false
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 5.35,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 5.35,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -0.2155938607087089,
+          -0.6765689138107609,
+          0.1
+        ],
+        "dAngle": 0.635525182662085,
+        "press": 1,
+        "stand": 0,
+        "shake": 0,
+        "spit": 0,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.27210514681575115,
+        "position": [
+          2.816050424050649,
+          0.686613361660247,
+          0.1
+        ],
+        "angle": 0,
+        "radius": 1.38156,
+        "opening": 0,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": true,
+          "height": 0,
+          "compression": 1,
+          "underSide": -1.8,
+          "ceiling": -1.818,
+          "flameTop": -1.788,
+          "emberTop": -1.788,
+          "power": 0
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": true,
+          "oCenterFilled": false,
+          "solidD": true,
+          "solidO": false,
+          "dotRing": false
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 10.7,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 10.7,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -0.2155938607087089,
+          -0.0509805194805204,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 0.305172207822632,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.27210514681575115,
+        "position": [
+          2.816050424050649,
+          1.3122017559904875,
+          0.1
+        ],
+        "angle": 0,
+        "radius": 1.38156,
+        "opening": 0,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": true,
+          "height": 0,
+          "compression": 1,
+          "underSide": -1.8,
+          "ceiling": -1.818,
+          "flameTop": -1.788,
+          "emberTop": -1.788,
+          "power": 0
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": false,
+          "oCenterFilled": false,
+          "solidD": false,
+          "solidO": false,
+          "dotRing": false
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 13.7,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 13.7,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -3,
+          0.22999999999999998,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 1,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.27210514681575115,
+        "position": [
+          -0.8778490006684496,
+          1.1842275928297055,
+          0.1
+        ],
+        "angle": 0,
+        "radius": 1.38156,
+        "opening": 0,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": true,
+          "height": 0,
+          "compression": 1,
+          "underSide": -1.5190194805194799,
+          "ceiling": -1.53701948051948,
+          "flameTop": -1.788,
+          "emberTop": -1.788,
+          "power": 0
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": false,
+          "oCenterFilled": true,
+          "solidD": false,
+          "solidO": true,
+          "dotRing": false
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 15.5,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 15.5,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -3,
+          0.22999999999999998,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 1,
+        "smallO": true,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.3236235504926732,
+        "position": [
+          -0.9472966366798996,
+          1.2025452891481996,
+          0.4048295248668683
+        ],
+        "angle": 0,
+        "radius": 1.38156,
+        "opening": 0,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": true,
+          "height": 0,
+          "compression": 1,
+          "underSide": -1.5190194805194799,
+          "ceiling": -1.53701948051948,
+          "flameTop": -1.788,
+          "emberTop": -1.788,
+          "power": 0
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": false,
+          "oCenterFilled": false,
+          "solidD": false,
+          "solidO": false,
+          "dotRing": true
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 17.7,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 17.7,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -3,
+          0.22999999999999998,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 0.6321175700600945,
+        "smallO": true,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.634234042816516,
+        "position": [
+          -1.3198565317396846,
+          -0.9237676158064143,
+          0.6831180710028597
+        ],
+        "angle": 0.23972205000000002,
+        "radius": 1.38156,
+        "opening": 0.537460019199998,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": true,
+          "height": 0,
+          "compression": 1,
+          "underSide": -1.5190194805194799,
+          "ceiling": -1.53701948051948,
+          "flameTop": -1.788,
+          "emberTop": -1.788,
+          "power": 0
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": false,
+          "oCenterFilled": false,
+          "solidD": false,
+          "solidO": false,
+          "dotRing": true
+        }
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 32,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 32,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": false,
+        "dPosition": [
+          -3,
+          0.22999999999999998,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 0,
+        "smallO": false,
+        "morph": 1,
+        "jacket": true,
+        "board": true,
+        "boardIn": 1,
+        "travel": 1,
+        "childScale": 1,
+        "position": [
+          3.111090396243542,
+          -0.41844000000000015,
+          2.2505074040646873
+        ],
+        "angle": -3.161951417238484,
+        "radius": 1.38156,
+        "opening": 1,
+        "fireCompression": {
+          "pressing": true,
+          "extinct": true,
+          "height": 0,
+          "compression": 1,
+          "underSide": -1.5190194805194799,
+          "ceiling": -1.53701948051948,
+          "flameTop": -1.788,
+          "emberTop": -1.788,
+          "power": 0
+        },
+        "quality": {
+          "pixelRatio": 1.6,
+          "width": 1920,
+          "height": 1216,
+          "shadow": 2048,
+          "hdr": "2k"
+        },
+        "logoCut": {
+          "dCenterFilled": false,
+          "oCenterFilled": false,
+          "solidD": false,
+          "solidO": false,
+          "dotRing": true
+        }
+      },
+      "sloganVisible": true
+    }
+  ]
+}

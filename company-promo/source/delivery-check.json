@@ -1,0 +1,26 @@
+{
+  "page_count": 1,
+  "page_size_points": [
+    594.9599609375,
+    841.9199829101562
+  ],
+  "image_dpi": 300,
+  "embedded_fonts": [
+    "AAAAAA+Pretendard-ExtraBold",
+    "BAAAAA+Pretendard-SemiBold",
+    "CAAAAA+Pretendard-Bold",
+    "DAAAAA+Pretendard-Regular"
+  ],
+  "clickable_contact_links": 4,
+  "checked": "A4 single page; Korean text extracted; fonts embedded; all text within page; all source images loaded; final PDF visually reviewed",
+  "files": {
+    "디오이엔씨_한장_홍보자료.pdf": {
+      "bytes": 896012,
+      "sha256": "99e1e269d63a0d9b8e66109b35506f92b31c2a1aa68b63a488d81e41bf1c650f"
+    },
+    "디오이엔씨_한장_홍보자료.png": {
+      "bytes": 1250043,
+      "sha256": "544bf4fe80a15333b110ce1588cee97831b33f68564cdc98f5a6b531161e5f07"
+    }
+  }
+}

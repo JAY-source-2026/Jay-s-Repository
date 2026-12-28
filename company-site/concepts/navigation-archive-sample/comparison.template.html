@@ -1,0 +1,57 @@
+<div id="doenc-navigation-archive-compare" aria-label="디오이엔씨 첫 화면과 자료실 비교">
+  <div class="viz-controls compare-controls">
+    <div class="viz-row" role="group" aria-label="페이지">
+      <button class="btn" type="button" data-page="home" aria-pressed="false">첫 화면</button>
+      <button class="btn" type="button" data-page="archive" aria-pressed="true">자료실</button>
+    </div>
+    <div class="viz-row" role="group" aria-label="화면 크기">
+      <button class="btn" type="button" data-device="desktop" aria-pressed="true">PC</button>
+      <button class="btn" type="button" data-device="mobile" aria-pressed="false">모바일</button>
+    </div>
+  </div>
+  <div class="viz-carousel" aria-label="새 샘플과 기존 공개본" data-previous-label="이전 화면" data-next-label="다음 화면">
+    <section data-variant="새 샘플" aria-label="새 샘플">
+      <img class="compare-image" data-page="home" data-device="desktop" src="HOME_DESKTOP" alt="새 첫 화면. 내화채움구조와 셔터를 전환하는 탭, 모델명이 구분된 제품 버튼, 강조된 시뮬레이션 버튼." hidden>
+      <img class="compare-image" data-page="home" data-device="mobile" src="HOME_MOBILE" alt="새 첫 화면의 모바일 구성. 두 개의 분야 탭과 두 열의 제품 선택 버튼." hidden>
+      <img class="compare-image" data-page="archive" data-device="desktop" src="ARCHIVE_DESKTOP" alt="새 자료실. 왼쪽 분야 메뉴, 간결한 자료 유형 탭, 검색과 세부 분류, 자료명·인정번호·PDF 링크가 있는 문서 목록.">
+      <img class="compare-image" data-page="archive" data-device="mobile" src="ARCHIVE_MOBILE" alt="새 자료실의 모바일 구성. 상단 분야 메뉴, 검색, 원문 PDF 버튼이 있는 문서 목록." hidden>
+    </section>
+    <section data-variant="기존 공개본" aria-label="기존 공개본" hidden>
+      <img class="compare-image" data-page="home" data-device="desktop" src="HOME_ORIGINAL_DESKTOP" alt="기존 첫 화면. 내화채움구조와 셔터 메뉴가 좌우로 나뉘어 동시에 표시됩니다." hidden>
+      <img class="compare-image" data-page="home" data-device="mobile" src="HOME_ORIGINAL_MOBILE" alt="기존 첫 화면의 모바일 구성." hidden>
+      <img class="compare-image" data-page="archive" data-device="desktop" src="ARCHIVE_ORIGINAL_DESKTOP" alt="기존 자료실. 반복되는 분야 제목과 넓은 자료 유형 탭, 파일 표시가 있는 게시판 목록.">
+      <img class="compare-image" data-page="archive" data-device="mobile" src="ARCHIVE_ORIGINAL_MOBILE" alt="기존 자료실의 모바일 구성. 세로로 쌓인 자료 유형 탭과 자료 목록." hidden>
+    </section>
+  </div>
+</div>
+<style>
+  #doenc-navigation-archive-compare .compare-controls { padding-right: 90px; margin-bottom: calc(var(--font-size-base) * 1); }
+  #doenc-navigation-archive-compare .compare-image { display: block; width: 100%; height: auto; }
+  #doenc-navigation-archive-compare .compare-image[hidden] { display: none; }
+  #doenc-navigation-archive-compare .compare-image[data-device="mobile"] { max-width: 390px; margin-inline: auto; }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('doenc-navigation-archive-compare');
+  const images=root.querySelectorAll('.compare-image');
+  const pageButtons=root.querySelectorAll('button[data-page]');
+  const deviceButtons=root.querySelectorAll('button[data-device]');
+  let page='archive',device='desktop';
+  function render(){
+    images.forEach(img=>{img.hidden=img.dataset.page!==page||img.dataset.device!==device;});
+    pageButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.page===page)));
+    deviceButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.device===device)));
+  }
+  function restore(saved){
+    const state=saved?.privateContent;
+    page=state?.page==='home'?'home':'archive';
+    device=state?.device==='desktop'||state?.device==='mobile'?state.device:(matchMedia('(max-width:600px)').matches?'mobile':'desktop');
+    render();
+  }
+  function save(){window.openai?.setWidgetState?.({modelContent:null,privateContent:{page,device}}).catch(()=>{});}
+  pageButtons.forEach(button=>button.addEventListener('click',()=>{page=button.dataset.page;render();save();}));
+  deviceButtons.forEach(button=>button.addEventListener('click',()=>{device=button.dataset.device;render();save();}));
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState)restore(event.detail.globals.widgetState);});
+})();
+</script>

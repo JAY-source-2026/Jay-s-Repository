@@ -1,0 +1,45 @@
+<div id="doenc-archive-polish-compare" aria-label="자료실 샘플 다듬기 전후 비교">
+  <div class="viz-controls compare-controls" role="group" aria-label="화면 크기">
+    <button class="btn" type="button" data-device="desktop" aria-pressed="true">PC</button>
+    <button class="btn" type="button" data-device="mobile" aria-pressed="false">모바일</button>
+  </div>
+  <div class="viz-carousel" aria-label="자료실 다듬기 전후" data-previous-label="이전 화면" data-next-label="다음 화면">
+    <section data-variant="다듬은 샘플" aria-label="다듬은 자료실 샘플">
+      <img class="compare-image" data-device="desktop" src="POLISHED_DESKTOP" alt="다듬은 PC 자료실. 기존 왼쪽 분야 메뉴와 문서 목록을 유지하고 검색창, 분류 간격, 글자 굵기와 PDF 버튼을 정리했습니다.">
+      <img class="compare-image" data-device="mobile" src="POLISHED_MOBILE" alt="다듬은 모바일 자료실. 연결된 검색창과 검색 버튼, 간결한 분류 구분선, 가벼운 PDF 버튼이 있는 목록입니다." hidden>
+    </section>
+    <section data-variant="이전 샘플" aria-label="다듬기 전 자료실 샘플" hidden>
+      <img class="compare-image" data-device="desktop" src="PREVIOUS_DESKTOP" alt="다듬기 전 PC 자료실 샘플. 검색창과 버튼이 분리되어 있고 분류 위아래 구분선과 PDF 테두리가 더 진한 모습입니다.">
+      <img class="compare-image" data-device="mobile" src="PREVIOUS_MOBILE" alt="다듬기 전 모바일 자료실 샘플입니다." hidden>
+    </section>
+  </div>
+</div>
+<style>
+  #doenc-archive-polish-compare .compare-controls { padding-right: 90px; margin-bottom: calc(var(--font-size-base) * 1); }
+  #doenc-archive-polish-compare .compare-image { display: block; width: 100%; height: auto; }
+  #doenc-archive-polish-compare .compare-image[hidden] { display: none; }
+  #doenc-archive-polish-compare .compare-image[data-device="mobile"] { max-width: 390px; margin-inline: auto; }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('doenc-archive-polish-compare');
+  const images=root.querySelectorAll('.compare-image');
+  const buttons=root.querySelectorAll('button[data-device]');
+  let device='desktop';
+  function render(){
+    images.forEach(img=>{img.hidden=img.dataset.device!==device;});
+    buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.device===device)));
+  }
+  function restore(saved){
+    const choice=saved?.privateContent?.device;
+    device=choice==='desktop'||choice==='mobile'?choice:(matchMedia('(max-width:600px)').matches?'mobile':'desktop');
+    render();
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    device=button.dataset.device;render();
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:{device}}).catch(()=>{});
+  }));
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState)restore(event.detail.globals.widgetState);});
+})();
+</script>

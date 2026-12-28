@@ -1,0 +1,18 @@
+{
+  "publishedCommit": "cf20ec67cc24f679357dfe96260d9fe3386410bf",
+  "sourceCommit": "51cb2b5758d744b7077c87e7010f158fa2dbd06f",
+  "scope": "Archive polish sample only. Homepage and its signature script match the published source exactly; no change to working originals or public deployment.",
+  "publishedHashes": {
+    "index.html": "1f8dbf392201ea2e1862fcc1f25ba68c89f086efc1725b0904f67efd74053382",
+    "archive.html": "80916b76510c7bcf0cac716b1ed6e851e8ad45184d0c3b70c3269578a64b294d",
+    "assets/js/pages.js": "c050e3312b0837d02e9d02812c9af99f2149249700c20e08f5ef53ce92dbd476",
+    "assets/data/archive.json": "92bb3cdf57a64708b063fe5e6f775103159f2d752e9030b12722db7d6806853b"
+  },
+  "originalSourceManifest": "../menu-quiet-sample/source.json",
+  "assetStorage": "Unmodified asset folders are relative symlinks to the previous public snapshot; sample HTML and JavaScript are independent copies.",
+  "changes": [
+    "Homepage preserved exactly",
+    "Archive structure retained; desktop title/search aligned, larger document titles, cleaner table headers and explicit source-file links at the row end",
+    "Quality recognition link retains the requested bold label"
+  ]
+}

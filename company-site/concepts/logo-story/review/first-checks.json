@@ -1,0 +1,334 @@
+{
+  "errors": [],
+  "bad": [],
+  "states": [
+    {
+      "ready": true,
+      "elapsed": 2,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 2,
+        "mobile": false,
+        "fire": 1,
+        "dVisible": false,
+        "dPosition": [
+          -8,
+          3,
+          0.1
+        ],
+        "dAngle": 0.64,
+        "press": 0,
+        "stand": 0,
+        "shake": 0,
+        "spit": 0,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.18,
+        "position": [
+          -7.05,
+          2.95,
+          0.5
+        ],
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 5.7,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 5.7,
+        "mobile": false,
+        "fire": 0.025200601187302607,
+        "dVisible": true,
+        "dPosition": [
+          -0.7000000000000002,
+          -0.6288837609594791,
+          0.1
+        ],
+        "dAngle": 0.64,
+        "press": 1,
+        "stand": 0,
+        "shake": 0,
+        "spit": 0,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.18,
+        "position": [
+          0.24999999999999978,
+          -0.6788837609594791,
+          0.5
+        ],
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 9,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 9,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -0.7000000000000002,
+          0.11269089605741112,
+          0.1
+        ],
+        "dAngle": -0.08856585045734801,
+        "press": 1,
+        "stand": 1,
+        "shake": 1,
+        "spit": 0,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.18,
+        "position": [
+          0.24999999999999978,
+          0.06269089605741111,
+          0.5
+        ],
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 13.7,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 13.7,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -3,
+          0.23,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 1,
+        "smallO": false,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.18,
+        "position": [
+          -0.8859999999999997,
+          1.182,
+          0.5
+        ],
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 16,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 16,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": true,
+        "dPosition": [
+          -3,
+          0.23,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 1,
+        "smallO": true,
+        "morph": 0,
+        "jacket": false,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.40787309003630834,
+        "position": [
+          -1.1213910202856132,
+          0.8113543155387756,
+          0.5993516206688327
+        ],
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 19.2,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 19.2,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": false,
+        "dPosition": [
+          -3,
+          0.23,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 0,
+        "smallO": false,
+        "morph": 0.4746744983128086,
+        "jacket": true,
+        "board": false,
+        "boardIn": 0,
+        "travel": 0,
+        "childScale": 0.9657659571834833,
+        "position": [
+          -1.3198565317396846,
+          -0.46573638419358687,
+          0.6831180710028597
+        ],
+        "angle": 0.24,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 23,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 23,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": false,
+        "dPosition": [
+          -3,
+          0.23,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 0,
+        "smallO": false,
+        "morph": 1,
+        "jacket": true,
+        "board": true,
+        "boardIn": 0.44155865907669084,
+        "travel": 0.4355495455179031,
+        "childScale": 1,
+        "position": [
+          0.6100403889573587,
+          -0.41844000000000015,
+          1.365793782667548
+        ],
+        "angle": -1.241718393652208,
+        "radius": 1.38156
+      },
+      "sloganVisible": false
+    },
+    {
+      "ready": true,
+      "elapsed": 32,
+      "paused": true,
+      "duration": 32,
+      "reduced": true,
+      "fallback": false,
+      "errors": [],
+      "scene": {
+        "time": 32,
+        "mobile": false,
+        "fire": 0,
+        "dVisible": false,
+        "dPosition": [
+          -3,
+          0.23,
+          0.1
+        ],
+        "dAngle": 0,
+        "press": 1,
+        "stand": 1,
+        "shake": 0,
+        "spit": 1,
+        "logo": 0,
+        "smallO": false,
+        "morph": 1,
+        "jacket": true,
+        "board": true,
+        "boardIn": 1,
+        "travel": 1,
+        "childScale": 1,
+        "position": [
+          3.111090396243542,
+          -0.41844000000000015,
+          2.2505074040646873
+        ],
+        "angle": -3.161951417238484,
+        "radius": 1.38156
+      },
+      "sloganVisible": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+@font-face { font-family: "Preview Pretendard"; src: url("snapshot/assets/fonts/PretendardVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #142c42; background: #edf2f6; font-family: "Preview Pretendard", sans-serif; }
+.review-bar { height: 64px; padding: 8px 24px; display: flex; align-items: center; gap: 30px; }
+.review-title { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.review-title span { margin-left: 8px; color: #50647a; font-size: 14px; font-weight: 400; }
+.review-home { color: #40556c; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; }
+.review-pages,.review-options { display: flex; gap: 4px; }
+.review-options { margin-left: auto; }
+.review-bar button { min-height: 44px; padding: 10px 16px; border: 1px solid transparent; background: transparent; color: #40556c; font: inherit; font-size: 14px; cursor: pointer; }
+.review-pages button[aria-pressed="true"] { color: #17324b; font-weight: 700; border-bottom-color: #17324b; }
+.review-options button[aria-pressed="true"] { background: #17324b; color: #fff; }
+.review-bar button:hover { background: #d4e0eb; color: #17324b; }
+.review-options button[aria-pressed="true"]:hover { background: #284b6b; color: #fff; }
+:focus-visible { outline: 2px solid #28689d; outline-offset: 3px; }
+main { height: calc(100dvh - 64px); }
+iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width:700px) {
+  .review-bar { height: 100px; padding: 6px 12px; gap: 0 8px; flex-wrap: wrap; }
+  .review-title { flex: 1; font-size: 14px; }
+  .review-title span { font-size: 12px; }
+  .review-home { font-size: 12px; }
+  .review-pages { margin-left: auto; }
+  .review-pages button { padding-inline: 10px; }
+  .review-options { width: 100%; }
+  .review-options button { flex: 1; }
+  main { height: calc(100dvh - 100px); }
+}

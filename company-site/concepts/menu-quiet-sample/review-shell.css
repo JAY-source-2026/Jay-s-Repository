@@ -1,0 +1,25 @@
+@font-face { font-family: "Preview Pretendard"; src: url("snapshot/assets/fonts/PretendardVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #142c42; background: #edf2f6; font-family: "Preview Pretendard", sans-serif; }
+.review-bar { height: 60px; padding: 8px 24px; display: flex; align-items: center; gap: 24px; }
+.review-title { font-size: 16px; font-weight: 650; white-space: nowrap; }
+.review-title span { margin-left: 6px; color: #50647a; font-size: 14px; font-weight: 400; }
+.review-options { display: flex; align-items: center; gap: 4px; }
+.review-options button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 4px; background: transparent; color: #40556c; font: inherit; font-size: 14px; cursor: pointer; }
+.review-options button[aria-pressed="true"] { background: #17324b; color: #fff; }
+.review-options button:hover { background: #d4e0eb; color: #17324b; }
+.review-options button[aria-pressed="true"]:hover { background: #284b6b; color: #fff; }
+.review-home { margin-left: auto; padding: 10px 0; color: #294b6a; font-size: 14px; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid #28689d; outline-offset: 3px; }
+main { height: calc(100dvh - 60px); }
+iframe { display: block; width: 100%; height: 100%; border: 0; background: #071321; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  .review-bar { height: 98px; padding: 6px 16px; gap: 0 12px; flex-wrap: wrap; }
+  .review-title { flex: 1; font-size: 14px; }
+  .review-title span { font-size: 12px; }
+  .review-options { order: 2; width: 100%; }
+  .review-options button { flex: 1; }
+  .review-home { font-size: 13px; }
+  main { height: calc(100dvh - 98px); }
+}

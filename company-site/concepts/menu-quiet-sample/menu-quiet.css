@@ -1,0 +1,61 @@
+/* Sample only. Preserve the published page's content, layout and interactions. */
+.signature-hero { --quiet-line: #31485d; }
+.signature-eyebrow { display: none; }
+.signature-copy h1 { font-size: clamp(2rem, 2.95vw, 2.75rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.38; }
+.signature-copy h1 em { color: #f6f8fb; }
+.signature-lead { margin-top: 26px; font-size: 1rem; line-height: 1.9; color: #b9c9d8; }
+.signature-products::before { display: none; }
+.signature-actions { gap: 20px; margin-top: 30px; }
+.signature-actions a { font-size: .875rem; }
+.signature-actions .signature-sim { min-height: 50px; padding: 7px 15px 7px 7px; gap: 10px; background: #d9e6f1; border-color: #d9e6f1; color: #142c42; box-shadow: none; font-size: .875rem; }
+.signature-sim::after { display: none; }
+.signature-sim-icon { background: transparent; color: #142c42; width: 26px; }
+.signature-sim-label { white-space: normal; }
+.signature-sim-arrow { display: none; }
+.signature-actions .signature-sim:hover { background: #f6f8fb; border-color: #f6f8fb; transform: none; }
+.signature-actions .signature-secondary { border: 0; border-bottom: 1px solid #71889d; padding-inline: 0; min-height: 44px; background: transparent; }
+.signature-categories { gap: 28px; padding-top: 8px; border-color: var(--quiet-line); }
+.signature-category-heading { min-height: 70px; }
+.signature-category-trigger { font-size: 1.125rem; font-weight: 650; }
+.signature-category-trigger::before { display: none; }
+.signature-category-link { border: 0; padding-inline: 0; font-size: .8125rem; border-radius: 0; color: #b9c9d8; }
+.signature-category-link:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.signature-submenu { gap: 0 18px; }
+.signature-submenu button { border: 0; border-bottom: 1px solid var(--quiet-line); background: transparent; padding: 10px 0; font-size: .875rem; min-height: 48px; color: #e0e8ef; }
+.signature-product-label small { display: block; font-size: .75rem; line-height: 1.5; color: #b5c8d8; }
+.signature-submenu button:hover, .signature-submenu button:focus-visible, .signature-submenu button[aria-pressed="true"] { background: transparent; border-bottom-color: #bed5e7; color: #fff; }
+.signature-submenu button[aria-pressed="true"] .signature-product-label { font-weight: 650; }
+#signatureShutterMenu { gap: 0; }
+.signature-submenu .signature-shutter-group { background: transparent; border: 0; border-bottom: 1px solid var(--quiet-line); color: #dbe7f1; font-size: .875rem; min-height: 48px; padding: 10px 0; }
+.signature-submenu .signature-shutter-group[aria-expanded="true"] { background: transparent; color: #fff; border-bottom-color: #90b2cf; }
+.signature-shutter-arrow, .signature-shutter-group[aria-expanded="true"] .signature-shutter-arrow { border: 0; }
+.signature-shutter-items { margin: 0; padding: 0 0 10px 12px; border: 0; gap: 0 16px; }
+.signature-shutter-items button { font-size: .8125rem; min-height: 44px; color: #b9c9d8; }
+.signature-footer { border-color: var(--quiet-line); }
+.signature-hero ::selection { color: #071321; background: #b9d9f6; }
+@media (min-width: 1281px) {
+  .signature-category-heading { flex-wrap: wrap; align-content: center; gap: 0 12px; padding-block: 10px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .signature-copy h1 { font-size: 2rem; }
+  .signature-categories { gap: 20px; }
+  .signature-category-trigger { font-size: 1rem; }
+  .signature-category-link { font-size: .75rem; }
+}
+@media (max-width: 760px) {
+  .signature-layout { padding-top: 32px; gap: 22px; }
+  .signature-copy h1 { font-size: clamp(1.625rem, 7.45vw, 2.25rem); }
+  .signature-lead { font-size: .875rem; line-height: 1.85; margin-top: 20px; }
+  .signature-actions { margin-top: 22px; gap: 12px 20px; }
+  .signature-actions a, .signature-actions .signature-sim { font-size: .8125rem; }
+  .signature-categories { gap: 20px; }
+  .signature-category-heading { min-height: 96px; }
+  .signature-category-trigger { font-size: 1rem; }
+  .signature-category-link { font-size: .75rem; line-height: 1.65; }
+  .signature-submenu button { font-size: .875rem; min-height: 50px; }
+  .signature-submenu .signature-shutter-group { font-size: .875rem; min-height: 50px; }
+  .signature-submenu .signature-shutter-group .signature-shutter-group-name { white-space: normal; }
+  .signature-shutter-items { padding-left: 8px; }
+  .signature-shutter-items button { font-size: .8125rem; }
+  .signature-product-label small { font-size: .75rem; }
+}

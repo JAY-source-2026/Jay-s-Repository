@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "source": "assets/images/doenc_mark.png",
+  "width": 384,
+  "height": 220,
+  "raw": {
+    "intersection": 30320,
+    "union": 30391,
+    "mismatch": 71,
+    "interiorMismatch": 0,
+    "iou": 0.9976637820407357
+  },
+  "smoothed": {
+    "intersection": 30248,
+    "union": 30436,
+    "mismatch": 188,
+    "interiorMismatch": 0,
+    "iou": 0.9938231042186884
+  },
+  "smoothing": "Gaussian contour smoothing, sigma 1.2 source pixels, uniform 0.5-pixel arc-length samples, to remove raster stair steps."
+}

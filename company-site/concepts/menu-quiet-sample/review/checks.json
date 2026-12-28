@@ -1,0 +1,536 @@
+{
+  "layouts": [
+    {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 768,
+        "right": 1366,
+        "bottom": 768
+      },
+      "stage": {
+        "x": 566.875,
+        "y": 110,
+        "width": 737.65625,
+        "height": 313.3125,
+        "right": 1304.53125,
+        "bottom": 423.3125
+      },
+      "categories": {
+        "x": 566.875,
+        "y": 423.3125,
+        "width": 737.65625,
+        "height": 274.6875,
+        "right": 1304.53125,
+        "bottom": 698
+      },
+      "actions": {
+        "x": 61.46875,
+        "y": 491.953125,
+        "width": 464.4375,
+        "height": 52.09375,
+        "right": 525.90625,
+        "bottom": 544.046875
+      },
+      "mainButton": {
+        "x": 61.46875,
+        "y": 493,
+        "width": 224.765625,
+        "height": 50,
+        "right": 286.234375,
+        "bottom": 543
+      },
+      "visibleMenus": [
+        {
+          "label": "내화보드(SFB-100F)",
+          "height": 60,
+          "width": 188.125
+        },
+        {
+          "label": "내화자켓(SFBA-200)",
+          "height": 60,
+          "width": 188.125
+        },
+        {
+          "label": "내화실리콘실란트(SFS-100)",
+          "height": 60,
+          "width": 188.125
+        },
+        {
+          "label": "세라믹섬유블랭킷(SFI-100)",
+          "height": 60,
+          "width": 188.125
+        },
+        {
+          "label": "단열밴드(SFBI-120)",
+          "height": 60,
+          "width": 188.125
+        },
+        {
+          "label": "스크린 방화셔터",
+          "height": 48,
+          "width": 315.40625
+        },
+        {
+          "label": "철재 방화셔터",
+          "height": 48,
+          "width": 315.40625
+        },
+        {
+          "label": "기타 셔터",
+          "height": 48,
+          "width": 315.40625
+        }
+      ],
+      "brokenImages": []
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "right": 1440,
+        "bottom": 900
+      },
+      "stage": {
+        "x": 597.578125,
+        "y": 110,
+        "width": 777.609375,
+        "height": 445.3125,
+        "right": 1375.1875,
+        "bottom": 555.3125
+      },
+      "categories": {
+        "x": 597.578125,
+        "y": 555.3125,
+        "width": 777.609375,
+        "height": 274.6875,
+        "right": 1375.1875,
+        "bottom": 830
+      },
+      "actions": {
+        "x": 64.796875,
+        "y": 560.96875,
+        "width": 489.59375,
+        "height": 52.09375,
+        "right": 554.390625,
+        "bottom": 613.0625
+      },
+      "mainButton": {
+        "x": 64.796875,
+        "y": 562.015625,
+        "width": 224.765625,
+        "height": 50,
+        "right": 289.5625,
+        "bottom": 612.015625
+      },
+      "visibleMenus": [
+        {
+          "label": "내화보드(SFB-100F)",
+          "height": 60,
+          "width": 199.21875
+        },
+        {
+          "label": "내화자켓(SFBA-200)",
+          "height": 60,
+          "width": 199.21875
+        },
+        {
+          "label": "내화실리콘실란트(SFS-100)",
+          "height": 60,
+          "width": 199.21875
+        },
+        {
+          "label": "세라믹섬유블랭킷(SFI-100)",
+          "height": 60,
+          "width": 199.21875
+        },
+        {
+          "label": "단열밴드(SFBI-120)",
+          "height": 60,
+          "width": 199.21875
+        },
+        {
+          "label": "스크린 방화셔터",
+          "height": 48,
+          "width": 333.171875
+        },
+        {
+          "label": "철재 방화셔터",
+          "height": 48,
+          "width": 333.171875
+        },
+        {
+          "label": "기타 셔터",
+          "height": 48,
+          "width": 333.171875
+        }
+      ],
+      "brokenImages": []
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768,
+        "right": 1024,
+        "bottom": 768
+      },
+      "stage": {
+        "x": 433.8125,
+        "y": 96,
+        "width": 544.109375,
+        "height": 312.609375,
+        "right": 977.921875,
+        "bottom": 408.609375
+      },
+      "categories": {
+        "x": 433.8125,
+        "y": 408.609375,
+        "width": 544.109375,
+        "height": 289.390625,
+        "right": 977.921875,
+        "bottom": 698
+      },
+      "actions": {
+        "x": 46.078125,
+        "y": 474.546875,
+        "width": 362.734375,
+        "height": 50,
+        "right": 408.8125,
+        "bottom": 524.546875
+      },
+      "mainButton": {
+        "x": 46.078125,
+        "y": 474.546875,
+        "width": 224.765625,
+        "height": 50,
+        "right": 270.84375,
+        "bottom": 524.546875
+      },
+      "visibleMenus": [
+        {
+          "label": "내화보드(SFB-100F)",
+          "height": 60,
+          "width": 136.578125
+        },
+        {
+          "label": "내화자켓(SFBA-200)",
+          "height": 60,
+          "width": 136.59375
+        },
+        {
+          "label": "내화실리콘실란트(SFS-100)",
+          "height": 60,
+          "width": 136.578125
+        },
+        {
+          "label": "세라믹섬유블랭킷(SFI-100)",
+          "height": 60,
+          "width": 136.59375
+        },
+        {
+          "label": "단열밴드(SFBI-120)",
+          "height": 60,
+          "width": 136.578125
+        },
+        {
+          "label": "스크린 방화셔터",
+          "height": 48,
+          "width": 232.9375
+        },
+        {
+          "label": "철재 방화셔터",
+          "height": 48,
+          "width": 232.9375
+        },
+        {
+          "label": "기타 셔터",
+          "height": 48,
+          "width": 232.9375
+        }
+      ],
+      "brokenImages": []
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1065.5625,
+        "right": 390,
+        "bottom": 1065.5625
+      },
+      "stage": {
+        "x": 22,
+        "y": 355.96875,
+        "width": 346,
+        "height": 219.59375,
+        "right": 368,
+        "bottom": 575.5625
+      },
+      "categories": {
+        "x": 22,
+        "y": 575.5625,
+        "width": 346,
+        "height": 427,
+        "right": 368,
+        "bottom": 1002.5625
+      },
+      "actions": {
+        "x": 22,
+        "y": 283.96875,
+        "width": 346,
+        "height": 50,
+        "right": 368,
+        "bottom": 333.96875
+      },
+      "mainButton": {
+        "x": 22,
+        "y": 283.96875,
+        "width": 213,
+        "height": 50,
+        "right": 235,
+        "bottom": 333.96875
+      },
+      "visibleMenus": [
+        {
+          "label": "내화보드(SFB-100F)",
+          "height": 60,
+          "width": 181.109375
+        },
+        {
+          "label": "내화자켓(SFBA-200)",
+          "height": 60,
+          "width": 181.109375
+        },
+        {
+          "label": "내화실리콘실란트(SFS-100)",
+          "height": 60,
+          "width": 181.109375
+        },
+        {
+          "label": "세라믹섬유블랭킷(SFI-100)",
+          "height": 60,
+          "width": 181.109375
+        },
+        {
+          "label": "단열밴드(SFBI-120)",
+          "height": 60,
+          "width": 181.109375
+        },
+        {
+          "label": "스크린 방화셔터",
+          "height": 50,
+          "width": 144.890625
+        },
+        {
+          "label": "철재 방화셔터",
+          "height": 50,
+          "width": 144.890625
+        },
+        {
+          "label": "기타 셔터",
+          "height": 50,
+          "width": 144.890625
+        }
+      ],
+      "brokenImages": []
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 1098.96875,
+        "right": 320,
+        "bottom": 1098.96875
+      },
+      "stage": {
+        "x": 22,
+        "y": 403.96875,
+        "width": 276,
+        "height": 205,
+        "right": 298,
+        "bottom": 608.96875
+      },
+      "categories": {
+        "x": 22,
+        "y": 608.96875,
+        "width": 276,
+        "height": 427,
+        "right": 298,
+        "bottom": 1035.96875
+      },
+      "actions": {
+        "x": 22,
+        "y": 275.53125,
+        "width": 276,
+        "height": 106.4375,
+        "right": 298,
+        "bottom": 381.96875
+      },
+      "mainButton": {
+        "x": 22,
+        "y": 275.53125,
+        "width": 213,
+        "height": 50,
+        "right": 235,
+        "bottom": 325.53125
+      },
+      "visibleMenus": [
+        {
+          "label": "내화보드(SFB-100F)",
+          "height": 60,
+          "width": 142.21875
+        },
+        {
+          "label": "내화자켓(SFBA-200)",
+          "height": 60,
+          "width": 142.21875
+        },
+        {
+          "label": "내화실리콘실란트(SFS-100)",
+          "height": 60,
+          "width": 142.21875
+        },
+        {
+          "label": "세라믹섬유블랭킷(SFI-100)",
+          "height": 60,
+          "width": 142.21875
+        },
+        {
+          "label": "단열밴드(SFBI-120)",
+          "height": 60,
+          "width": 142.21875
+        },
+        {
+          "label": "스크린 방화셔터",
+          "height": 50,
+          "width": 113.78125
+        },
+        {
+          "label": "철재 방화셔터",
+          "height": 50,
+          "width": 113.78125
+        },
+        {
+          "label": "기타 셔터",
+          "height": 50,
+          "width": 113.78125
+        }
+      ],
+      "brokenImages": []
+    }
+  ],
+  "selected": [
+    {
+      "width": 1366,
+      "group": "screen",
+      "key": "standard"
+    },
+    {
+      "width": 1366,
+      "group": "screen",
+      "key": "large"
+    },
+    {
+      "width": 1366,
+      "group": "screen",
+      "key": "wire"
+    },
+    {
+      "width": 1366,
+      "group": "steel",
+      "key": "steel"
+    },
+    {
+      "width": 1366,
+      "group": "other",
+      "key": "windload"
+    },
+    {
+      "width": 1366,
+      "group": "other",
+      "key": "insulated"
+    },
+    {
+      "width": 1366,
+      "group": "other",
+      "key": "security-pipe"
+    },
+    {
+      "width": 1366,
+      "group": "other",
+      "key": "security-wave"
+    },
+    {
+      "width": 1366,
+      "group": "other",
+      "key": "smoke"
+    },
+    {
+      "width": 390,
+      "group": "screen",
+      "key": "standard"
+    },
+    {
+      "width": 390,
+      "group": "screen",
+      "key": "large"
+    },
+    {
+      "width": 390,
+      "group": "screen",
+      "key": "wire"
+    },
+    {
+      "width": 390,
+      "group": "steel",
+      "key": "steel"
+    },
+    {
+      "width": 390,
+      "group": "other",
+      "key": "windload"
+    },
+    {
+      "width": 390,
+      "group": "other",
+      "key": "insulated"
+    },
+    {
+      "width": 390,
+      "group": "other",
+      "key": "security-pipe"
+    },
+    {
+      "width": 390,
+      "group": "other",
+      "key": "security-wave"
+    },
+    {
+      "width": 390,
+      "group": "other",
+      "key": "smoke"
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "toggle": true,
+  "externalStatus": 200,
+  "scope": "HTML/CSS menu QA with browser WebGL disabled; existing 3D rendering is not revalidated."
+}
