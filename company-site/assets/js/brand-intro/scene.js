@@ -27,7 +27,7 @@ export async function createScene(stage,onLost){
  const floor=mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:'#091523',roughness:.5,metalness:.07,envMap:env?.texture,envMapIntensity:.02,dithering:true}),scene);floor.rotation.x=-Math.PI/2;floor.position.y=GROUND;floor.castShadow=false;
  // Shallow satin-blue extrusion keeps the original mark clean at its display size.
  // The falling D is a vivid polished blue with light-blue edges and a faint glow (look C, chosen 2026-11-16).
- const dLook={face:'#1f7dff',edge:'#6fd0ff',glow:'#0a3cff',glowPower:.28,rough:.2,env:2.8};
+ const dLook={face:'#2d5682',edge:'#27507a',glow:'#2d5682',glowPower:.12,rough:.2,env:1.2};
  const steel=new T.Color(dLook.face),steelEdge=new T.Color(dLook.edge),dGlow=new T.Color(dLook.glow),brand=new T.Color('#2d5682'),brandEdge=new T.Color('#27507a'),jacketSilver=new T.Color('#a9b8c7');
  const blue=new T.MeshPhysicalMaterial({color:'#2f5f93',metalness:.22,roughness:.36,clearcoat:.55,clearcoatRoughness:.16,envMapIntensity:.85,dithering:true});
  const edge=new T.MeshPhysicalMaterial({color:'#27527f',metalness:.3,roughness:.3,clearcoat:.6,clearcoatRoughness:.14,envMapIntensity:1,dithering:true});
@@ -42,7 +42,7 @@ export async function createScene(stage,onLost){
  const project=v=>{v.project(camera);return{x:(v.x+1)*width/2,y:(1-v.y)*height/2};};
  function resize(w,h){width=w;height=h;mobile=w<=760;
   // The settled mark is small on a phone; a lighter blue keeps it clear against the dark backdrop.
-  brand.set(mobile?'#5aa2f2':'#2d5682');brandEdge.set(mobile?'#4a8fe0':'#27507a');renderer.setPixelRatio(Math.min(mobile?1.5:2,devicePixelRatio||1,Math.sqrt(4000000/(w*h))));renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
+  brand.set('#2d5682');brandEdge.set('#27507a');renderer.setPixelRatio(Math.min(mobile?1.5:2,devicePixelRatio||1,Math.sqrt(4000000/(w*h))));renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
  function render(t){
   const fall=clamp(t-4.35),age=t-5.35,enter=phase(t,2.4,4.35),press=fall*fall*(.3+.7*fall),stand=phase(t,6.45,8.05),shake=phase(t,8.05,8.3)*(1-phase(t,9.45,9.75));
   // Spit: D leans back and swells (wind-up), then snaps forward and
