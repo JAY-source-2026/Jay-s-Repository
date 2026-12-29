@@ -53,9 +53,9 @@ export async function createScene(stage,onLost){
   const lean=.17*whip*(1-phase(t,11.3,11.6)),swell=1+.075*whip*(1-phase(t,11.3,11.6));
   const angle=mix(logo.pressAngle,0,stand)+Math.sin((t-8.1)*19)*.07*shake+lean,initialScale=.62;
   const grounded=logo.floorCenter(angle,initialScale*swell),pressX=-.7-(logo.footLeft+logo.footRight)*initialScale/2;
-  const settle=phase(t,11.45,13.2),brandScale=mobile?.26:.32,dScale=mix(initialScale,brandScale,settle)*swell;
+  const settle=phase(t,11.45,13.2),brandScale=mobile?.24:.32,dScale=mix(initialScale,brandScale,settle)*swell;
   const thud=age>=0&&age<1.2?Math.exp(-age*6.5):0,bounce=Math.abs(Math.sin(age*13))*.045*thud,squash=Math.cos(age*26)*.035*thud;
-  dRoot.position.set(mix(mix(-7,pressX,enter),mobile?-.275:-1.75,settle),mix(mix(3.3,grounded,press)+bounce,mobile?.84:.18,settle),.1);
+  dRoot.position.set(mix(mix(-7,pressX,enter),mobile?-1.31:-1.75,settle),mix(mix(3.3,grounded,press)+bounce,mobile?.21:.18,settle),.1);
   // The falling D is a thick polished-metal block; it thins and takes the
   // original logo blue while it settles into the brand lockup.
   const depthScale=mix(2.9,1,settle),tilt=mix(-.36,0,settle);
@@ -65,7 +65,8 @@ export async function createScene(stage,onLost){
   if(thud){const c=Math.cos(angle),s=Math.sin(angle),sx=1+squash*s*s-squash*.5*c*c,sy=1+squash*c*c-squash*.5*s*s;dRoot.scale.set(dScale*sx,dScale*sy,depthScale);}
   const spitTravel=clamp(spitAge/.72),spit=1-(1-spitTravel)**3;logo.update(t,spit);
   const logoFade=1-phase(t,16.8,18.9);blue.transparent=edge.transparent=logoFade<1;blue.opacity=edge.opacity=logoFade;dRoot.visible=t>=2.4&&logoFade>.001;
-  words.position.set(mobile?0:1.215,mobile?-.28:.22,.05);words.scale.setScalar(mobile?.736:.8);words.material.opacity=phase(t,11.8,13.3)*logoFade;words.visible=words.material.opacity>.001;
+  // Mobile uses a compact horizontal lockup: logo on the left, wordmark on the right.
+  words.position.set(mobile?.91:1.215,mobile?.24:.22,.05);words.scale.setScalar(mobile?.6:.8);words.material.opacity=phase(t,11.8,13.3)*logoFade;words.visible=words.material.opacity>.001;
   dShadow.position.x=dRoot.position.x;dShadow.scale.setScalar(dScale);dShadow.material.opacity=.65*enter*logoFade;dShadow.visible=dRoot.visible;
   dRoot.updateMatrixWorld(true);const dotWorld=dRoot.localToWorld(tmpA.set(logo.dotCenter.x,logo.dotCenter.y,0)),dotX=dotWorld.x,dotY=dotWorld.y;
   // The landed O jiggles like something just spat out.
