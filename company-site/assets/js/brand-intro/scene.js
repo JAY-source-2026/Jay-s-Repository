@@ -1,12 +1,12 @@
 import * as T from '../vendor/three.module.min.js';
 import {HDRLoader} from './HDRLoader.js';
-import {createLogo,createSeed} from './logo.js?v=20261112s11';
+import {createLogo,createSeed} from './logo.js?v=20261229perf1';
 import {createFire} from './fire.js?v=20261112s11';
 import {createImpact} from './impact.js?v=20261112s11';
 import {GROUND,phase,mix,clamp,texture,mesh} from './common.js?v=20261112s11';
 
 function wordmark(anisotropy){
- const c=document.createElement('canvas');c.width=4096;c.height=1120;const x=c.getContext('2d');x.scale(8/3,8/3);
+ const c=document.createElement('canvas');c.width=2048;c.height=560;const x=c.getContext('2d');x.scale(4/3,4/3);
  x.fillStyle='#f0f5fb';x.font='750 236px "Pretendard Variable"';x.textAlign='center';x.fillText('DOENC',768,252);
  x.fillStyle='#9cb7cd';x.font='400 40px "Pretendard Variable"';x.fillText('주식회사 디오이엔씨',768,345);
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=anisotropy;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;
@@ -31,18 +31,20 @@ export async function createScene(stage,onLost){
  const steel=new T.Color(dLook.face),steelEdge=new T.Color(dLook.edge),dGlow=new T.Color(dLook.glow),brand=new T.Color('#2d5682'),brandEdge=new T.Color('#27507a'),jacketSilver=new T.Color('#a9b8c7');
  const blue=new T.MeshPhysicalMaterial({color:'#2f5f93',metalness:.22,roughness:.36,clearcoat:.55,clearcoatRoughness:.16,envMapIntensity:.85,dithering:true});
  const edge=new T.MeshPhysicalMaterial({color:'#27527f',metalness:.3,roughness:.3,clearcoat:.6,clearcoatRoughness:.14,envMapIntensity:1,dithering:true});
- const logo=await createLogo(scene,blue,edge),dRoot=logo.root,words=wordmark(renderer.capabilities.getMaxAnisotropy());scene.add(words);
+ const logo=await createLogo(scene,blue,edge),dRoot=logo.root,words=wordmark(Math.min(4,renderer.capabilities.getMaxAnisotropy()));scene.add(words);
  const seedMaker=createSeed(blue.clone(),logo.seedContour,logo.dotSolid),seed=seedMaker.seed;scene.add(seed);
  const fire=createFire(scene),impactFx=createImpact(scene,5.35);
  const shockMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{age:{value:-1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform float age;void main(){float r=length((vUv-.5)*2.);float radius=.13+age*.8;float ring=exp(-pow((r-radius)/.055,2.));float dust=exp(-pow((r-radius+.07)/.12,2.))*.22;float a=(ring+dust)*exp(-age*3.2)*.34;gl_FragColor=vec4(.45,.57,.66,a);}' });
  const shock=new T.Mesh(new T.PlaneGeometry(10,10),shockMaterial);shock.rotation.x=-Math.PI/2;shock.position.set(-.7,GROUND+.022,.1);scene.add(shock);
  const shadowTex=texture(256,(c,s)=>{const g=c.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.3,'rgba(0,0,0,.25)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,s,s);});
  const dShadow=new T.Mesh(new T.PlaneGeometry(5,2.2),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));dShadow.rotation.x=-Math.PI/2;dShadow.position.set(-.7,GROUND+.012,.1);scene.add(dShadow);
- let mobile=false,width=1,height=1,lastState={};
+ let mobile=false,width=1,height=1,lastState={},pixelScale=1;
  const project=v=>{v.project(camera);return{x:(v.x+1)*width/2,y:(1-v.y)*height/2};};
+ const tmpA=new T.Vector3(),tmpB=new T.Vector3(),tmpC=new T.Vector3(),tmpD=new T.Vector3();
  function resize(w,h){width=w;height=h;mobile=w<=760;
+  const shadowSize=mobile?1024:2048;if(key.shadow.mapSize.x!==shadowSize){key.shadow.mapSize.set(shadowSize,shadowSize);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}}
   // The settled mark is small on a phone; a lighter blue keeps it clear against the dark backdrop.
-  brand.set('#2d5682');brandEdge.set('#27507a');renderer.setPixelRatio(Math.min(mobile?1.5:2,devicePixelRatio||1,Math.sqrt(4000000/(w*h))));renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
+  brand.set('#2d5682');brandEdge.set('#27507a');renderer.setPixelRatio(Math.min(mobile?1.5:2,devicePixelRatio||1,Math.sqrt(4000000/(w*h)))*pixelScale);renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
  function render(t){
   const fall=clamp(t-4.35),age=t-5.35,enter=phase(t,2.4,4.35),press=fall*fall*(.3+.7*fall),stand=phase(t,6.45,8.05),shake=phase(t,8.05,8.3)*(1-phase(t,9.45,9.75));
   // Spit: D leans back and swells (wind-up), then snaps forward and
@@ -64,7 +66,7 @@ export async function createScene(stage,onLost){
   const logoFade=1-phase(t,16.8,18.9);blue.transparent=edge.transparent=logoFade<1;blue.opacity=edge.opacity=logoFade;dRoot.visible=t>=2.4&&logoFade>.001;
   words.position.set(mobile?0:1.215,mobile?-.28:.22,.05);words.scale.setScalar(mobile?.736:.8);words.material.opacity=phase(t,11.8,13.3)*logoFade;words.visible=words.material.opacity>.001;
   dShadow.position.x=dRoot.position.x;dShadow.scale.setScalar(dScale);dShadow.material.opacity=.65*enter*logoFade;dShadow.visible=dRoot.visible;
-  dRoot.updateMatrixWorld(true);const dotWorld=dRoot.localToWorld(new T.Vector3(logo.dotCenter.x,logo.dotCenter.y,0)),dotX=dotWorld.x,dotY=dotWorld.y;
+  dRoot.updateMatrixWorld(true);const dotWorld=dRoot.localToWorld(tmpA.set(logo.dotCenter.x,logo.dotCenter.y,0)),dotX=dotWorld.x,dotY=dotWorld.y;
   // The landed O jiggles like something just spat out.
   const landed=t-10.87,jiggle=landed>=0&&landed<.9?Math.exp(-landed*6)*Math.cos(landed*24)*.16:0;
   const oTravel=phase(t,14.85,17.05),growth=phase(t,17.05,19.85),opening=phase(t,15.3,18.3),seedStart=logo.dotRX*dScale/1.375;
@@ -78,23 +80,23 @@ export async function createScene(stage,onLost){
   const silver=phase(t,17.6,18.4);seed.material.color.copy(blue.color).lerp(jacketSilver,silver);seed.material.metalness=mix(blue.metalness,.7,silver);seed.material.roughness=mix(blue.roughness,.3,silver);seed.material.envMapIntensity=mix(blue.envMapIntensity,.9,silver);seed.material.clearcoat=mix(blue.clearcoat,0,silver);seed.material.emissive.copy(blue.emissive);seed.material.emissiveIntensity=blue.emissiveIntensity*(1-silver);seed.material.opacity=1;seed.material.transparent=false;seed.visible=spit===1&&t<18.95;
   const brandCamera=phase(t,10.3,13.2),productCamera=phase(t,17.5,19.9);
   camera.position.set(mix(mobile?1.6:2.5,0,brandCamera),mix(2.5,mobile?.3:.2,brandCamera),mix(mobile?18.8:16.3,mobile?20.8:16.7,brandCamera));
-  camera.position.lerp(new T.Vector3(0,.4,mobile?17.6:15.4),productCamera);
-  const target=new T.Vector3(mix(-.2,0,brandCamera),mix(.2,mobile?.3:.2,brandCamera),0).lerp(new T.Vector3(mobile?0:.3,.2,0),productCamera);
+  camera.position.lerp(tmpB.set(0,.4,mobile?17.6:15.4),productCamera);
+  const target=tmpC.set(mix(-.2,0,brandCamera),mix(.2,mobile?.3:.2,brandCamera),0).lerp(tmpD.set(mobile?0:.3,.2,0),productCamera);
   // Ground tremor: a sharp jolt followed by a decaying low rumble.
   const impact=age>=0&&age<1.7?Math.exp(-age*3.4):0;
   const shakeX=(Math.sin(age*37+.5)*.045+Math.sin(age*15)*.02)*impact,shakeY=(Math.sin(age*46)*.095+Math.sin(age*21+1)*.055)*impact,roll=Math.sin(age*29)*.008*impact;
   camera.position.x+=shakeX;camera.position.y+=shakeY;target.y+=shakeY*.35;camera.lookAt(target);camera.rotateZ(roll);
   shock.visible=age>=0&&age<1.1;shockMaterial.uniforms.age.value=Math.max(0,age);
   const underSide=GROUND+Math.max(0,dRoot.position.y-grounded);
-  const flamePower=fire.update(t,camera,{pressing:t>=4.35,underSide,left:dRoot.position.x+logo.footLeft*initialScale,right:dRoot.position.x+logo.footRight*initialScale});
+  const flamePower=t<9.1?fire.update(t,camera,{pressing:t>=4.35,underSide,left:dRoot.position.x+logo.footLeft*initialScale,right:dRoot.position.x+logo.footRight*initialScale}):(fire.light.intensity=0,0);
   impactFx.update(t,{left:dRoot.position.x+logo.footLeft*initialScale,right:dRoot.position.x+logo.footRight*initialScale,z:.1});
   scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
-  const center=project(seed.getWorldPosition(new T.Vector3())),top=project(seed.localToWorld(new T.Vector3(0,1.375,0))),bottom=project(seed.localToWorld(new T.Vector3(0,-1.375,0)));
+  const center=project(seed.getWorldPosition(tmpA)),top=project(seed.localToWorld(tmpB.set(0,1.375,0))),bottom=project(seed.localToWorld(tmpC.set(0,-1.375,0)));
   renderer.render(scene,camera);
-  lastState={time:t,mobile,press,stand,spit,opening,oTravel,oTransform:{sameLogoObject:seed===logo.dotSolid,objectId:seed.uuid,visible:seed.visible,remainingO:false,sourceScale:seedStart,scale:childScale},logoScale:dScale,logoDepth:.14,fire:flamePower,fireCompression:fire.getState(),impact:{active:shock.visible,age,shakeX,shakeY,roll,bounce},seedScreen:{...center,height:Math.abs(bottom.y-top.y)},quality:{pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,shadow:2048,hdr:'2k',wordmarkWidth:4096,curveSegments:72,pixelBudget:4000000}};
+  lastState={time:t,mobile,press,stand,spit,opening,oTravel,oTransform:{sameLogoObject:seed===logo.dotSolid,objectId:seed.uuid,visible:seed.visible,remainingO:false,sourceScale:seedStart,scale:childScale},logoScale:dScale,logoDepth:.14,fire:flamePower,fireCompression:fire.getState(),impact:{active:shock.visible,age,shakeX,shakeY,roll,bounce},seedScreen:{...center,height:Math.abs(bottom.y-top.y)},quality:{pixelRatio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height,shadow:key.shadow.mapSize.x,hdr:'512-embedded',wordmarkWidth:2048,curveSegments:48,pixelBudget:4000000}};
   return lastState;
  }
  function dispose(){if(disposed)return;disposed=true;renderer.domElement.removeEventListener('webglcontextlost',lost);const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);});for(const m of materials)for(const v of Object.values(m))if(v?.isTexture)textures.add(v);for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();env?.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.domElement.remove();}
  try{renderer.compile(scene,camera);}catch{ /* Shaders compile on first frame instead. */ }
- return{resize,render,dispose,getState:()=>({...lastState,logoCut:logo.probe(),seedCenterFilled:seedMaker.centerFilled()})};
+ return{resize,render,dispose,setPixelScale(v){if(Math.abs(v-pixelScale)>.01){pixelScale=v;resize(width,height);}},getState:()=>({...lastState,logoCut:logo.probe(),seedCenterFilled:seedMaker.centerFilled()})};
 }
