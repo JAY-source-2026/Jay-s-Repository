@@ -100,6 +100,40 @@ function jacketDetailPage(id,kind){
  return pages?.[kind==='jacket'?0:1];
 }
 function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener';return a;}
+let certificateDialog;
+function openCertificate(href,title,trigger){
+ if(!certificateDialog){
+  certificateDialog=document.createElement('dialog');
+  certificateDialog.className='certificate-viewer';
+  certificateDialog.setAttribute('aria-labelledby','certificateViewerTitle');
+  certificateDialog.innerHTML='<header class="certificate-viewer-header"><h2 id="certificateViewerTitle"></h2><a target="_blank" rel="noopener">새 창 열기 ↗</a><button type="button" autofocus>닫기 ×</button></header><iframe title="인정서 PDF 내용"></iframe>';
+  player.append(certificateDialog);
+  const frame=certificateDialog.querySelector('iframe');
+  certificateDialog.querySelector('button').addEventListener('click',()=>certificateDialog.close());
+  // Keep Escape within the PDF dialog, including when focus is in the iframe.
+  certificateDialog.addEventListener('keydown',event=>event.stopPropagation());
+  frame.addEventListener('load',()=>{
+   frame.contentDocument?.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();certificateDialog.close();}
+   });
+  });
+ }
+ if(certificateDialog.open)return;
+ const overflow=document.body.style.overflow;
+ certificateDialog.querySelector('h2').textContent=title+' · 인정서';
+ certificateDialog.querySelector('a').href=href;
+ const viewer=new URL('../../certificate-viewer.html',import.meta.url);
+ viewer.searchParams.set('v','20261229pdfviewer1');
+ viewer.searchParams.set('file',href);
+ certificateDialog.querySelector('iframe').src=viewer.href;
+ certificateDialog.addEventListener('close',()=>{
+  certificateDialog.querySelector('iframe').src='about:blank';
+  document.body.style.overflow=overflow;
+  if(trigger.isConnected)trigger.focus({preventScroll:true});
+ },{once:true});
+ document.body.style.overflow='hidden';
+ certificateDialog.showModal();
+}
 function certificateTitle(record){
  const suffix={'FS-MP25-0224-06':'보드 타입','FS-MP26-0507-14':'보드X 타입'}[record.id];
  return record.title+(suffix?' ('+suffix+')':'');
@@ -140,7 +174,13 @@ function details(id,mode=id?'install':'overview'){
  }
  $('systemKicker').textContent=data.certificate;$('systemTitle').textContent=(data.record?certificateTitle(data.record):data.title).replace(data.certificate,'').trim();
  $('heroMedia').setAttribute('aria-label',`${data.name} ${data.certificate} 시공 순서 모형`);
- $('systemDocuments').append(link('인정서 보기 ↗',SOURCES[id]+'#page=1'));
+ const certificateLink=document.createElement('a');
+ certificateLink.textContent='인정서 보기';certificateLink.href=new URL(SOURCES[id],'https://jay-source-2026.github.io/Jay-s-Repository/company-site/').href+'#page=1';
+ certificateLink.setAttribute('aria-haspopup','dialog');
+ certificateLink.addEventListener('click',event=>{
+  event.preventDefault();openCertificate(certificateLink.href,data.certificate,certificateLink);
+ });
+ $('systemDocuments').append(certificateLink);
  for(const {key,name,code,exactCode} of usedMaterials(data)){
   // Family photographs show the material type; open a product spec only for a confirmed matching code.
   const item=document.createElement(exactCode?'button':'div');item.className='mini-material';item.dataset.materialKind=key;
