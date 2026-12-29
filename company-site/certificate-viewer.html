@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>인정서 PDF 뷰어</title>
+  <link rel="stylesheet" href="assets/css/certificate-viewer.css?v=20261229pdfviewer1">
+</head>
+<body>
+  <nav aria-label="PDF 페이지 이동">
+    <button id="previous" type="button" disabled>이전</button>
+    <span id="pageCount" aria-live="polite">— / —</span>
+    <button id="next" type="button" disabled>다음</button>
+    <label>확대 <select id="zoom" disabled><option value="1">화면 맞춤</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+  </nav>
+  <p id="status" role="status">인정서를 불러오는 중입니다.</p>
+  <main id="pages" aria-label="인정서 페이지"><canvas id="page" role="img" aria-label="인정서 페이지" hidden></canvas></main>
+  <script type="module" src="assets/js/certificate-viewer.js?v=20261229pdfviewer1"></script>
+</body>
+</html>
