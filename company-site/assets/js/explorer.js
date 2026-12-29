@@ -175,7 +175,7 @@ function details(id,mode=id?'install':'overview'){
  $('systemKicker').textContent=data.certificate;$('systemTitle').textContent=(data.record?certificateTitle(data.record):data.title).replace(data.certificate,'').trim();
  $('heroMedia').setAttribute('aria-label',`${data.name} ${data.certificate} 시공 순서 모형`);
  const certificateLink=document.createElement('a');
- certificateLink.textContent='인정서 보기';certificateLink.href=SOURCES[id]+'#page=1';
+ certificateLink.textContent='인정서 보기';certificateLink.href=new URL(SOURCES[id],'https://jay-source-2026.github.io/Jay-s-Repository/company-site/').href+'#page=1';
  certificateLink.setAttribute('aria-haspopup','dialog');
  certificateLink.addEventListener('click',event=>{
   event.preventDefault();openCertificate(certificateLink.href,data.certificate,certificateLink);
