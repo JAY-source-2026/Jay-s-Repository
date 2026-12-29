@@ -1,9 +1,11 @@
 const boot=window.doencIntroBoot,overlay=document.getElementById('brandIntro');
 const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p;
-// The intro replays the 28-second story on a faster 15.4-second clock. Each
+// The intro replays the story on a 13-second clock. Each
 // pair is [playback second, story second]: the fire-only opening is trimmed,
 // the fall and impact keep real speed, the finished logo and company name
 // hold for about 1.6 seconds, and the slow, eased passages run faster.
+// Compress story time after 20.3 by 0.2, keeping the last cut slope
+// unchanged so the preceding scenes retain their playback timing.
 const cut=[[0,2],[.4,2.4],[1.9,4.35],[4,6.45],[4.9,8.05],[5.5,9.5],[7.05,11.45],[8.15,13.3],[9.75,14.85],[11.8,18.95],[12.4,20.3],[15.4,28]],duration=cut.at(-1)[0];
 // Monotone cubic through the pairs, so speed changes are gradual.
 const slopes=(()=>{const n=cut.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((cut[i+1][1]-cut[i][1])/(cut[i+1][0]-cut[i][0]));
@@ -54,7 +56,7 @@ if(boot.active){
   if(boot.active){
    for(const [src,key]of [[sourceBoard,'board'],[sourceJacket,'jacket']]){const img=new Image();img.src=src.currentSrc;img.alt='';img.className=`intro-product intro-${key}`;img.draggable=false;products.append(img);if(key==='board')board=img;else jacket=img;}
    shadow=document.createElement('div');shadow.className='intro-product-shadow';products.prepend(shadow);
-   const {createScene}=await import('./scene.js?v=20261222perf4');
+   const {createScene}=await import('./scene.js?v=20261229sig3');
    if(boot.active){studio=await createScene(stage,()=>boot.finish('webgl-lost'));if(boot.active){ready=true;boot.markReady();studio.resize(overlay.clientWidth,overlay.clientHeight);paint();resizeObserver=new ResizeObserver(resize);resizeObserver.observe(overlay);schedule();}else{studio.dispose();studio=null;}}
   }
  }catch(e){errors.push(e.message);boot.finish('unavailable');}
