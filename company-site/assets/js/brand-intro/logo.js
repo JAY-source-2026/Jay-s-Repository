@@ -31,7 +31,7 @@ export async function createLogo(scene,blue,edge){
     for(const c of source.curves){const a=point(c[0],c[1]),b=point(c[2],c[3]),end=point(c[4],c[5]);p.bezierCurveTo(a.x,a.y,b.x,b.y,end.x,end.y);}p.closePath();return p;
   };
   const shape=(name,holes=[])=>{const s=path(name);for(const [key,scale=1]of holes)s.holes.push(path(key,T.Path,scale));return s;};
-  const extrude=s=>{const g=new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelThickness:.013,bevelSize:.009,bevelSegments:6,curveSegments:72});g.translate(0,0,-.07);smoothBevelNormals(g);return g;};
+  const extrude=s=>{const g=new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:true,bevelThickness:.013,bevelSize:.009,bevelSegments:4,curveSegments:48});g.translate(0,0,-.07);smoothBevelNormals(g);return g;};
   const root=new T.Group();scene.add(root);
   const solid=mesh(extrude(shape('outer')),[blue,edge],root);
   const hollow=mesh(extrude(shape('outer',[['hole']])),[blue,edge],root);
@@ -72,7 +72,7 @@ export async function createLogo(scene,blue,edge){
 // The actual logo O keeps its mesh identity as its entire silhouette opens
 // and rounds into the jacket. There is no second circle or leftover O ring.
 export function createSeed(material,contour,existingMesh){
-  const geo=new T.TorusGeometry(1.13,.245,64,256),target=geo.attributes.position.array.slice();
+  const geo=new T.TorusGeometry(1.13,.245,48,160),target=geo.attributes.position.array.slice();
   const radii=new Map();
   function contourRadius(a){
     const id=Math.round(a*1e5);if(radii.has(id))return radii.get(id);
