@@ -43,7 +43,7 @@ export async function createScene(stage,onLost){
  const tmpA=new T.Vector3(),tmpB=new T.Vector3(),tmpC=new T.Vector3(),tmpD=new T.Vector3();
  function resize(w,h){width=w;height=h;mobile=w<=760;
   const shadowSize=mobile?1024:2048;if(key.shadow.mapSize.x!==shadowSize){key.shadow.mapSize.set(shadowSize,shadowSize);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null;}}
-  // The settled mark is small on a phone; a lighter blue keeps it clear against the dark backdrop.
+  // Keep the original brand pigment on every viewport; material response supplies brightness.
   brand.set('#2d5682');brandEdge.set('#27507a');renderer.setPixelRatio(Math.min(mobile?1.5:2,devicePixelRatio||1,Math.sqrt(4000000/(w*h)))*pixelScale);renderer.setSize(w,h);camera.aspect=w/h;camera.fov=mobile?38:34;camera.updateProjectionMatrix();}
  function render(t){
   const fall=clamp(t-4.35),age=t-5.35,enter=phase(t,2.4,4.35),press=fall*fall*(.3+.7*fall),stand=phase(t,6.45,8.05),shake=phase(t,8.05,8.3)*(1-phase(t,9.45,9.75));
@@ -59,7 +59,8 @@ export async function createScene(stage,onLost){
   // The falling D is a thick polished-metal block; it thins and takes the
   // original logo blue while it settles into the brand lockup.
   const depthScale=mix(2.9,1,settle),tilt=mix(-.36,0,settle);
-  for(const [m,from,to]of [[blue,steel,brand],[edge,steelEdge,brandEdge]]){m.color.lerpColors(from,to,settle);m.metalness=mix(.15,.12,settle);m.roughness=mix(dLook.rough,.4,settle);m.envMapIntensity=mix(dLook.env,.75,settle);m.emissive.copy(dGlow);m.emissiveIntensity=dLook.glowPower*(1-settle);m.clearcoat=mix(0,.4,settle);}
+  // Shared PC/mobile finish: diffuse blue with restrained reflections and a small emissive fill.
+  for(const [m,from,to]of [[blue,steel,brand],[edge,steelEdge,brandEdge]]){m.color.lerpColors(from,to,settle);m.metalness=mix(.15,.05,settle);m.roughness=mix(dLook.rough,.46,settle);m.envMapIntensity=mix(dLook.env,1.3,settle);m.emissive.lerpColors(dGlow,to,settle);m.emissiveIntensity=mix(dLook.glowPower,.35,settle);m.clearcoat=mix(0,.2,settle);}
   dRoot.rotation.set(0,tilt,angle);dRoot.scale.set(dScale,dScale*(1-.035*Math.sin(t*25)*shake),depthScale);
   if(thud){const c=Math.cos(angle),s=Math.sin(angle),sx=1+squash*s*s-squash*.5*c*c,sy=1+squash*c*c-squash*.5*s*s;dRoot.scale.set(dScale*sx,dScale*sy,depthScale);}
   const spitTravel=clamp(spitAge/.72),spit=1-(1-spitTravel)**3;logo.update(t,spit);
