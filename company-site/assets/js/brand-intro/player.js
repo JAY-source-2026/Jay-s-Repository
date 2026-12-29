@@ -1,10 +1,12 @@
 const boot=window.doencIntroBoot,overlay=document.getElementById('brandIntro');
 const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p;
-// The intro replays the 28-second story on a faster 15.4-second clock. Each
+// The intro replays the story on a 13-second clock. Each
 // pair is [playback second, story second]: the fire-only opening is trimmed,
 // the fall and impact keep real speed, the finished logo and company name
 // hold for about 1.6 seconds, and the slow, eased passages run faster.
-const cut=[[0,2],[.4,2.4],[1.9,4.35],[4,6.45],[4.9,8.05],[5.5,9.5],[7.05,11.45],[8.15,13.3],[9.75,14.85],[11.8,18.95],[12.4,20.3],[15.4,28]],duration=cut.at(-1)[0];
+// Compress story time after 20.3 by 0.2, keeping the last cut slope
+// unchanged so the preceding scenes retain their playback timing.
+const cut=[[0,2],[.4,2.4],[1.9,4.35],[4,6.45],[4.9,8.05],[5.5,9.5],[7.05,11.45],[8.15,13.3],[9.75,14.85],[11.8,18.95],[12.4,20.3],[13,21.84]],duration=cut.at(-1)[0];
 // Monotone cubic through the pairs, so speed changes are gradual.
 const slopes=(()=>{const n=cut.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((cut[i+1][1]-cut[i][1])/(cut[i+1][0]-cut[i][0]));
  for(let i=0;i<n;i++)m.push(i===0?d[0]:i===n-1?d[n-2]:2*d[i-1]*d[i]/(d[i-1]+d[i]));return m;})();
@@ -26,20 +28,20 @@ function paint(){
  const t=story(elapsed),poseTime=Math.min(t,20.1);
  // After the 3D opening, only the published product images move. Avoid
  // rendering the covered WebGL scene during the homepage handoff.
- const state=scenePose?.time===poseTime?scenePose:(scenePose=studio.render(poseTime)),travel=phase(t,20.3,26.6);
+ const state=scenePose?.time===poseTime?scenePose:(scenePose=studio.render(poseTime)),travel=phase(t,20.3,21.56);
  const end=rectangle(sourceJacket),b=rectangle(sourceBoard),start=state.seedScreen;
  const startHeight=start.height*1.1,startWidth=startHeight*(sourceJacket.naturalWidth/sourceJacket.naturalHeight);
  const w=mix(startWidth,end.width,travel),h=mix(startHeight,end.height,travel),x=mix(start.x,end.x+end.width/2,travel),y=mix(start.y,end.y+end.height/2,travel);
  const distance=end.x+end.width/2-start.x,averageRadius=(startHeight+end.height)/4;
- const angle=-(1-travel)*distance/Math.max(1,averageRadius)*180/Math.PI;
+ const angle=-(1-travel)*Math.max(-45,Math.min(45,distance/Math.max(1,averageRadius)*180/Math.PI));
  jacket.style.width=`${w}px`;jacket.style.height=`${h}px`;const unfold=clamp((t-18.95)/.6),spread=mix(.27,1,1-(1-unfold)**3);
  jacket.style.transform=`translate(${x-w/2}px,${y-h/2}px) scaleX(${spread}) rotate(${angle}deg)`;jacket.style.opacity=t>=18.95?1:0;
- const boardOpacity=phase(t,22.2,24.2);board.style.width=`${b.width}px`;board.style.height=`${b.height}px`;board.style.transform=`translate(${b.x}px,${b.y+(1-boardOpacity)*12}px)`;board.style.opacity=boardOpacity;
- shadow.style.left=`${x}px`;shadow.style.top=`${y+h*.47}px`;shadow.style.width=`${w*1.08}px`;shadow.style.height=`${h*.18}px`;shadow.style.opacity=phase(t,18.95,19.6)*(1-phase(t,26.5,27.8));
- const reveal=phase(t,23.8,27.6);document.documentElement.style.setProperty('--intro-reveal',reveal);
- backdrop.style.opacity=1-phase(t,22,27.6);stage.style.opacity=1-phase(t,19.6,21.4);
+ const boardOpacity=phase(t,20.68,21.08);board.style.width=`${b.width}px`;board.style.height=`${b.height}px`;board.style.transform=`translate(${b.x}px,${b.y+(1-boardOpacity)*12}px)`;board.style.opacity=boardOpacity;
+ shadow.style.left=`${x}px`;shadow.style.top=`${y+h*.47}px`;shadow.style.width=`${w*1.08}px`;shadow.style.height=`${h*.18}px`;shadow.style.opacity=phase(t,18.95,19.6)*(1-phase(t,21.54,21.8));
+ const reveal=phase(t,21,21.76);document.documentElement.style.setProperty('--intro-reveal',reveal);
+ backdrop.style.opacity=1-phase(t,20.64,21.76);stage.style.opacity=1-phase(t,19.6,21.4);
  progress.style.transform=`scaleX(${elapsed/duration})`;
- document.querySelector('.intro-controls').style.opacity=1-phase(t,26.6,27.8);
+ document.querySelector('.intro-controls').style.opacity=1-phase(t,21.56,21.8);
  frameState={...state,time:t,playback:elapsed,travel,reveal,jacket:{x:x-w/2,y:y-h/2,width:w,height:h,angle,opacity:Number(jacket.style.opacity)},targetJacket:end,board:{x:b.x,y:b.y,width:b.width,height:b.height,opacity:boardOpacity},imageSources:[sourceBoard.getAttribute('src'),sourceJacket.getAttribute('src')]};
 }
 function tick(now){raf=0;if(!boot.active||paused||document.hidden){last=0;return;}if(last)elapsed=Math.min(duration,elapsed+Math.min((now-last)/1000,.15));last=now;paint();if(elapsed>=duration)boot.finish('complete');else schedule();}
@@ -54,7 +56,7 @@ if(boot.active){
   if(boot.active){
    for(const [src,key]of [[sourceBoard,'board'],[sourceJacket,'jacket']]){const img=new Image();img.src=src.currentSrc;img.alt='';img.className=`intro-product intro-${key}`;img.draggable=false;products.append(img);if(key==='board')board=img;else jacket=img;}
    shadow=document.createElement('div');shadow.className='intro-product-shadow';products.prepend(shadow);
-   const {createScene}=await import('./scene.js?v=20261229sig2');
+   const {createScene}=await import('./scene.js?v=20261229roll1');
    if(boot.active){studio=await createScene(stage,()=>boot.finish('webgl-lost'));if(boot.active){ready=true;boot.markReady();studio.resize(overlay.clientWidth,overlay.clientHeight);paint();resizeObserver=new ResizeObserver(resize);resizeObserver.observe(overlay);schedule();}else{studio.dispose();studio=null;}}
   }
  }catch(e){errors.push(e.message);boot.finish('unavailable');}
