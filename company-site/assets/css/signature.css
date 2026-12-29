@@ -196,7 +196,19 @@
   .signature-categories { gap: 16px; padding-bottom: 22px; }
   .signature-category-trigger { min-height: 48px; font-size: 16px; }
   #signatureFirestopMenu { grid-template-columns: 1fr; }
-  .signature-submenu button { padding: 9px 8px; font-size: 12px; }
+  /* Softer mobile menus; keep desktop geometry and colors unchanged. */
+  .signature-category-heading { padding-bottom: 14px; }
+  .signature-submenu, #signatureShutterMenu { gap: 10px; }
+  .signature-submenu button { min-height: 46px; padding: 11px 10px; border-radius: 8px; border-color: #ffffff14; background: #182a3b; font-size: 12px; }
+  .signature-category-link { min-height: 36px; padding: 7px 10px; border-radius: 8px; border-color: #ffffff1c; background: #ffffff05; }
+  .signature-submenu .signature-shutter-group { min-height: 46px; border-color: #ffffff1c; background: #1c3042; color: #c7d7e4; }
+  .signature-shutter-items { gap: 9px; margin: 2px 0 4px 6px; padding-left: 8px; border-left-color: #ffffff14; }
+  .signature-shutter-arrow { border-color: #ffffff24; }
+  .signature-submenu button:hover, .signature-category-link:hover { background: #263c50; border-color: #ffffff30; }
+  .signature-submenu button[aria-pressed=true], .signature-submenu .signature-shutter-group[aria-expanded=true] { color: #fff; background: #2b4257; border-color: #91abc052; }
+  .signature-submenu .signature-shutter-group:hover .signature-shutter-arrow,
+  .signature-shutter-group[aria-expanded=true] .signature-shutter-arrow { border-color: #91abc066; }
+  .signature-submenu button:focus-visible, .signature-category-link:focus-visible { background: #2b4257; border-color: #91abc0; outline: 2px solid #b9d9f6; outline-offset: 3px; }
   .signature-footer { gap: 14px; font-size: 8px; min-height: 58px; margin-top: 5px; }
   .signature-footer p { margin-left: auto; }
   .signature-footer i { margin: 0 5px; }
