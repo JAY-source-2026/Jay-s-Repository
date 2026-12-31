@@ -16,9 +16,9 @@ function story(p){let i=0;while(i<cut.length-2&&p>cut[i+1][0])i++;
 const phase=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*x*(x*(6*x-15)+10);};
 let studio,elapsed=0,paused=false,ready=false,raf=0,last=0,resizeObserver,frameState={},scenePose=null,errors=[];
 const stage=document.getElementById('introStage'),backdrop=document.getElementById('introBackdrop'),products=document.getElementById('introProducts'),pauseButton=document.getElementById('introPause'),progress=document.getElementById('introProgress'),controls=document.querySelector('.intro-controls');
-let endRect=null,boardRect=null,frameEma=16,slowFrames=0,pixelScale=1;
+let endRect=null,boardRect=null,frameEma=16,slowMs=0,qualityCooldown=0,pixelScale=1;
 let jacket,board,shadow,sourceJacket,sourceBoard;
-function stop(){cancelAnimationFrame(raf);raf=0;last=0;}
+function stop(){cancelAnimationFrame(raf);raf=0;last=0;frameEma=16;slowMs=0;}
 function cleanup(){stop();resizeObserver?.disconnect();studio?.dispose();studio=null;products.replaceChildren();}
 document.addEventListener('doenc:intro-finished',cleanup,{once:true});
 function schedule(){if(boot.active&&ready&&!paused&&!document.hidden&&!raf)raf=requestAnimationFrame(tick);}
@@ -47,11 +47,17 @@ function paint(){
 }
 function tick(now){raf=0;if(!boot.active||paused||document.hidden){last=0;return;}
  if(last){const dt=now-last;elapsed=Math.min(duration,elapsed+Math.min(dt/1000,.15));
-  // Adaptive resolution: if frames stay slow, render slightly fewer pixels
-  // instead of dropping frames; quality steps back up is not attempted
-  // mid-intro to avoid visible pumping.
-  frameEma=frameEma*.9+dt*.1;
-  if(frameEma>26&&pixelScale>.7){if(++slowFrames>45){pixelScale=Math.max(.7,pixelScale-.15);studio.setPixelScale(pixelScale);scenePose=null;slowFrames=0;frameEma=16;}}else slowFrames=0;}
+  // React in elapsed milliseconds so 20–30 fps PCs do not wait 45 frames.
+  // Ignore tab/driver stalls; only adapt during the moving WebGL portion.
+  const sample=Math.min(dt,100);qualityCooldown=Math.max(0,qualityCooldown-sample);
+  if(dt<=250&&story(elapsed)<20.1){
+   frameEma+=(dt-frameEma)*(1-Math.exp(-sample/160));
+   slowMs=frameEma>24?slowMs+sample:Math.max(0,slowMs-sample*2);
+   if(slowMs>=300&&qualityCooldown===0&&pixelScale>.7){
+    pixelScale=Math.max(.7,Math.round((pixelScale-.1)*10)/10);studio.setPixelScale(pixelScale);
+    scenePose=null;slowMs=0;frameEma=16;qualityCooldown=600;
+   }
+  }else{slowMs=0;frameEma=16;}}
  last=now;paint();if(elapsed>=duration)boot.finish('complete');else schedule();}
 function resize(){if(!studio||!boot.active)return;endRect=boardRect=null;studio.resize(overlay.clientWidth,overlay.clientHeight);scenePose=null;paint();}
 pauseButton?.addEventListener('click',()=>setPaused(!paused));
@@ -64,7 +70,7 @@ if(boot.active){
   if(boot.active){
    for(const [src,key]of [[sourceBoard,'board'],[sourceJacket,'jacket']]){const img=new Image();img.src=src.currentSrc;img.alt='';img.className=`intro-product intro-${key}`;img.draggable=false;products.append(img);if(key==='board')board=img;else jacket=img;}
    shadow=document.createElement('div');shadow.className='intro-product-shadow';products.prepend(shadow);
-   const {createScene}=await import('./scene.js?v=20261229brandinline1');
+   const {createScene}=await import('./scene.js?v=20270101pcperf1');
    if(boot.active){studio=await createScene(stage,()=>boot.finish('webgl-lost'));if(boot.active){ready=true;boot.markReady();studio.resize(overlay.clientWidth,overlay.clientHeight);paint();resizeObserver=new ResizeObserver(resize);resizeObserver.observe(overlay);schedule();}else{studio.dispose();studio=null;}}
   }
  }catch(e){errors.push(e.message);boot.finish('unavailable');}

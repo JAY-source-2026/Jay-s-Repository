@@ -50,7 +50,11 @@ export async function createLogo(scene,blue,edge){
   const foot=pressed.filter(p=>p.y<minY+.045),footLeft=Math.min(...foot.map(p=>p.x)),footRight=Math.max(...foot.map(p=>p.x));
   const fireX=-.7,pressX=fireX-(footLeft+footRight)/2;
   let previous=-1,lastTime=0;
-  function floorCenter(angle,scale=1){return GROUND-Math.min(...outer.map(p=>rotate(p,angle).y))*scale+.014;}
+  function floorCenter(angle,scale=1){
+    const s=Math.sin(angle),c=Math.cos(angle);let lowest=Infinity;
+    for(let i=0;i<outer.length;i++){const p=outer[i];lowest=Math.min(lowest,p.x*s+p.y*c);}
+    return GROUND-lowest*scale+.014;
+  }
   function update(t,spit){
     lastTime=t;
     solid.visible=t<10.15;hollow.visible=t>=10.15;
@@ -88,16 +92,21 @@ export function createSeed(material,contour,existingMesh){
   const factors=Array.from({length:target.length/3},(_,i)=>contourRadius(Math.atan2(target[i*3+1],target[i*3])));
   const seed=existingMesh||new T.Mesh(geo,material);
   if(existingMesh){seed.geometry.dispose();seed.geometry=geo;seed.material=material;}
+  // These angles depend only on the original torus, not the animated opening.
+  const trig=new Float64Array(geo.attributes.position.count*4);
+  for(let i=0;i<geo.attributes.position.count;i++){
+    const x=target[i*3],y=target[i*3+1],z=target[i*3+2],a=Math.atan2(y,x),phi=Math.atan2(z,Math.hypot(x,y)-1.13);
+    trig[i*4]=Math.cos(a);trig[i*4+1]=Math.sin(a);trig[i*4+2]=Math.cos(phi);trig[i*4+3]=Math.sin(phi);
+  }
   seed.name='logo-o-to-jacket';seed.castShadow=true;seed.receiveShadow=false;let previous=-1;
   function update(open,thin=0){
     const key=open+thin*10;if(key===previous)return;previous=key;
     const pos=geo.attributes.position;
     const inner=mix(.885,1.09,thin)*open,outer=1.375,center=(outer+inner)/2,tube=(outer-inner)/2;
     for(let i=0;i<pos.count;i++){
-      const x=target[i*3],y=target[i*3+1],z=target[i*3+2],a=Math.atan2(y,x),r=Math.hypot(x,y);
-      const phi=Math.atan2(z,r-1.13),rad=(center+tube*Math.cos(phi))*mix(factors[i],1,open);
-      const lip=Math.cos(phi)<0?mix(.002,.18,open):.18,flatZ=.20*Math.max(-1,Math.min(1,Math.sin(phi)/lip)),roundZ=.245*Math.sin(phi);
-      pos.setXYZ(i,Math.cos(a)*rad,Math.sin(a)*rad,mix(flatZ,roundZ,open));
+      const cosPhi=trig[i*4+2],sinPhi=trig[i*4+3],rad=(center+tube*cosPhi)*mix(factors[i],1,open);
+      const lip=cosPhi<0?mix(.002,.18,open):.18,flatZ=.20*Math.max(-1,Math.min(1,sinPhi/lip)),roundZ=.245*sinPhi;
+      pos.setXYZ(i,trig[i*4]*rad,trig[i*4+1]*rad,mix(flatZ,roundZ,open));
     }
     pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
   }
